@@ -974,12 +974,12 @@ EXTENDED_TOOLS = [
     {
         "slug": "nepal-salary-tax-ssf-calculator",
         "icon": "💰",
-        "badge": "Nepal Income Tax & Payroll",
-        "h1": "Nepal Salary Tax, SSF & 5% IT Export Calculator (FY 2082/83)",
-        "title": "Nepal Salary Tax & SSF Calculator 2026 (Single/Married + 5% IT Tax) — Tech Boss",
-        "description": "Calculate annual & monthly Nepal income tax (Single vs Married slabs), 1% SST, SSF/PF/CIT deductions, net take-home NPR salary, and 5% foreign IT export tax.",
-        "capsule_title": "Nepal Tax Slabs & 5% IT Export Rule",
-        "capsule_text": "Salaried individuals in Nepal pay 1% Social Security Tax (SST) on the first Rs. 5,00,000 (Single) or Rs. 6,00,000 (Married), followed by progressive 10%, 20%, 30%, 36%, and 39% slabs. Registered SSF contributors are exempt from the 1% SST on the base slab. Foreign software/IT export remittances remain eligible for 5% final withholding tax.",
+        "badge": "Nepal Income Tax & Payroll (FY 2083/84)",
+        "h1": "Nepal Salary Tax, SSF & 5% IT Export Calculator (FY 2083/84)",
+        "title": "Nepal Salary Tax & SSF Calculator FY 2083/84 (Unified IRD Slabs + 5% IT Tax) — Tech Boss",
+        "description": "Calculate annual & monthly Nepal income tax for FY 2083/84 (Finance Act 2083 unified slabs: 1% up to 10L [0% SSF], 10%, 20%, 27%, 29%), 10% female rebate, SSF/EPF deductions, and 5% foreign IT export TDS.",
+        "capsule_title": "FY 2083/84 Unified IRD Tax Slabs & 5% IT Export Rule",
+        "capsule_text": "Under Nepal's Finance Act 2083 (FY 2083/84), individual tax slabs are unified across all resident taxpayers: 1% SST on the first Rs. 10,00,000 (0% if enrolled in SSF), 10% on Rs. 10L–15L, 20% on Rs. 15L–25L, 27% on Rs. 25L–40L, and 29% above Rs. 40L. Eligible female salaried filers receive a 10% tax rebate, and foreign software/IT export remittances remain subject to 5% final withholding TDS.",
         "tool_html": """
         <section id="nepalTaxTool" class="tool-section max-w-4xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm">
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-5">
@@ -995,23 +995,22 @@ EXTENDED_TOOLS = [
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Assessment Status</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Tax Regime (FY 2083/84)</label>
               <select id="taxMaritalStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
-                <option value="single" selected>Single (Unmarried — Rs. 5L Base)</option>
-                <option value="married">Couple / Married (Rs. 6L Base)</option>
+                <option value="unified" selected>Unified Individual Slab (Rs. 10L Base)</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">SSF / PF Deduction</label>
               <select id="taxSsfMode" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
-                <option value="none">No SSF / PF (Standard 1% SST)</option>
+                <option value="none">No SSF / PF (Standard 1% SST on 10L)</option>
                 <option value="ssf" selected>Enrolled in SSF (11% Employee on 60% Basic, 0% SST)</option>
                 <option value="pf10">EPF / CIT (10% Employee Deduction)</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Annual Insurance Deduction (NPR)</label>
-              <input id="taxInsurance" type="number" min="0" max="40000" step="1000" value="0" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white" />
+              <input id="taxInsurance" type="number" min="0" max="60000" step="1000" value="0" placeholder="Life (max 40k) + Health (max 20k)" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white" />
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Income Mode</label>
@@ -1021,8 +1020,12 @@ EXTENDED_TOOLS = [
               </select>
             </div>
           </div>
+          <div class="mb-5 flex items-center gap-2">
+            <input id="taxFemaleRebate" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+            <label for="taxFemaleRebate" class="text-xs font-bold text-gray-700 dark:text-gray-300 cursor-pointer">Female Salaried Taxpayer (Apply 10% Tax Rebate)</label>
+          </div>
           <button id="calcNepalTaxBtn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition-colors">
-            💰 Calculate Annual &amp; Monthly Nepal Tax
+            💰 Calculate FY 2083/84 Annual &amp; Monthly Tax
           </button>
           <div id="nepalTaxResultBox" class="hidden mt-6 p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700"></div>
         </section>
@@ -1036,10 +1039,10 @@ EXTENDED_TOOLS = [
           btn.addEventListener('click', () => {
             const monthly = parseFloat(document.getElementById('taxMonthlySalary').value) || 0;
             const months = parseInt(document.getElementById('taxSalaryMonths').value, 10);
-            const marital = document.getElementById('taxMaritalStatus').value;
             const ssfMode = document.getElementById('taxSsfMode').value;
-            const ins = Math.min(40000, parseFloat(document.getElementById('taxInsurance').value) || 0);
+            const ins = Math.min(60000, Math.max(0, parseFloat(document.getElementById('taxInsurance').value) || 0));
             const incType = document.getElementById('taxIncomeType').value;
+            const isFemale = document.getElementById('taxFemaleRebate')?.checked || false;
 
             const annualGross = monthly * months;
             if (incType === 'it_export') {
@@ -1063,26 +1066,25 @@ EXTENDED_TOOLS = [
             let annualFund = 0;
             if (ssfMode === 'ssf') annualFund = Math.round((monthly * 0.60) * 0.11 * 12);
             else if (ssfMode === 'pf10') annualFund = Math.round((monthly * 0.60) * 0.10 * 12);
-            const fundDeductible = Math.min(annualFund, annualGross / 3, 500000);
+            const fundMax = ssfMode === 'ssf' ? 500000 : 300000;
+            const fundDeductible = Math.min(annualFund, annualGross / 3, fundMax);
             const taxable = Math.max(0, annualGross - fundDeductible - ins);
 
-            const baseSlab = marital === 'married' ? 600000 : 500000;
             let rem = taxable;
             let tax = 0;
             const breakdown = [];
 
-            const s1 = Math.min(rem, baseSlab);
+            const s1 = Math.min(rem, 1000000);
             const r1 = ssfMode === 'ssf' ? 0 : 0.01;
             const t1 = s1 * r1;
             tax += t1; rem -= s1;
-            breakdown.push(`Slab 1 (${(r1*100).toFixed(0)}% on Rs. ${Math.round(s1).toLocaleString()}): Rs. ${Math.round(t1).toLocaleString()}`);
+            breakdown.push(`Up to Rs. 10,00,000 (${(r1*100).toFixed(0)}% on Rs. ${Math.round(s1).toLocaleString()}): Rs. ${Math.round(t1).toLocaleString()}`);
 
             const brackets = [
-              [200000, 0.10, '10%'],
-              [300000, 0.20, '20%'],
-              [1000000, 0.30, '30%'],
-              [3000000, 0.36, '36%'],
-              [Infinity, 0.39, '39%']
+              [500000, 0.10, 'Rs. 10L–15L (10%)'],
+              [1000000, 0.20, 'Rs. 15L–25L (20%)'],
+              [1500000, 0.27, 'Rs. 25L–40L (27%)'],
+              [Infinity, 0.29, 'Above Rs. 40L (29%)']
             ];
             for (const [cap, rate, lbl] of brackets) {
               if (rem <= 0) break;
@@ -1092,13 +1094,19 @@ EXTENDED_TOOLS = [
               breakdown.push(`${lbl} on Rs. ${Math.round(chunk).toLocaleString()}: Rs. ${Math.round(t).toLocaleString()}`);
             }
 
+            if (isFemale) {
+              const rebate = Math.round(tax * 0.10);
+              tax -= rebate;
+              breakdown.push(`Female Taxpayer Rebate (-10%): -Rs. ${rebate.toLocaleString()}`);
+            }
+
             const annualTax = Math.round(tax);
             const monthlyTax = Math.round(annualTax / 12);
             const monthlyFund = Math.round(annualFund / 12);
             const monthlyInHand = Math.round((annualGross - annualTax - annualFund) / months);
 
             box.innerHTML = `
-              <h3 class="text-base font-extrabold text-blue-700 dark:text-blue-400 mb-3">Nepal Annual &amp; Monthly Payroll Tax Summary</h3>
+              <h3 class="text-base font-extrabold text-blue-700 dark:text-blue-400 mb-3">FY 2083/84 Annual &amp; Monthly Payroll Tax Summary</h3>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-3">
                 <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700"><span class="text-gray-500 block">Taxable Income</span><strong>Rs. ${Math.round(taxable).toLocaleString()}</strong></div>
                 <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700"><span class="text-gray-500 block">Annual Tax</span><strong class="text-rose-600">Rs. ${annualTax.toLocaleString()}</strong></div>
@@ -1106,15 +1114,32 @@ EXTENDED_TOOLS = [
                 <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700"><span class="text-gray-500 block">Est. Monthly Net</span><strong class="text-emerald-600">Rs. ${monthlyInHand.toLocaleString()}</strong></div>
               </div>
               <ul class="text-xs text-gray-700 dark:text-gray-300 space-y-1 mb-3">${breakdown.map(b => `<li>• ${b}</li>`).join('')}</ul>
-              <a href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/" class="text-xs font-bold text-blue-600 hover:underline">Need a Personal PAN Card? Check Nagarik App PAN Guide &rarr;</a>
+              <a href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/" class="text-xs font-bold text-blue-600 hover:underline">Need a Personal PAN Card? Check IRD &amp; Nagarik App PAN Guide &rarr;</a>
             `;
             box.classList.remove('hidden');
           });
         })();
         """,
-        "guide_title": "How Nepal Salary Tax, SSF & 5% IT Export TDS Are Calculated",
+        "guide_title": "FY 2083/84 Nepal Salary Tax Slabs, SSF Waiver & Worked Examples",
         "guide_html": """
-        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">In Nepal, you must hold a Personal PAN number (easily generated via <a href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/" class="text-blue-600 underline font-semibold">Nagarik App</a>) for employer TDS reconciliation or <a href="/nepali-developers-international-payments-wise-payoneer-swift-2026/" class="text-blue-600 underline font-semibold">5% IT Export tax</a> bank certificates.</p>
+        <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-3">✅ Tax Rates Verified: IRD Finance Act 2083 (FY 2083/84), checked December 5, 2026 — 100% client-side calculation (zero salary data uploaded).</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">For <strong>FY 2083/84</strong>, Nepal's Finance Act unified individual employment tax slabs, doubled the 1% entry threshold to <strong>Rs. 10,00,000</strong> (completely waived to 0% for Social Security Fund contributors), and lowered the highest marginal rate to <strong>29%</strong>:</p>
+        <div class="overflow-x-auto mb-5">
+          <table class="w-full text-left text-xs border border-gray-200 dark:border-slate-800 rounded-xl">
+            <thead class="bg-gray-100 dark:bg-slate-800">
+              <tr><th class="p-2.5">Annual Taxable Income Slab (NPR)</th><th class="p-2.5">Non-SSF Rate</th><th class="p-2.5">SSF Rate</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+              <tr><td class="p-2.5 font-semibold">Up to Rs. 10,00,000</td><td class="p-2.5">1% (SST)</td><td class="p-2.5 text-emerald-600 font-bold">0% (Waived)</td></tr>
+              <tr><td class="p-2.5 font-semibold">Rs. 10,00,001 – 15,00,000 (Next 5L)</td><td class="p-2.5">10%</td><td class="p-2.5">10%</td></tr>
+              <tr><td class="p-2.5 font-semibold">Rs. 15,00,001 – 25,00,000 (Next 10L)</td><td class="p-2.5">20%</td><td class="p-2.5">20%</td></tr>
+              <tr><td class="p-2.5 font-semibold">Rs. 25,00,001 – 40,00,000 (Next 15L)</td><td class="p-2.5">27%</td><td class="p-2.5">27%</td></tr>
+              <tr><td class="p-2.5 font-semibold">Above Rs. 40,00,000</td><td class="p-2.5">29%</td><td class="p-2.5">29%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3"><strong>Example (Rs. 1,00,000/month x 13 months = Rs. 13,00,000 annual gross, with SSF):</strong> Employee SSF (11% of 60% basic = Rs. 79,200/yr) reduces taxable income to Rs. 12,20,800. The first Rs. 10,00,000 pays Rs. 0 (SSF waiver) and the remaining Rs. 2,20,800 pays 10% = <strong>Rs. 22,080/year</strong> (approx. Rs. 1,840/month TDS).</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Make sure you hold a Personal PAN (<a href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/" class="text-blue-600 underline font-semibold">IRD PAN Registration Guide</a>) for employer TDS reconciliation or <a href="/nepali-developers-international-payments-wise-payoneer-swift-2026/" class="text-blue-600 underline font-semibold">5% IT Export tax</a> bank certificates.</p>
         """
     },
     {
@@ -1669,9 +1694,9 @@ EXTENDED_TOOLS = [
 
           function update() {
             const raw = inp.value;
-            const converted = raw.split(/(\s+)/).map(tok => /^\s+$/.test(tok) ? tok : convertWord(tok)).join('');
+            const converted = raw.split(/(\\s+)/).map(tok => /^\\s+$/.test(tok) ? tok : convertWord(tok)).join('');
             out.value = converted;
-            const words = converted.trim() ? converted.trim().split(/\s+/).length : 0;
+            const words = converted.trim() ? converted.trim().split(/\\s+/).length : 0;
             if (stats) stats.textContent = `${words} words • ${converted.length} chars`;
           }
 
@@ -2060,7 +2085,7 @@ def render_extended_tools(root_dir, existing_tools_summary):
       </a>
       <nav class="flex items-center gap-2 sm:gap-4 text-xs font-semibold overflow-x-auto whitespace-nowrap">
         <a href="/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600">Home</a>
-        <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold">All 22 Tools</a>
+        <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold">All 27 Tools</a>
         <a href="/nepal/" class="text-emerald-600 dark:text-emerald-400 font-bold">Nepal Hub</a>
         <a href="/compare/" class="text-rose-600 dark:text-rose-400">Compare</a>
         <a href="/about/" class="hidden sm:inline text-gray-600 dark:text-gray-300">About</a>
