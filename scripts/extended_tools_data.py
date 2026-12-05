@@ -1247,9 +1247,23 @@ EXTENDED_TOOLS = [
           });
         })();
         """,
-        "guide_title": "Recommended Image Limits for Nepalese Govt Online Portals",
+        "guide_title": "Recommended Image Limits & Privacy Proof for Nepal Govt Portals",
         "guide_html": """
-        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Most Nepal e-governance portals (Loksewa, DoTM Driving License, IRD PAN, NID, and e-Passport) enforce strict JPEG limits between 50KB and 200KB. Use the presets above and follow our <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/" class="text-blue-600 underline font-semibold">Loksewa Online Form &amp; Upload Guide</a> or <a href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/" class="text-blue-600 underline font-semibold">Mero Kitta &amp; Driving License Guide</a>.</p>
+        <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-3">🔒 Zero-Upload Privacy Guarantee: Compression runs 100% inside your browser via HTML5 Canvas. No citizenship card, passport scan, or photo ever leaves your device or touches a remote server.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Most Nepal e-governance portals (Loksewa PSC, DoTM Driving License, IRD PAN, NID, and Department of Passports) strictly reject file uploads larger than 50KB–200KB or non-JPEG image extensions. Use the target presets above to automatically downscale pixels and dial JPEG quality until your image satisfies portal limits cleanly.</p>
+        <div class="overflow-x-auto mb-4">
+          <table class="w-full text-left text-xs border border-gray-200 dark:border-slate-800 rounded-xl">
+            <thead class="bg-gray-100 dark:bg-slate-800">
+              <tr><th class="p-2.5">Nepal Portal</th><th class="p-2.5">Target Limit</th><th class="p-2.5">Accepted Format</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-slate-800">
+              <tr><td class="p-2.5 font-semibold">Loksewa (psconline1.psc.gov.np)</td><td class="p-2.5">&lt; 50 KB Photo / &lt; 30 KB Signature / &lt; 200 KB Docs</td><td class="p-2.5">JPG / JPEG</td></tr>
+              <tr><td class="p-2.5 font-semibold">IRD PAN &amp; DoTM Driving License</td><td class="p-2.5">&lt; 100 KB Citizenship &amp; Photo</td><td class="p-2.5">JPG / JPEG</td></tr>
+              <tr><td class="p-2.5 font-semibold">NID (donidcr.gov.np) &amp; e-Passport</td><td class="p-2.5">&lt; 300 KB Clear Supporting Document</td><td class="p-2.5">JPG / PDF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Need help fixing portal upload rejections? Read our step-by-step <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/" class="text-blue-600 underline font-semibold">Loksewa Online Form &amp; Upload Guide</a> or <a href="/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/" class="text-blue-600 underline font-semibold">NID Enrollment Guide</a>.</p>
         """
     },
     {
@@ -1713,7 +1727,12 @@ EXTENDED_TOOLS = [
         """,
         "guide_title": "Typing Nepali Unicode for Loksewa, NID & Government Forms",
         "guide_html": """
-        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Modern Nepali portals (<a href="/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/" class="text-blue-600 underline font-semibold">NID</a>, <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/" class="text-blue-600 underline font-semibold">Loksewa</a>, and <a href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/" class="text-blue-600 underline font-semibold">IRD PAN</a>) require standard Devanagari Unicode text rather than legacy Preeti font. Already have Preeti text? Use our <a href="/tools/preeti-to-unicode-nepali-converter/" class="text-blue-600 underline font-semibold">Preeti to Unicode Converter</a>.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Modern Nepal government portals (<a href="/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/" class="text-blue-600 underline font-semibold">NID Pre-Enrollment</a>, <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/" class="text-blue-600 underline font-semibold">Loksewa PSC</a>, and <a href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/" class="text-blue-600 underline font-semibold">IRD PAN</a>) strictly require standard UTF-8 Devanagari Unicode characters rather than legacy Preeti font mappings. Every keystroke converts locally inside your browser without sending personal names or citizenship addresses online.</p>
+        <ul class="list-disc pl-5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-1.5 mb-3">
+          <li><strong>Aspirated Consonants:</strong> Type <code>kh</code> (ख), <code>gh</code> (घ), <code>chh</code> (छ), <code>th</code> (थ), <code>Th</code> (ठ), <code>dh</code> (ध), <code>Dh</code> (ढ), <code>ph/f</code> (फ), and <code>bh</code> (भ).</li>
+          <li><strong>Half-Letters &amp; Conjuncts:</strong> Join consonants directly without vowels (e.g., <code>kshya</code> &rarr; क्ष्य, <code>gyan</code> &rarr; ग्यन्).</li>
+          <li><strong>Legacy Documents:</strong> Already have MS Word text typed in Preeti font? Convert it in one click using our <a href="/tools/preeti-to-unicode-nepali-converter/" class="text-blue-600 underline font-semibold">Preeti to Unicode Nepali Converter</a>.</li>
+        </ul>
         """
     },
     {
@@ -2028,6 +2047,7 @@ def render_extended_tools(root_dir, existing_tools_summary):
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-adsense-account" content="ca-pub-1043419685176632">
   <title>{cfg['title']}</title>
   <meta name="description" content="{cfg['description']}">
   <link rel="canonical" href="{canonical_url}">
@@ -2137,6 +2157,7 @@ def render_extended_tools(root_dir, existing_tools_summary):
         <a href="/about/" class="hover:text-blue-600">About</a>
         <a href="/privacy/" class="hover:text-blue-600">Privacy</a>
         <a href="/terms/" class="hover:text-blue-600">Terms</a>
+        <a href="/disclaimer/" class="hover:text-blue-600">Disclaimer</a>
         <a href="/contact/" class="hover:text-blue-600">Contact</a>
       </div>
     </div>
