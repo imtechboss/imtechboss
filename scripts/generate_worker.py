@@ -161,7 +161,16 @@ def generate_worker():
         "the-2026-gaming-rush-blockbusters-before-gta-6-handheld-wars",
         "top-cybersecurity-certifications-2026-highest-paying",
         "top-free-ai-tools-video-voice-generators-2026",
-        "windows-11-september-2026-update-breaks-vpn-connections-how-to-fix"
+        "windows-11-september-2026-update-breaks-vpn-connections-how-to-fix",
+        "top-5-ways-earn-money-online-2026",
+        "best-free-ai-video-generators-2026-no-watermark",
+        "best-free-midjourney-alternatives-2026-no-signup",
+        "free-ai-image-generator-no-signup-2026",
+        "windows-12-ai-features-release-date-system-requirements-leaks",
+        "nvidia-geforce-rtx-5080-24gb-gddr7-refresh-specs-pricing-leak-2026",
+        "gta-6-pc-system-requirements-ray-tracing-vram-fps-targets-2026",
+        "gta-6-official-release-date-system-requirements-map-leaks-2026",
+        "gta-6-release-date-map-pc-specs-nepal-price"
 ]
     removed_json = json.dumps(removed_slugs_list, ensure_ascii=False)
 
