@@ -2009,6 +2009,698 @@ EXTENDED_TOOLS = [
         <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Always compare your bank's buying rate against Nepal Rastra Bank's daily published forex reference before wiring funds. For remote IT professionals receiving USD/EUR/GBP, check our <a href="/nepali-developers-international-payments-wise-payoneer-swift-2026/" class="text-blue-600 underline font-semibold">International Payments &amp; 5% IT Export Tax Guide</a>.</p>
         """
     },
+    {
+        "slug": "private-pdf-merge-split-studio",
+        "icon": "📄",
+        "badge": "100% Client-Side PDF Studio",
+        "h1": "Merge PDF & Split PDF Pages Online (No Upload, 100% Private)",
+        "title": "Private PDF Merge & Split Tool Online (Zero Upload, Free) — Tech Boss",
+        "description": "Combine multiple PDFs or extract exact page ranges directly inside your browser. Zero server uploads—ideal for bank statements, contracts, citizenship scans, and visas.",
+        "capsule_title": "Zero-Upload Browser PDF Processing",
+        "capsule_text": "Most online PDF sites upload your confidential bank statements, tax filings, or ID scans to remote cloud servers. Tech Boss PDF Studio processes every byte locally inside your browser tab using WebAssembly-free JavaScript (pdf-lib)—nothing ever leaves your device.",
+        "extra_scripts": ["/js/pdf-lib.min.js"],
+        "tool_html": """
+        <section id="pdfStudioTool" class="tool-section max-w-4xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div class="flex flex-wrap gap-2">
+            <button id="pdfModeMergeBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow">📑 Merge Multiple PDFs</button>
+            <button id="pdfModeSplitBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300">✂️ Split / Extract Pages</button>
+          </div>
+
+          <div id="pdfMergePanel" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Select 2+ PDF Files (Files Stay On Your Device)</label>
+              <input id="pdfMergeInput" type="file" accept="application/pdf,.pdf" multiple class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white" />
+            </div>
+            <div id="pdfMergeFileList" class="space-y-2 text-xs"></div>
+            <button id="pdfRunMergeBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition-colors">
+              📑 Merge PDFs Locally (Zero Upload)
+            </button>
+          </div>
+
+          <div id="pdfSplitPanel" class="hidden space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Select Single PDF File</label>
+                <input id="pdfSplitInput" type="file" accept="application/pdf,.pdf" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Pages to Extract (e.g. 1-3, 5, 7-9)</label>
+                <input id="pdfSplitRanges" type="text" value="1-2" placeholder="1-3, 5" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-mono text-gray-900 dark:text-white" />
+              </div>
+            </div>
+            <button id="pdfRunSplitBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition-colors">
+              ✂️ Extract Pages to New PDF
+            </button>
+          </div>
+
+          <div id="pdfStudioResult" class="hidden p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700"></div>
+        </section>
+        """,
+        "tool_js": """
+        (function() {
+          const modeMergeBtn = document.getElementById('pdfModeMergeBtn');
+          const modeSplitBtn = document.getElementById('pdfModeSplitBtn');
+          const mergePanel = document.getElementById('pdfMergePanel');
+          const splitPanel = document.getElementById('pdfSplitPanel');
+          const mergeInput = document.getElementById('pdfMergeInput');
+          const mergeList = document.getElementById('pdfMergeFileList');
+          const runMergeBtn = document.getElementById('pdfRunMergeBtn');
+          const splitInput = document.getElementById('pdfSplitInput');
+          const splitRanges = document.getElementById('pdfSplitRanges');
+          const runSplitBtn = document.getElementById('pdfRunSplitBtn');
+          const resultBox = document.getElementById('pdfStudioResult');
+          if (!modeMergeBtn || !resultBox) return;
+
+          let queuedFiles = [];
+
+          modeMergeBtn.addEventListener('click', () => {
+            mergePanel.classList.remove('hidden'); splitPanel.classList.add('hidden');
+            modeMergeBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow';
+            modeSplitBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300';
+            resultBox.classList.add('hidden');
+          });
+          modeSplitBtn.addEventListener('click', () => {
+            splitPanel.classList.remove('hidden'); mergePanel.classList.add('hidden');
+            modeSplitBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow';
+            modeMergeBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300';
+            resultBox.classList.add('hidden');
+          });
+
+          function renderQueue() {
+            mergeList.innerHTML = queuedFiles.map((f, i) => `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+                <span class="truncate font-semibold">${i + 1}. ${f.name} (${(f.size / 1024).toFixed(1)} KB)</span>
+                <div class="flex items-center gap-1 flex-shrink-0">
+                  <button type="button" data-mv="-1" data-idx="${i}" class="px-2 py-1 rounded bg-white dark:bg-slate-700 border border-gray-200 dark:border-slate-600 font-bold">↑</button>
+                  <button type="button" data-mv="1" data-idx="${i}" class="px-2 py-1 rounded bg-white dark:bg-slate-700 border border-gray-200 dark:border-slate-600 font-bold">↓</button>
+                  <button type="button" data-del="${i}" class="px-2 py-1 rounded bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold">✕</button>
+                </div>
+              </div>
+            `).join('');
+            mergeList.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => {
+              const idx = parseInt(b.dataset.idx, 10), dir = parseInt(b.dataset.mv, 10);
+              const target = idx + dir;
+              if (target >= 0 && target < queuedFiles.length) {
+                const tmp = queuedFiles[idx]; queuedFiles[idx] = queuedFiles[target]; queuedFiles[target] = tmp;
+                renderQueue();
+              }
+            }));
+            mergeList.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+              queuedFiles.splice(parseInt(b.dataset.del, 10), 1);
+              renderQueue();
+            }));
+          }
+
+          mergeInput.addEventListener('change', () => {
+            queuedFiles = queuedFiles.concat(Array.from(mergeInput.files || []));
+            mergeInput.value = '';
+            renderQueue();
+          });
+
+          function showDownload(bytes, filename, summaryHtml) {
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            resultBox.innerHTML = `
+              ${summaryHtml}
+              <a href="${url}" download="${filename}" class="inline-block mt-3 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">⬇ Download ${filename} (${(bytes.byteLength / 1024).toFixed(1)} KB)</a>
+            `;
+            resultBox.classList.remove('hidden');
+          }
+
+          runMergeBtn.addEventListener('click', async () => {
+            if (!window.PDFLib) { resultBox.innerHTML = '<p class="text-xs font-bold text-rose-600">PDF engine still loading—please retry in 1 second.</p>'; resultBox.classList.remove('hidden'); return; }
+            if (queuedFiles.length < 2) { resultBox.innerHTML = '<p class="text-xs font-bold text-rose-600">Select at least 2 PDF files to merge.</p>'; resultBox.classList.remove('hidden'); return; }
+            try {
+              const outDoc = await window.PDFLib.PDFDocument.create();
+              let totalPages = 0;
+              for (const f of queuedFiles) {
+                const buf = await f.arrayBuffer();
+                const src = await window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+                const copied = await outDoc.copyPages(src, src.getPageIndices());
+                copied.forEach(p => outDoc.addPage(p));
+                totalPages += copied.length;
+              }
+              const pdfBytes = await outDoc.save();
+              showDownload(pdfBytes, 'merged-techboss.pdf', `<h3 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">Merged ${queuedFiles.length} PDFs (${totalPages} total pages) locally</h3>`);
+            } catch (e) {
+              resultBox.innerHTML = `<p class="text-xs font-bold text-rose-600">Could not read one of the PDFs (${e.message}). Ensure files are not password-locked.</p>`;
+              resultBox.classList.remove('hidden');
+            }
+          });
+
+          runSplitBtn.addEventListener('click', async () => {
+            if (!window.PDFLib) return;
+            const file = splitInput.files && splitInput.files[0];
+            if (!file) { resultBox.innerHTML = '<p class="text-xs font-bold text-rose-600">Please choose a PDF file first.</p>'; resultBox.classList.remove('hidden'); return; }
+            try {
+              const src = await window.PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+              const maxPage = src.getPageCount();
+              const indices = [];
+              const rawParts = (splitRanges.value || '1').split(',');
+              for (const part of rawParts) {
+                const seg = part.trim();
+                if (!seg) continue;
+                if (seg.includes('-')) {
+                  const [aStr, bStr] = seg.split('-');
+                  const a = Math.max(1, parseInt(aStr, 10) || 1);
+                  const b = Math.min(maxPage, parseInt(bStr, 10) || maxPage);
+                  for (let p = a; p <= b; p++) indices.push(p - 1);
+                } else {
+                  const p = parseInt(seg, 10);
+                  if (p >= 1 && p <= maxPage) indices.push(p - 1);
+                }
+              }
+              const unique = [...new Set(indices)];
+              if (unique.length === 0) {
+                resultBox.innerHTML = `<p class="text-xs font-bold text-rose-600">No valid pages matched (this PDF has ${maxPage} pages).</p>`;
+                resultBox.classList.remove('hidden');
+                return;
+              }
+              const outDoc = await window.PDFLib.PDFDocument.create();
+              const copied = await outDoc.copyPages(src, unique);
+              copied.forEach(p => outDoc.addPage(p));
+              const pdfBytes = await outDoc.save();
+              showDownload(pdfBytes, 'extracted-pages-techboss.pdf', `<h3 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">Extracted ${unique.length} of ${maxPage} pages cleanly</h3>`);
+            } catch (e) {
+              resultBox.innerHTML = `<p class="text-xs font-bold text-rose-600">Split failed: ${e.message}</p>`;
+              resultBox.classList.remove('hidden');
+            }
+          });
+        })();
+        """,
+        "guide_title": "Why Merge & Split PDFs Locally Instead of Cloud Converters?",
+        "guide_html": """
+        <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-3">🔒 Zero-Upload Architecture: Powered locally by pdf-lib inside your browser memory. Bank statements, IRD PAN slips, NOC applications, and rental contracts never hit an external server.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Traditional free PDF websites upload sensitive documents to third-party cloud queues before processing. Tech Boss Private PDF Studio reads binary pages directly from local disk memory (`File.arrayBuffer()`), copies or reorders page trees cleanly without rasterizing text quality, and saves a fresh standard PDF immediately.</p>
+        <ul class="list-disc pl-5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-1.5 mb-3">
+          <li><strong>Reorder Before Merging:</strong> Use the ↑ and ↓ buttons to put cover pages, citizenship copies, or tax receipts in exact submission sequence.</li>
+          <li><strong>Page Range Syntax:</strong> Extract single pages or intervals cleanly using comma syntax like <code>1-3, 5, 8-10</code>.</li>
+          <li><strong>Converting Photos to PDF?</strong> Use our dedicated <a href="/tools/image-to-pdf-converter-nepal-docs/" class="text-blue-600 underline font-semibold">Image to PDF Document Maker</a> for citizenship front-and-back scans or multi-photo PDFs.</li>
+        </ul>
+        """
+    },
+    {
+        "slug": "image-to-pdf-converter-nepal-docs",
+        "icon": "🗂️",
+        "badge": "Zero-Upload Document PDF Maker",
+        "h1": "Image to PDF Converter — Combine Photos & ID Scans (No Upload)",
+        "title": "Image to PDF Converter Online (Citizenship, Passport, Notes — Zero Upload) — Tech Boss",
+        "description": "Combine JPG, PNG, and WebP photos (citizenship front/back, transcripts, handwritten notes) into one lightweight A4 PDF inside your browser with compression control.",
+        "capsule_title": "Citizenship, Transcript & Multi-Photo to Single PDF",
+        "capsule_text": "Turn multiple JPG, PNG, or WebP phone pictures into one clean, A4-formatted PDF file with adjustable JPEG compression—built for Loksewa, NOC, bank KYC, visa uploads, and assignment PDFs without uploading personal IDs online.",
+        "extra_scripts": ["/js/pdf-lib.min.js"],
+        "tool_html": """
+        <section id="imgToPdfTool" class="tool-section max-w-4xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-1">
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Page Layout</label>
+              <select id="i2pLayout" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="a4_fit" selected>A4 Portrait (Clean Margin)</option>
+                <option value="original">Match Image Dimensions</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Compression Target</label>
+              <select id="i2pQuality" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="0.88|1800">High Clarity (Print / Visa)</option>
+                <option value="0.72|1400" selected>Balanced (Govt Forms / KYC)</option>
+                <option value="0.50|1050">Compact (Tiny Email / Portal Limit)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Add Images (JPG / PNG / WebP)</label>
+              <input id="i2pFiles" type="file" accept="image/*" multiple class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white" />
+            </div>
+          </div>
+          <div id="i2pFileList" class="space-y-2 text-xs"></div>
+          <button id="i2pBuildBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition-colors">
+            🗂️ Create PDF Locally (Zero Upload)
+          </button>
+          <div id="i2pResultBox" class="hidden p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700"></div>
+        </section>
+        """,
+        "tool_js": """
+        (function() {
+          const inp = document.getElementById('i2pFiles');
+          const list = document.getElementById('i2pFileList');
+          const btn = document.getElementById('i2pBuildBtn');
+          const layoutSel = document.getElementById('i2pLayout');
+          const qualSel = document.getElementById('i2pQuality');
+          const box = document.getElementById('i2pResultBox');
+          if (!inp || !btn || !box) return;
+
+          let images = [];
+          function drawList() {
+            list.innerHTML = images.map((f, i) => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700">
+                <span class="truncate font-semibold">Page ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)</span>
+                <div class="flex gap-1">
+                  <button type="button" data-up="${i}" class="px-2 py-1 rounded bg-white dark:bg-slate-700 border border-gray-200 dark:border-slate-600 font-bold">↑</button>
+                  <button type="button" data-rm="${i}" class="px-2 py-1 rounded bg-rose-100 dark:bg-rose-900/40 text-rose-700 font-bold">✕</button>
+                </div>
+              </div>
+            `).join('');
+            list.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => {
+              const i = parseInt(b.dataset.up, 10);
+              if (i > 0) { const t = images[i]; images[i] = images[i - 1]; images[i - 1] = t; drawList(); }
+            }));
+            list.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+              images.splice(parseInt(b.dataset.rm, 10), 1); drawList();
+            }));
+          }
+
+          inp.addEventListener('change', () => {
+            images = images.concat(Array.from(inp.files || []));
+            inp.value = '';
+            drawList();
+          });
+
+          function loadImageCanvas(file, maxDim, q) {
+            return new Promise((resolve, reject) => {
+              const r = new FileReader();
+              r.onload = (ev) => {
+                const img = new Image();
+                img.onload = async () => {
+                  let w = img.width, h = img.height;
+                  if (w > maxDim || h > maxDim) {
+                    const ratio = Math.min(maxDim / w, maxDim / h);
+                    w = Math.round(w * ratio); h = Math.round(h * ratio);
+                  }
+                  const c = document.createElement('canvas');
+                  c.width = w; c.height = h;
+                  const ctx = c.getContext('2d');
+                  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+                  ctx.drawImage(img, 0, 0, w, h);
+                  c.toBlob(async (blob) => {
+                    resolve({ bytes: await blob.arrayBuffer(), w, h });
+                  }, 'image/jpeg', q);
+                };
+                img.onerror = reject;
+                img.src = ev.target.result;
+              };
+              r.onerror = reject;
+              r.readAsDataURL(file);
+            });
+          }
+
+          btn.addEventListener('click', async () => {
+            if (!window.PDFLib) return;
+            if (!images.length) {
+              box.innerHTML = '<p class="text-xs font-bold text-rose-600">Select one or more images first.</p>';
+              box.classList.remove('hidden'); return;
+            }
+            const [qStr, dimStr] = qualSel.value.split('|');
+            const q = parseFloat(qStr), maxDim = parseInt(dimStr, 10);
+            const doc = await window.PDFLib.PDFDocument.create();
+            for (const f of images) {
+              const { bytes, w, h } = await loadImageCanvas(f, maxDim, q);
+              const jpg = await doc.embedJpg(bytes);
+              if (layoutSel.value === 'a4_fit') {
+                const page = doc.addPage([595.28, 841.89]);
+                const pad = 28;
+                const scale = Math.min((595.28 - pad * 2) / w, (841.89 - pad * 2) / h);
+                const dw = w * scale, dh = h * scale;
+                page.drawImage(jpg, { x: (595.28 - dw) / 2, y: (841.89 - dh) / 2, width: dw, height: dh });
+              } else {
+                const page = doc.addPage([w, h]);
+                page.drawImage(jpg, { x: 0, y: 0, width: w, height: h });
+              }
+            }
+            const pdfBytes = await doc.save();
+            const url = URL.createObjectURL(new Blob([pdfBytes], { type: 'application/pdf' }));
+            box.innerHTML = `
+              <h3 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400 mb-2">PDF Created: ${images.length} Page(s) — ${(pdfBytes.byteLength / 1024).toFixed(1)} KB</h3>
+              <a href="${url}" download="documents-techboss.pdf" class="inline-block px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow">⬇ Download PDF</a>
+            `;
+            box.classList.remove('hidden');
+          });
+        })();
+        """,
+        "guide_title": "Combining Citizenship Copies, Transcripts & Photos for Online Forms",
+        "guide_html": """
+        <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-3">🔒 Privacy Proof: Your citizenship front/back scans, academic mark sheets, and passport documents are normalized on HTML5 Canvas inside your device—zero cloud upload.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Portals such as <a href="/noc-no-objection-certificate-nepal-online-application-study-abroad-2026/" class="text-blue-600 underline font-semibold">MoEST NOC</a>, bank KYC forms, and scholarship portals regularly ask candidates to combine front and back ID scans or multi-page transcripts into a single PDF under 1MB. Selecting <strong>Balanced</strong> or <strong>Compact</strong> automatically resizes massive 12MP smartphone photos before building a standard A4 PDF.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Need individual JPEG files under 50KB or 100KB instead of PDF? Use our <a href="/tools/nepal-govt-photo-document-compressor/" class="text-blue-600 underline font-semibold">Nepal Govt Form Photo Compressor</a> or combine existing PDFs with our <a href="/tools/private-pdf-merge-split-studio/" class="text-blue-600 underline font-semibold">Private PDF Merge &amp; Split Studio</a>.</p>
+        """
+    },
+    {
+        "slug": "image-converter-resizer-exif-remover",
+        "icon": "🖼️",
+        "badge": "Image Format & Privacy Utility",
+        "h1": "WebP, PNG & JPG Converter, Resizer & EXIF GPS Stripper",
+        "title": "Image Converter (WebP/PNG/JPG), Resizer & EXIF Remover (No Upload) — Tech Boss",
+        "description": "Convert WebP to JPG/PNG, shrink high-res images to web dimensions, and automatically strip hidden EXIF camera serial & GPS location data in your browser.",
+        "capsule_title": "Convert Formats + Erase Hidden EXIF/GPS Metadata",
+        "capsule_text": "Smartphone photos embed exact GPS coordinates, camera model, and timestamps inside EXIF headers. Re-encoding images cleanly on HTML5 Canvas converts WebP, PNG, and JPG locally while automatically stripping all sensitive EXIF and GPS metadata.",
+        "tool_html": """
+        <section id="imgConvTool" class="tool-section max-w-4xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Output Format</label>
+              <select id="icFormat" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="image/webp|webp" selected>WebP (Smallest Web)</option>
+                <option value="image/jpeg|jpg">JPG / JPEG (Universal)</option>
+                <option value="image/png|png">PNG (Lossless / Transparent)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Max Width (px)</label>
+              <select id="icMaxW" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="0" selected>Keep Original Size</option>
+                <option value="1920">1920px (Full HD)</option>
+                <option value="1200">1200px (Blog / OG Card)</option>
+                <option value="800">800px (Web Thumb)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Quality (1–100%)</label>
+              <input id="icQuality" type="number" min="10" max="100" value="85" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-bold text-gray-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Choose Images</label>
+              <input id="icFiles" type="file" accept="image/*" multiple class="w-full px-2.5 py-2 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white" />
+            </div>
+          </div>
+          <button id="icRunBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition-colors">
+            🖼️ Convert &amp; Strip EXIF Metadata
+          </button>
+          <div id="icResultBox" class="hidden space-y-3 p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700"></div>
+        </section>
+        """,
+        "tool_js": """
+        (function() {
+          const filesIn = document.getElementById('icFiles');
+          const fmtSel = document.getElementById('icFormat');
+          const maxWIn = document.getElementById('icMaxW');
+          const qualIn = document.getElementById('icQuality');
+          const btn = document.getElementById('icRunBtn');
+          const box = document.getElementById('icResultBox');
+          if (!btn || !box) return;
+
+          btn.addEventListener('click', async () => {
+            const files = Array.from(filesIn.files || []);
+            if (!files.length) {
+              box.innerHTML = '<p class="text-xs font-bold text-rose-600">Select one or more images first.</p>';
+              box.classList.remove('hidden'); return;
+            }
+            const [mime, ext] = fmtSel.value.split('|');
+            const maxW = parseInt(maxWIn.value, 10) || 0;
+            const q = Math.min(1, Math.max(0.1, (parseFloat(qualIn.value) || 85) / 100));
+            const rows = [];
+
+            for (const f of files) {
+              const out = await new Promise((res) => {
+                const r = new FileReader();
+                r.onload = (ev) => {
+                  const img = new Image();
+                  img.onload = () => {
+                    let w = img.width, h = img.height;
+                    if (maxW > 0 && w > maxW) {
+                      h = Math.round(h * (maxW / w));
+                      w = maxW;
+                    }
+                    const c = document.createElement('canvas');
+                    c.width = w; c.height = h;
+                    const ctx = c.getContext('2d');
+                    if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+                    ctx.drawImage(img, 0, 0, w, h);
+                    c.toBlob((blob) => {
+                      const url = URL.createObjectURL(blob);
+                      const base = f.name.replace(/\\.[^.]+$/, '');
+                      res({ name: `${base}-clean.${ext}`, url, oldKb: (f.size / 1024).toFixed(1), newKb: (blob.size / 1024).toFixed(1), w, h });
+                    }, mime, q);
+                  };
+                  img.src = ev.target.result;
+                };
+                r.readAsDataURL(f);
+              });
+              rows.push(out);
+            }
+
+            box.innerHTML = `
+              <h3 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">Converted ${rows.length} Image(s) — EXIF &amp; GPS Metadata Stripped</h3>
+              ${rows.map(r => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs">
+                  <span><strong>${r.name}</strong> • ${r.w}×${r.h} • ${r.oldKb} KB &rarr; <strong class="text-emerald-600">${r.newKb} KB</strong></span>
+                  <a href="${r.url}" download="${r.name}" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center">⬇ Download</a>
+                </div>
+              `).join('')}
+            `;
+            box.classList.remove('hidden');
+          });
+        })();
+        """,
+        "guide_title": "Why Strip EXIF Metadata & Convert Images to WebP Locally?",
+        "guide_html": """
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Photos taken on iPhones and Android devices routinely embed latitude/longitude GPS coordinates, lens serials, and device models inside EXIF blocks. By drawing pixel buffers cleanly onto an HTML5 Canvas element inside your browser, Tech Boss re-encodes fresh <strong>WebP, JPG, or PNG</strong> files with zero metadata headers and zero external uploads.</p>
+        <ul class="list-disc pl-5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-1.5">
+          <li><strong>WebP for Core Web Vitals:</strong> Converting hero PNG/JPG images to 85% WebP typically shrinks file payloads by 35%–70% without visible quality loss.</li>
+          <li><strong>Compatible Transparency:</strong> Choose <strong>PNG</strong> or <strong>WebP</strong> to retain transparent backgrounds, or <strong>JPG</strong> for universal government and email compatibility.</li>
+        </ul>
+        """
+    },
+    {
+        "slug": "qr-code-wifi-generator",
+        "icon": "📱",
+        "badge": "Instant Vector & PNG QR Studio",
+        "h1": "QR Code & Wi-Fi Password Share Card Generator (Zero Tracking)",
+        "title": "Free QR Code & Wi-Fi Share Card Generator (SVG/PNG, No Expiry) — Tech Boss",
+        "description": "Generate permanent, zero-tracking QR codes for URLs, home/cafe Wi-Fi logins, and plain text with crisp vector SVG and high-DPI PNG downloads directly in your browser.",
+        "capsule_title": "Permanent Direct QR Codes — Never Expire",
+        "capsule_text": "Many free QR generators wrap your URL inside a tracking shortener that expires after 14 days unless you pay a monthly fee. This browser-local generator encodes your exact URL or Wi-Fi credentials directly into a permanent SVG and PNG matrix.",
+        "extra_scripts": ["/js/qrcode.min.js"],
+        "tool_html": """
+        <section id="qrTool" class="tool-section max-w-4xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">QR Payload Type</label>
+              <select id="qrType" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="url" selected>Website URL or Plain Text</option>
+                <option value="wifi">Wi-Fi Auto-Connect Card (WPA/WPA2)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">PNG Export Size</label>
+              <select id="qrSize" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="320">Standard (320×320 px)</option>
+                <option value="512" selected>Print / Card (512×512 px)</option>
+                <option value="1024">High-Res Poster (1024×1024 px)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="qrUrlInputs">
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">URL or Text</label>
+            <input id="qrTextInput" type="text" value="https://imtechboss.com/tools/" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm text-gray-900 dark:text-white" />
+          </div>
+
+          <div id="qrWifiInputs" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Wi-Fi Network Name (SSID)</label>
+              <input id="qrSsid" type="text" placeholder="MyHomeWiFi_5G" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm text-gray-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Wi-Fi Password</label>
+              <input id="qrPass" type="text" placeholder="Password123" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm text-gray-900 dark:text-white" />
+            </div>
+          </div>
+
+          <button id="qrGenBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition-colors">
+            📱 Generate Static QR Code
+          </button>
+
+          <div id="qrResultBox" class="hidden p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700 flex flex-col sm:flex-row items-center gap-6"></div>
+        </section>
+        """,
+        "tool_js": """
+        (function() {
+          const typeSel = document.getElementById('qrType');
+          const urlBox = document.getElementById('qrUrlInputs');
+          const wifiBox = document.getElementById('qrWifiInputs');
+          const genBtn = document.getElementById('qrGenBtn');
+          const resBox = document.getElementById('qrResultBox');
+          if (!typeSel || !genBtn || !resBox) return;
+
+          typeSel.addEventListener('change', () => {
+            const isWifi = typeSel.value === 'wifi';
+            urlBox.classList.toggle('hidden', isWifi);
+            wifiBox.classList.toggle('hidden', !isWifi);
+          });
+
+          genBtn.addEventListener('click', () => {
+            if (!window.qrcode) return;
+            let payload = '';
+            if (typeSel.value === 'wifi') {
+              const ssid = (document.getElementById('qrSsid').value || '').trim();
+              const pass = (document.getElementById('qrPass').value || '').trim();
+              if (!ssid) { resBox.innerHTML = '<p class="text-xs font-bold text-rose-600">Enter your Wi-Fi SSID first.</p>'; resBox.classList.remove('hidden'); return; }
+              payload = `WIFI:T:WPA;S:${ssid};P:${pass};;`;
+            } else {
+              payload = (document.getElementById('qrTextInput').value || '').trim();
+              if (!payload) { resBox.innerHTML = '<p class="text-xs font-bold text-rose-600">Enter a URL or text first.</p>'; resBox.classList.remove('hidden'); return; }
+            }
+
+            const size = parseInt(document.getElementById('qrSize').value, 10) || 512;
+            const qr = window.qrcode(0, 'M');
+            qr.addData(payload);
+            qr.make();
+
+            const count = qr.getModuleCount();
+            const pad = 20;
+            const canvas = document.createElement('canvas');
+            canvas.width = size; canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+            const cell = (size - pad * 2) / count;
+            ctx.fillStyle = '#0f172a';
+            for (let r = 0; r < count; r++) {
+              for (let c = 0; c < count; c++) {
+                if (qr.isDark(r, c)) ctx.fillRect(Math.floor(pad + c * cell), Math.floor(pad + r * cell), Math.ceil(cell), Math.ceil(cell));
+              }
+            }
+            const pngUrl = canvas.toDataURL('image/png');
+            const svgStr = qr.createSvgTag(6, 4);
+            const svgUrl = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml' }));
+
+            resBox.innerHTML = `
+              <img src="${pngUrl}" alt="Generated QR Code" class="w-40 h-40 rounded-xl border border-gray-200 dark:border-slate-700 bg-white p-1" />
+              <div class="space-y-3 text-xs">
+                <h3 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">Static Zero-Expiry QR Code Ready (${size}×${size} PNG &amp; Vector SVG)</h3>
+                <p class="text-gray-600 dark:text-gray-300 font-mono break-all">${payload.slice(0, 120)}</p>
+                <div class="flex flex-wrap gap-2">
+                  <a href="${pngUrl}" download="techboss-qr-${size}px.png" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">⬇ Download PNG</a>
+                  <a href="${svgUrl}" download="techboss-qr.svg" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">⬇ Download SVG</a>
+                </div>
+              </div>
+            `;
+            resBox.classList.remove('hidden');
+          });
+        })();
+        """,
+        "guide_title": "Static vs Dynamic QR Codes — Why Direct Encoding Matters",
+        "guide_html": """
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Many online "free" QR builders secretly encode a tracking redirect URL (like <code>qrs.ly/...</code>) that shuts off your menu or card unless you pay recurring SaaS fees. Static QR codes encode your final URL or <code>WIFI:T:WPA;S:...</code> payload directly inside the pixels so they work forever with zero servers or internet dependency for Wi-Fi sharing.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Pairing a printed Wi-Fi QR card with proper router placement? Check our <a href="/tools/nepal-isp-router-mesh-advisor/" class="text-blue-600 underline font-semibold">Nepal ISP Wi-Fi Mesh Advisor</a>.</p>
+        """
+    },
+    {
+        "slug": "developer-crypto-password-hash-generator",
+        "icon": "🔐",
+        "badge": "WebCrypto Security & Hash Toolkit",
+        "h1": "Zero-Trust Password, SHA-256/512 File Hash, UUID & Base64 Toolkit",
+        "title": "Password Generator, SHA-256 File Checksum, UUID v4 & Base64 Tool — Tech Boss",
+        "description": "Generate cryptographically secure passwords via WebCrypto CSPRNG, verify SHA-256/SHA-512 checksums on local files with zero upload, create UUID v4s, and encode Base64.",
+        "capsule_title": "100% Native WebCrypto CSPRNG — Zero Network Requests",
+        "capsule_text": "Uses your browser's hardware-backed window.crypto.getRandomValues() and crypto.subtle.digest() APIs directly. Passwords, private keys, and local installer files never touch the internet.",
+        "tool_html": """
+        <section id="cryptoToolkit" class="tool-section max-w-4xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div class="p-4 rounded-2xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-3">
+            <h3 class="text-sm font-extrabold text-gray-900 dark:text-white">1. CSPRNG Password &amp; API Secret Generator</h3>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <label class="font-bold">Length: <input id="pwLen" type="number" min="8" max="64" value="20" class="w-16 ml-1 px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-gray-300 dark:border-slate-600 font-bold" /></label>
+              <label class="flex items-center gap-1.5 font-semibold"><input id="pwSym" type="checkbox" checked class="accent-blue-600" /> Symbols (!@#$%)</label>
+              <button id="pwGenBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold">🔐 Generate Secure Password</button>
+            </div>
+            <div id="pwOutBox" class="hidden flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-500/40 font-mono text-xs sm:text-sm font-bold break-all"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-3">
+            <h3 class="text-sm font-extrabold text-gray-900 dark:text-white">2. Local File / Text SHA-256 &amp; SHA-512 Integrity Checksum</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <input id="hashTextIn" type="text" placeholder="Type text to hash OR pick a local file..." class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700" />
+              <input id="hashFileIn" type="file" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700" />
+            </div>
+            <button id="hashRunBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">🛡️ Compute SHA-256 &amp; SHA-512</button>
+            <div id="hashOutBox" class="hidden p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 font-mono text-[11px] break-all space-y-1"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700 space-y-3">
+            <h3 class="text-sm font-extrabold text-gray-900 dark:text-white">3. Bulk UUID v4 &amp; Base64 (UTF-8 Safe)</h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button id="uuidBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">🆔 Generate 5× UUID v4</button>
+              <button id="b64EncBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 text-white font-bold">Base64 Encode Text Above</button>
+              <button id="b64DecBtn" type="button" class="px-4 py-2 rounded-xl bg-gray-200 dark:bg-slate-700 text-gray-900 dark:text-white font-bold">Base64 Decode</button>
+            </div>
+            <pre id="utilOutBox" class="hidden p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs font-mono overflow-x-auto"></pre>
+          </div>
+        </section>
+        """,
+        "tool_js": """
+        (function() {
+          const pwBtn = document.getElementById('pwGenBtn');
+          const pwBox = document.getElementById('pwOutBox');
+          const hashBtn = document.getElementById('hashRunBtn');
+          const hashBox = document.getElementById('hashOutBox');
+          const uuidBtn = document.getElementById('uuidBtn');
+          const b64E = document.getElementById('b64EncBtn');
+          const b64D = document.getElementById('b64DecBtn');
+          const utilBox = document.getElementById('utilOutBox');
+          if (!pwBtn || !hashBtn) return;
+
+          pwBtn.addEventListener('click', () => {
+            const len = Math.min(64, Math.max(8, parseInt(document.getElementById('pwLen').value, 10) || 20));
+            const useSym = document.getElementById('pwSym').checked;
+            const chars = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789' + (useSym ? '!@#$%^&*_-+=?' : '');
+            const arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+            let out = '';
+            for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+            pwBox.innerHTML = `<span>${out}</span><button type="button" id="copyPwOnce" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold flex-shrink-0">Copy</button>`;
+            pwBox.classList.remove('hidden');
+            document.getElementById('copyPwOnce').addEventListener('click', (e) => {
+              navigator.clipboard?.writeText(out); e.target.textContent = 'Copied!';
+            });
+          });
+
+          async function digestHex(algo, buf) {
+            const hash = await window.crypto.subtle.digest(algo, buf);
+            return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+
+          hashBtn.addEventListener('click', async () => {
+            const fIn = document.getElementById('hashFileIn');
+            const tIn = document.getElementById('hashTextIn').value;
+            let buf;
+            let label = 'Text input';
+            if (fIn.files && fIn.files[0]) {
+              buf = await fIn.files[0].arrayBuffer();
+              label = `${fIn.files[0].name} (${(buf.byteLength / 1024).toFixed(1)} KB)`;
+            } else {
+              buf = new TextEncoder().encode(tIn);
+            }
+            const [h256, h512] = await Promise.all([digestHex('SHA-256', buf), digestHex('SHA-512', buf)]);
+            hashBox.innerHTML = `<div><strong>Target:</strong> ${label}</div><div><strong>SHA-256:</strong> ${h256}</div><div><strong>SHA-512:</strong> ${h512}</div>`;
+            hashBox.classList.remove('hidden');
+          });
+
+          uuidBtn.addEventListener('click', () => {
+            const ids = Array.from({ length: 5 }, () => window.crypto.randomUUID());
+            utilBox.textContent = ids.join('\\n');
+            utilBox.classList.remove('hidden');
+          });
+          b64E.addEventListener('click', () => {
+            const txt = document.getElementById('hashTextIn').value;
+            const bytes = new TextEncoder().encode(txt);
+            let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+            utilBox.textContent = btoa(bin);
+            utilBox.classList.remove('hidden');
+          });
+          b64D.addEventListener('click', () => {
+            try {
+              const bin = atob(document.getElementById('hashTextIn').value.trim());
+              const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+              utilBox.textContent = new TextDecoder().decode(bytes);
+            } catch (e) { utilBox.textContent = 'Invalid Base64 string.'; }
+            utilBox.classList.remove('hidden');
+          });
+        })();
+        """,
+        "guide_title": "Verifying Checksums & Passwords Using Browser WebCrypto",
+        "guide_html": """
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Never generate passwords or paste API keys into server-side websites. Modern browsers expose the W3C Web Cryptography API (<code>window.crypto.getRandomValues</code> and <code>crypto.subtle.digest</code>) directly from OS entropy pools, letting you audit Windows ISOs, open-source GGUF weights, and APKs for tampering locally.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">Want to store generated secrets safely or format JWT tokens? Read our <a href="/best-password-managers-2026-free-paid/" class="text-blue-600 underline font-semibold">Best Zero-Knowledge Password Managers Guide</a> or open our <a href="/tools/json-jwt-cron-dev-toolkit/" class="text-blue-600 underline font-semibold">JSON, JWT &amp; Cron Dev Toolkit</a>.</p>
+        """
+    },
 ]
 
 
@@ -2020,6 +2712,7 @@ def render_extended_tools(root_dir, existing_tools_summary):
     for cfg in EXTENDED_TOOLS:
         slug = cfg["slug"]
         canonical_url = f"https://imtechboss.com/tools/{slug}/"
+        extra_scripts_html = "".join(f'  <script src="{src}"></script>\n' for src in cfg.get("extra_scripts", []))
         other_tools_html = ""
         for other in all_links:
             if other["slug"] == slug:
@@ -2105,7 +2798,7 @@ def render_extended_tools(root_dir, existing_tools_summary):
       </a>
       <nav class="flex items-center gap-2 sm:gap-4 text-xs font-semibold overflow-x-auto whitespace-nowrap">
         <a href="/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600">Home</a>
-        <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold">All 27 Tools</a>
+        <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold">All 32 Tools</a>
         <a href="/nepal/" class="text-emerald-600 dark:text-emerald-400 font-bold">Nepal Hub</a>
         <a href="/compare/" class="text-rose-600 dark:text-rose-400">Compare</a>
         <a href="/about/" class="hidden sm:inline text-gray-600 dark:text-gray-300">About</a>
@@ -2143,7 +2836,7 @@ def render_extended_tools(root_dir, existing_tools_summary):
     <section class="border-t border-gray-200 dark:border-slate-800 pt-8 mb-8">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-bold text-base sm:text-lg text-gray-900 dark:text-white">Explore More Free Interactive Tools</h3>
-        <a href="/tools/" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">View All 27 Tools &rarr;</a>
+        <a href="/tools/" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">View All 32 Tools &rarr;</a>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">{other_tools_html}</div>
     </section>
@@ -2163,7 +2856,7 @@ def render_extended_tools(root_dir, existing_tools_summary):
     </div>
   </footer>
 
-  <script>
+  {extra_scripts_html}<script>
     const tbThemeBtn = document.getElementById('themeToggleBtn');
     if (tbThemeBtn) tbThemeBtn.addEventListener('click', () => {{
       const isDark = document.documentElement.classList.toggle('dark');

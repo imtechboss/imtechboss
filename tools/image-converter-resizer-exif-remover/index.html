@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQDRHTFW7Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HQDRHTFW7Q');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-adsense-account" content="ca-pub-1043419685176632">
+  <title>Image Converter (WebP/PNG/JPG), Resizer & EXIF Remover (No Upload) — Tech Boss</title>
+  <meta name="description" content="Convert WebP to JPG/PNG, shrink high-res images to web dimensions, and automatically strip hidden EXIF camera serial & GPS location data in your browser.">
+  <link rel="canonical" href="https://imtechboss.com/tools/image-converter-resizer-exif-remover/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://imtechboss.com/tools/image-converter-resizer-exif-remover/">
+  <meta property="og:title" content="Image Converter (WebP/PNG/JPG), Resizer & EXIF Remover (No Upload) — Tech Boss">
+  <meta property="og:description" content="Convert WebP to JPG/PNG, shrink high-res images to web dimensions, and automatically strip hidden EXIF camera serial & GPS location data in your browser.">
+  <meta property="og:site_name" content="Tech Boss">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Converter (WebP/PNG/JPG), Resizer & EXIF Remover (No Upload) — Tech Boss">
+  <meta name="twitter:description" content="Convert WebP to JPG/PNG, shrink high-res images to web dimensions, and automatically strip hidden EXIF camera serial & GPS location data in your browser.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2250%22>TB</text></svg>">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "WebP, PNG & JPG Converter, Resizer & EXIF GPS Stripper",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://imtechboss.com/tools/image-converter-resizer-exif-remover/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Tech Boss", "url": "https://imtechboss.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://imtechboss.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://imtechboss.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "WebP, PNG & JPG Converter, Resizer & EXIF GPS Stripper", "item": "https://imtechboss.com/tools/image-converter-resizer-exif-remover/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/css/styles.min.css?v=1.0">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("pulse_theme");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (savedTheme === "dark" || (!savedTheme && systemDark)) document.documentElement.classList.add("dark");
+    } catch (e) {}
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-slate-950 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col justify-between font-sans transition-colors duration-200">
+  <header class="border-b border-gray-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm">TB</div>
+        <div class="flex flex-col">
+          <span class="text-base font-extrabold tracking-tight text-gray-950 dark:text-white">Tech Boss</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Interactive Tools Suite</span>
+        </div>
+      </a>
+      <nav class="flex items-center gap-2 sm:gap-4 text-xs font-semibold overflow-x-auto whitespace-nowrap">
+        <a href="/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600">Home</a>
+        <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold">All 32 Tools</a>
+        <a href="/nepal/" class="text-emerald-600 dark:text-emerald-400 font-bold">Nepal Hub</a>
+        <a href="/compare/" class="text-rose-600 dark:text-rose-400">Compare</a>
+        <a href="/about/" class="hidden sm:inline text-gray-600 dark:text-gray-300">About</a>
+        <a href="/contact/" class="hidden sm:inline text-gray-600 dark:text-gray-300">Contact</a>
+        <button id="themeToggleBtn" class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800" aria-label="Toggle Dark Mode">🌓</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 py-8 sm:py-10 w-full">
+    <nav class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-6" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-blue-600">Home</a><span>/</span>
+      <a href="/tools/" class="hover:text-blue-600">Tools</a><span>/</span>
+      <span class="text-gray-900 dark:text-gray-200 font-semibold truncate">WebP, PNG & JPG Converter, Resizer & EXIF GPS Stripper</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-[11px] font-bold uppercase tracking-wider mb-3">
+        🖼️ Image Format & Privacy Utility
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-black text-gray-950 dark:text-white tracking-tight mb-3">WebP, PNG & JPG Converter, Resizer & EXIF GPS Stripper</h1>
+      <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/60 text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+        <strong class="text-blue-800 dark:text-blue-300 font-bold block mb-1">⚡ Convert Formats + Erase Hidden EXIF/GPS Metadata</strong>
+        Smartphone photos embed exact GPS coordinates, camera model, and timestamps inside EXIF headers. Re-encoding images cleanly on HTML5 Canvas converts WebP, PNG, and JPG locally while automatically stripping all sensitive EXIF and GPS metadata.
+      </div>
+    </div>
+
+    <div class="mb-12">
+        <section id="imgConvTool" class="tool-section max-w-4xl mx-auto bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Output Format</label>
+              <select id="icFormat" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="image/webp|webp" selected>WebP (Smallest Web)</option>
+                <option value="image/jpeg|jpg">JPG / JPEG (Universal)</option>
+                <option value="image/png|png">PNG (Lossless / Transparent)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Max Width (px)</label>
+              <select id="icMaxW" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-900 dark:text-white">
+                <option value="0" selected>Keep Original Size</option>
+                <option value="1920">1920px (Full HD)</option>
+                <option value="1200">1200px (Blog / OG Card)</option>
+                <option value="800">800px (Web Thumb)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Quality (1–100%)</label>
+              <input id="icQuality" type="number" min="10" max="100" value="85" class="w-full px-3 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-sm font-bold text-gray-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-2">Choose Images</label>
+              <input id="icFiles" type="file" accept="image/*" multiple class="w-full px-2.5 py-2 rounded-xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs text-gray-900 dark:text-white" />
+            </div>
+          </div>
+          <button id="icRunBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition-colors">
+            🖼️ Convert &amp; Strip EXIF Metadata
+          </button>
+          <div id="icResultBox" class="hidden space-y-3 p-5 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-200 dark:border-slate-700"></div>
+        </section>
+        </div>
+
+    <section class="border-t border-gray-200 dark:border-slate-800 pt-8 mb-12">
+      <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4">Why Strip EXIF Metadata & Convert Images to WebP Locally?</h2>
+      
+        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">Photos taken on iPhones and Android devices routinely embed latitude/longitude GPS coordinates, lens serials, and device models inside EXIF blocks. By drawing pixel buffers cleanly onto an HTML5 Canvas element inside your browser, Tech Boss re-encodes fresh <strong>WebP, JPG, or PNG</strong> files with zero metadata headers and zero external uploads.</p>
+        <ul class="list-disc pl-5 text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-1.5">
+          <li><strong>WebP for Core Web Vitals:</strong> Converting hero PNG/JPG images to 85% WebP typically shrinks file payloads by 35%–70% without visible quality loss.</li>
+          <li><strong>Compatible Transparency:</strong> Choose <strong>PNG</strong> or <strong>WebP</strong> to retain transparent backgrounds, or <strong>JPG</strong> for universal government and email compatibility.</li>
+        </ul>
+        
+    </section>
+
+    <section class="border-t border-gray-200 dark:border-slate-800 pt-8 mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-base sm:text-lg text-gray-900 dark:text-white">Explore More Free Interactive Tools</h3>
+        <a href="/tools/" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">View All 32 Tools &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="/tools/monitor-ppi-viewing-distance-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🖥️</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Gaming Monitor PPI, Viewing Distance & Cable Bandwidth Calculator (2026)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Display Ergonomics & Video Bandwidth Diagnostic</p>
+              </div>
+            </a>
+            
+            <a href="/tools/pc-power-supply-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">PC Power Supply (PSU) & System Wattage Calculator (2026)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Hardware Infrastructure & Wattage Diagnostic</p>
+              </div>
+            </a>
+            
+            <a href="/tools/wordpress-hosting-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🌐</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">WordPress Hosting Speed & Server Sizer Calculator (2026)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Web Infrastructure Sizing</p>
+              </div>
+            </a>
+            
+            <a href="/tools/pc-bottleneck-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">PC Bottleneck & Gaming Resolution Calculator (2026)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Hardware Diagnostic</p>
+              </div>
+            </a>
+            
+            <a href="/tools/llm-vram-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🧠</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Local AI & LLM VRAM Sizer (2026 Edition)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">AI & Ollama Sizing</p>
+              </div>
+            </a>
+            
+            <a href="/tools/can-my-pc-run-it/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🎮</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Can My PC Run It? Live Game Requirements Checker (2026)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Gaming Performance</p>
+              </div>
+            </a>
+            
+            <a href="/tools/ai-prompt-studio/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">✨</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">AI Prompt Engineering Studio</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Prompt Studio</p>
+              </div>
+            </a>
+            
+            <a href="/tools/developer-cheat-sheets/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">💻</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Developer & Systems Command Cheat Sheets</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">DevOps & CLI</p>
+              </div>
+            </a>
+            
+            <a href="/tools/gpu-matcher-quiz/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🎯</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">2026 GPU & Hardware Matcher Quiz</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Hardware Matcher</p>
+              </div>
+            </a>
+            
+            <a href="/tools/windows-bsod-error-code-lookup/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🛡️</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Windows BSOD Stop Code & Event ID Lookup</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Windows 11 Diagnostics</p>
+              </div>
+            </a>
+            
+            <a href="/tools/ollama-command-generator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">⚙️</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Ollama CLI & Modelfile Command Generator</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Local AI Engineering</p>
+              </div>
+            </a>
+            
+            <a href="/tools/dual-gpu-vram-split-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🎛️</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Dual-GPU VRAM Split Calculator (llama.cpp & Ollama)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Multi-GPU Local AI</p>
+              </div>
+            </a>
+            
+            <a href="/tools/json-jwt-cron-dev-toolkit/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🧰</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Offline JSON Formatter, JWT Decoder & Cron Explainer</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">100% Client-Side Dev Utilities</p>
+              </div>
+            </a>
+            
+            <a href="/tools/ssd-nvme-pcie-speed-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">💾</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">NVMe SSD PCIe Gen 3 vs Gen 4 vs Gen 5 Speed Calculator</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Storage & Motherboard Engineering</p>
+              </div>
+            </a>
+            
+            <a href="/tools/local-ai-electricity-cost-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">GPU Rig & Local AI Electricity Cost Calculator (USD & NPR)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Global USD & Nepal NEA Tariff</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-laptop-budget-finder/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🇳🇵</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepal Laptop Budget & Specs Finder (NPR 2026)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepal Tech Buying Advisor</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-isp-router-mesh-advisor/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">📡</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepal ISP Router, Wi-Fi 6 Mesh & Ping Optimizer</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepal Fiber & Wi-Fi 6 Planner</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-land-area-converter/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">📐</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepal Land Area Converter (Ropani-Aana & Bigha-Kattha)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepal Land & Cadastral Math</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-salary-tax-ssf-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">💰</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepal Salary Tax, SSF & 5% IT Export Calculator (FY 2083/84)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepal Income Tax & Payroll (FY 2083/84)</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-govt-photo-document-compressor/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🪪</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepal Govt Form Photo & Document Compressor (<100KB / <200KB)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepal Govt Form Image Resizer</p>
+              </div>
+            </a>
+            
+            <a href="/tools/preeti-to-unicode-nepali-converter/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">अ</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Preeti to Unicode Nepali Converter (Instant & Offline)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepali Typography Utility</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-emi-loan-sip-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🏦</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepal Bank Loan EMI & SIP Calculator (NPR)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepal Banking & SIP Planner</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepali-date-converter-bs-to-ad/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">📅</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepali Date Converter (BS ↔ AD) & Exact Age Calculator</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Bikram Sambat & Gregorian Calendar</p>
+              </div>
+            </a>
+            
+            <a href="/tools/romanized-nepali-to-unicode-typing/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">✍️</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Romanized Nepali to Unicode Typing Tool (Instant Devanagari)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepali Phonetic Unicode Typing</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-gpa-percentage-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🎓</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">SEE, +2 NEB & TU GPA to Percentage Calculator Nepal</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">SEE, +2 NEB & TU Academic Grading</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nea-electricity-bill-calculator-nepal/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">NEA Electricity Bill & Inverter Backup Calculator Nepal</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Nepal Electricity Authority Tariff</p>
+              </div>
+            </a>
+            
+            <a href="/tools/nepal-forex-remittance-calculator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">💱</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Nepal Forex & Remittance Calculator (USD, AUD, AED, QAR, GBP → NPR)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">NRB Forex & Remittance NPR</p>
+              </div>
+            </a>
+            
+            <a href="/tools/private-pdf-merge-split-studio/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">📄</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Merge PDF & Split PDF Pages Online (No Upload, 100% Private)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">100% Client-Side PDF Studio</p>
+              </div>
+            </a>
+            
+            <a href="/tools/image-to-pdf-converter-nepal-docs/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🗂️</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Image to PDF Converter — Combine Photos & ID Scans (No Upload)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Zero-Upload Document PDF Maker</p>
+              </div>
+            </a>
+            
+            <a href="/tools/qr-code-wifi-generator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">📱</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">QR Code & Wi-Fi Password Share Card Generator (Zero Tracking)</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">Instant Vector & PNG QR Studio</p>
+              </div>
+            </a>
+            
+            <a href="/tools/developer-crypto-password-hash-generator/" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all flex items-center gap-3 group">
+              <span class="text-2xl">🔐</span>
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Zero-Trust Password, SHA-256/512 File Hash, UUID & Base64 Toolkit</h4>
+                <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">WebCrypto Security & Hash Toolkit</p>
+              </div>
+            </a>
+            </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-12 py-8 text-xs text-gray-500 dark:text-gray-400">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div><span class="font-bold text-gray-800 dark:text-gray-200">Tech Boss</span> &bull; Free Engineering &amp; Nepal Tech Utilities</div>
+      <div class="flex items-center gap-4">
+        <a href="/tools/" class="hover:text-blue-600">All Tools</a>
+        <a href="/about/" class="hover:text-blue-600">About</a>
+        <a href="/privacy/" class="hover:text-blue-600">Privacy</a>
+        <a href="/terms/" class="hover:text-blue-600">Terms</a>
+        <a href="/disclaimer/" class="hover:text-blue-600">Disclaimer</a>
+        <a href="/contact/" class="hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tbThemeBtn = document.getElementById('themeToggleBtn');
+    if (tbThemeBtn) tbThemeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('pulse_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+    
+        (function() {
+          const filesIn = document.getElementById('icFiles');
+          const fmtSel = document.getElementById('icFormat');
+          const maxWIn = document.getElementById('icMaxW');
+          const qualIn = document.getElementById('icQuality');
+          const btn = document.getElementById('icRunBtn');
+          const box = document.getElementById('icResultBox');
+          if (!btn || !box) return;
+
+          btn.addEventListener('click', async () => {
+            const files = Array.from(filesIn.files || []);
+            if (!files.length) {
+              box.innerHTML = '<p class="text-xs font-bold text-rose-600">Select one or more images first.</p>';
+              box.classList.remove('hidden'); return;
+            }
+            const [mime, ext] = fmtSel.value.split('|');
+            const maxW = parseInt(maxWIn.value, 10) || 0;
+            const q = Math.min(1, Math.max(0.1, (parseFloat(qualIn.value) || 85) / 100));
+            const rows = [];
+
+            for (const f of files) {
+              const out = await new Promise((res) => {
+                const r = new FileReader();
+                r.onload = (ev) => {
+                  const img = new Image();
+                  img.onload = () => {
+                    let w = img.width, h = img.height;
+                    if (maxW > 0 && w > maxW) {
+                      h = Math.round(h * (maxW / w));
+                      w = maxW;
+                    }
+                    const c = document.createElement('canvas');
+                    c.width = w; c.height = h;
+                    const ctx = c.getContext('2d');
+                    if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+                    ctx.drawImage(img, 0, 0, w, h);
+                    c.toBlob((blob) => {
+                      const url = URL.createObjectURL(blob);
+                      const base = f.name.replace(/\.[^.]+$/, '');
+                      res({ name: `${base}-clean.${ext}`, url, oldKb: (f.size / 1024).toFixed(1), newKb: (blob.size / 1024).toFixed(1), w, h });
+                    }, mime, q);
+                  };
+                  img.src = ev.target.result;
+                };
+                r.readAsDataURL(f);
+              });
+              rows.push(out);
+            }
+
+            box.innerHTML = `
+              <h3 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">Converted ${rows.length} Image(s) — EXIF &amp; GPS Metadata Stripped</h3>
+              ${rows.map(r => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-xs">
+                  <span><strong>${r.name}</strong> • ${r.w}×${r.h} • ${r.oldKb} KB &rarr; <strong class="text-emerald-600">${r.newKb} KB</strong></span>
+                  <a href="${r.url}" download="${r.name}" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center">⬇ Download</a>
+                </div>
+              `).join('')}
+            `;
+            box.classList.remove('hidden');
+          });
+        })();
+        
+  </script>
+</body>
+</html>
