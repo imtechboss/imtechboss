@@ -538,10 +538,9 @@ def generate_standalone_tools():
 
       <nav class="flex items-center gap-2 sm:gap-4 text-xs font-semibold overflow-x-auto whitespace-nowrap">
         <a href="/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
-        <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold">Tech Tools</a>
-        <a href="/nepal/" class="text-emerald-600 dark:text-emerald-400 font-bold">Nepal Hub</a>
-        <a href="/compare/" class="text-rose-600 dark:text-rose-400 hover:text-rose-500 font-semibold transition-colors">Compare</a>
-        <a href="/deals/" class="text-amber-600 dark:text-amber-400 hover:text-amber-500 font-semibold transition-colors">Deals</a>
+        <a href="/autocad-lisp/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">AutoCAD LISP</a>
+        <a href="/survey-tools/" class="text-emerald-600 dark:text-emerald-400 font-bold">Survey Tools</a>
+        <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold">All Tools</a>
         <a href="/about/" class="hidden sm:inline text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
         <a href="/contact/" class="hidden sm:inline text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
 

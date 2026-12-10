@@ -163,6 +163,8 @@ def generate_archive():
 
     for cl_name in cluster_order:
         cl_posts = clusters[cl_name]
+        if not cl_posts:
+            continue
         cl_meta = CLUSTER_METADATA[cl_name]
         cl_slug = re.sub(r'[^a-z0-9]+', '-', cl_name.lower()).strip('-')
 
@@ -307,11 +309,12 @@ def generate_archive():
 
       <nav class="flex items-center gap-2 sm:gap-4 text-xs font-semibold overflow-x-auto whitespace-nowrap">
         <a href="/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+        <a href="/autocad-lisp/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">AutoCAD LISP</a>
+        <a href="/survey-tools/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Survey Tools</a>
+        <a href="/gis-qgis/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">GIS &amp; QGIS</a>
+        <a href="/ai-for-surveyors/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">AI for Surveyors</a>
         <a href="/tools/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Tools</a>
-        <a href="/compare/" class="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Compare</a>
-        <a href="/deals/" class="text-amber-600 dark:text-amber-400 hover:text-amber-500 font-semibold transition-colors">Deals</a>
         <a href="/archive/" class="text-blue-600 dark:text-blue-400 font-bold border-b-2 border-blue-600 pb-0.5">Archive</a>
-        <a href="/stories/" class="hidden sm:inline text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 font-semibold transition-colors">Stories</a>
         <a href="/about/" class="hidden sm:inline text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
         <a href="/contact/" class="hidden sm:inline text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
 
@@ -405,10 +408,12 @@ def generate_archive():
           <h4 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100 mb-3">Resources &amp; Hubs</h4>
           <ul class="space-y-2 text-xs text-gray-600 dark:text-gray-400">
             <li><a href="/tools/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Tech Tools Suite</a></li>
+            <li><a href="/autocad-lisp/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">AutoCAD LISP Scripts</a></li>
+            <li><a href="/survey-tools/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Survey Calculators Hub</a></li>
+            <li><a href="/gis-qgis/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">GIS &amp; QGIS Workflows</a></li>
+            <li><a href="/ai-for-surveyors/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">AI for Surveyors</a></li>
             <li><a href="/compare/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Versus Comparison Engine</a></li>
-            <li><a href="/deals/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Curated Tech Deals</a></li>
             <li><a href="/archive/" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Complete Topic Directory</a></li>
-            <li><a href="/stories/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Visual Web Stories</a></li>
           </ul>
         </div>
         <div>

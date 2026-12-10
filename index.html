@@ -281,10 +281,10 @@
         <b>Open CAD Drawings &amp; Cadastral Plots</b>
         <p>Work with coordinate grids, subdivisions, and the right CRS on your first try.</p>
       </a>
-      <a class="card" href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/">
-        <div class="ico b3">&#128204;</div>
-        <b>Mero Kitta &amp; Digital Cadastral Maps</b>
-        <p>Download digital parcel maps and verify plot records cleanly.</p>
+      <a class="card" href="/gis-qgis/">
+        <div class="ico b3">&#128506;&#65039;</div>
+        <b>CRS Projections &amp; CAD Import</b>
+        <p>Inspect EPSG:32644 / 32645 UTM grids, DXF cleanup, and GeoPackage workflows.</p>
       </a>
     </div>
 
@@ -325,9 +325,9 @@
         </span>
       </div>
       <div class="ftr-links">
-        <a href="/tools/">All 32 Tools</a>
-        <a href="/nepal/">Nepal Hub</a>
-        <a href="/archive/">Archive (126+ Guides)</a>
+        <a href="/tools/">Tools Directory</a>
+        <a href="/survey-tools/">Survey Tools</a>
+        <a href="/archive/">Technical Archive</a>
         <a href="/about/">About Us</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy Policy</a>
@@ -414,7 +414,7 @@
           });
         }
         if (!hits.length) {
-          box.innerHTML = '<a href="/archive/"><span>No exact homepage match &mdash; browse all 126+ guides in Archive</span><span class="cat">Archive</span></a>';
+          box.innerHTML = '<a href="/archive/"><span>No exact homepage match &mdash; browse Technical Archive</span><span class="cat">Archive</span></a>';
         } else {
           box.innerHTML = hits.slice(0, 7).map(function (h) {
             var safeTitle = String(h.title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

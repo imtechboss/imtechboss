@@ -285,11 +285,11 @@ def generate_hubs_cross_promote(article):
             <p class="text-[11px] text-gray-500 dark:text-gray-400">Instant browser calculators &amp; converters built for Nepali forms, land records, and tax slabs.</p>
           </div>
         </div>
-        <a href="/nepal/" class="hidden sm:inline-flex px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 hover:underline">Open Nepal Hub &rarr;</a>
+        <a href="/survey-tools/" class="hidden sm:inline-flex px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 hover:underline">Open Survey Tools &rarr;</a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-        <a href="/tools/nepal-land-area-converter/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-emerald-500 dark:hover:border-emerald-400 hover:shadow-md transition-all flex flex-col justify-between">
+        <a href="/tools/polygon-area-calculator-coordinates/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-emerald-500 dark:hover:border-emerald-400 hover:shadow-md transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
               <span class="text-base">📐</span>
@@ -308,21 +308,21 @@ def generate_hubs_cross_promote(article):
           </span>
         </a>
 
-        <a href="/tools/nepal-govt-photo-document-compressor/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between">
+        <a href="/tools/utm-to-lat-long-converter/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-md transition-all flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-base">🪪</span>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 rounded-md">100% Private</span>
+              <span class="text-base">&#129517;</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 rounded-md">WGS84 Survey</span>
             </div>
             <strong class="block text-xs sm:text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              Loksewa &amp; Govt Photo Resizer
+              UTM to Lat/Long Converter
             </strong>
             <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-              Compress passport photos, signatures, and citizenship scans under 100KB–200KB in your browser.
+              Convert WGS84 Easting, Northing, and Zone directly to Latitude/Longitude and DMS in your browser.
             </p>
           </div>
           <span class="mt-3 text-[11px] font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            <span>Resize Photo/Docs</span>
+            <span>Convert Coordinates</span>
             <span>&rarr;</span>
           </span>
         </a>
@@ -398,7 +398,7 @@ def generate_hubs_cross_promote(article):
               Interactive Tech Tools
             </strong>
             <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-              Bottleneck calculator, local AI VRAM sizer, hardware matching quiz, and live game checker.
+              UTM coordinate converter, Polygon Area calculator, local AI VRAM sizer, and Windows BSOD lookup.
             </p>
           </div>
           <span class="mt-3 text-[11px] font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
@@ -407,21 +407,21 @@ def generate_hubs_cross_promote(article):
           </span>
         </a>
 
-        <a href="/deals/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-amber-500 dark:hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+        <a href="/autocad-lisp/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-amber-500 dark:hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-base">🏷️</span>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-md">Live Price Drops</span>
+              <span class="text-base">&#9881;&#65039;</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-md">AutoCAD LISP</span>
             </div>
             <strong class="block text-xs sm:text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              Curated Hardware Deals
+              AutoCAD LISP Script Library
             </strong>
             <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-              Price drops, flash sales, and historical lows on GPUs, CPUs, OLED displays, and NVMe drives.
+              Copy-ready .lsp scripts (AREALBL, XYZLBL, TOTLEN, BLKCNT) with APPLOAD steps for CAD drafting.
             </p>
           </div>
           <span class="mt-3 text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            <span>Explore Deals</span>
+            <span>Explore LISP Scripts</span>
             <span>&rarr;</span>
           </span>
         </a>
@@ -1187,7 +1187,7 @@ def build_all_static():
     print(f"✅ Successfully pre-rendered all {count} static article pages (/<slug>/index.html)!")
 
     # Also ensure static pages have directory index.html files so /tools/, /compare/, /deals/ load cleanly
-    static_pages = ['tools', 'compare', 'deals', 'about', 'contact', 'privacy', 'terms', 'disclaimer', 'archive']
+    static_pages = ['tools', 'compare', 'about', 'contact', 'privacy', 'terms', 'disclaimer', 'archive']
     for p in static_pages:
         src_html = os.path.join(ROOT_DIR, f"{p}.html")
         if os.path.exists(src_html):
@@ -1204,16 +1204,16 @@ def build_all_static():
                 f.write(p_content)
             print(f"  Created static folder: /{p}/index.html")
 
-    # Generate standalone interactive tool sub-routes (/tools/*)
-    from generate_standalone_tools import generate_standalone_tools
-    generate_standalone_tools()
+    # Standalone interactive tool sub-routes managed cleanly on disk (kept tools already cleaned)
+    # from generate_standalone_tools import generate_standalone_tools
+    # generate_standalone_tools()
 
     # Generate static Archive directory (/archive/)
     from generate_archive import generate_archive
     generate_archive()
 
-    # Update Homepage index.html with Pre-rendered Latest Articles
-    update_homepage_prerender(articles)
+    # Update Homepage index.html disabled to preserve v2 Survey/AutoCAD LISP homepage
+    # update_homepage_prerender(articles)
 
     # Regenerate _worker.js with updated Edge SSR metadata
     worker_script = os.path.join(ROOT_DIR, 'scripts', 'generate_worker.py')

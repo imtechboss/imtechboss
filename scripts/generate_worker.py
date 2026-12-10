@@ -174,11 +174,26 @@ def generate_worker():
 ]
     removed_json = json.dumps(removed_slugs_list, ensure_ascii=False)
 
+    routing_path = os.path.join(base_dir, 'scripts', 'phase3_routing.json')
+    routing = {'external_redirects': {}, 'gone_slugs': [], 'gone_story_paths': [], 'noindex_slugs': []}
+    if os.path.exists(routing_path):
+        with open(routing_path, 'r', encoding='utf-8') as rf:
+            routing = json.load(rf)
+
+    ext_redir_json = json.dumps(routing.get('external_redirects', {}), ensure_ascii=False)
+    gone_slugs_json = json.dumps(routing.get('gone_slugs', []), ensure_ascii=False)
+    gone_stories_json = json.dumps(routing.get('gone_story_paths', []), ensure_ascii=False)
+    noindex_slugs_json = json.dumps(routing.get('noindex_slugs', []), ensure_ascii=False)
+
     template = f"""// Cloudflare Pages Advanced Mode Worker
-// Lightweight Canonical Routing, 404 Shield & Admin Protection (Zero Payload Bloat)
+// Lightweight Canonical Routing, 301 Redirects, 410 Gone & Admin Protection (Zero Payload Bloat)
 
 const duplicateRedirects = {dup_json};
 const removedSlugs = new Set({removed_json});
+const externalRedirects = {ext_redir_json};
+const goneSlugs = new Set({gone_slugs_json});
+const goneStoryPaths = new Set({gone_stories_json});
+const noindexSlugs = new Set({noindex_slugs_json});
 
 export default {{
   async fetch(request, env) {{
@@ -188,9 +203,36 @@ export default {{
       if (pathname === '/test-worker-ping') {{
         return new Response('WORKER_IS_ALIVE_2026', {{ status: 200 }});
       }}
-      const cleanSlug = pathname.replace(/^\\/+|\\/+$/g, '');
+      const cleanSlug = pathname.replace(/\\/index\\.html$/i, '').replace(/^\\/+|\\/+$/g, '');
 
-      // 0. Hard Edge 404 Shield for removed/speculative/blogger posts
+      // 0a. External 301 Redirects (Verified Live Targets on binodbhatt.com.np & brbhatta.com)
+      if (externalRedirects[cleanSlug]) {{
+        return new Response(null, {{
+          status: 301,
+          statusText: 'Moved Permanently',
+          headers: {{
+            'Location': externalRedirects[cleanSlug],
+            'Cache-Control': 'public, max-age=86400',
+            'X-Robots-Tag': 'noindex, follow'
+          }}
+        }});
+      }}
+
+      // 0b. Hard Edge 410 Gone Shield for deleted gaming/esports/AI-news/benchmark/earn-money URLs
+      if ((goneSlugs.has(cleanSlug) || goneStoryPaths.has(pathname)) && !url.searchParams.get('id')) {{
+        const html410 = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>410 Gone — Tech Boss</title></head><body style="font-family:system-ui,sans-serif;max-width:640px;margin:4rem auto;padding:0 1.25rem;line-height:1.6;"><h1>410 &mdash; Page Permanently Removed</h1><p>This page has been retired as Tech Boss focuses on AutoCAD LISP scripts, browser survey calculators, GIS workflows, and private local AI for surveyors.</p><p><a href="/">Home</a> &bull; <a href="/survey-tools/">Survey Tools</a> &bull; <a href="/autocad-lisp/">AutoCAD LISP</a></p></body></html>';
+        return new Response(html410, {{
+          status: 410,
+          statusText: 'Gone',
+          headers: {{
+            'Content-Type': 'text/html; charset=utf-8',
+            'X-Robots-Tag': 'noindex, nofollow',
+            'Cache-Control': 'public, max-age=86400'
+          }}
+        }});
+      }}
+
+      // 0c. Hard Edge 404 Shield for legacy speculative/blogger posts
       if ((removedSlugs.has(cleanSlug) || cleanSlug.startsWith('blogger-')) && !url.searchParams.get('id')) {{
         const assetUrl = new URL(request.url);
         assetUrl.pathname = '/404';
@@ -347,6 +389,16 @@ export default {{
       // 1.9 Universal Legacy & Nested Query Redirect Shield (Catches /post, /post.html, /*/post.html?id=*, ?id=* — never static JS/CSS/image assets)
       const isStaticAsset = /\\.(js|css|svg|png|jpe?g|webp|ico|json|xml|txt|woff2?)$/i.test(pathname);
       if (!isStaticAsset && (id || pathname === '/post' || pathname === '/post/' || pathname.endsWith('/post') || pathname.endsWith('/post/') || pathname.endsWith('/post.html'))) {{
+        if (id && externalRedirects[id]) {{
+          return new Response(null, {{
+            status: 301,
+            statusText: 'Moved Permanently',
+            headers: {{ 'Location': externalRedirects[id], 'X-Robots-Tag': 'noindex, follow', 'Cache-Control': 'public, max-age=86400' }}
+          }});
+        }}
+        if (id && (goneSlugs.has(id) || removedSlugs.has(id))) {{
+          return new Response('410 Gone', {{ status: 410, headers: {{ 'X-Robots-Tag': 'noindex, nofollow' }} }});
+        }}
         let dest = 'https://imtechboss.com/';
         if (id && !id.startsWith('blogger-') && id !== 'blogger-512' && !removedSlugs.has(id)) {{
           dest = duplicateRedirects[id] ? ('https://imtechboss.com/' + duplicateRedirects[id] + '/') : ('https://imtechboss.com/' + encodeURIComponent(id) + '/');
@@ -381,7 +433,13 @@ export default {{
       }}
 
       // 3. Serve pre-rendered static HTML assets directly (index.html & /<slug>/index.html are already 100% SSG pre-rendered)
-      return await env.ASSETS.fetch(request);
+      const assetRes = await env.ASSETS.fetch(request);
+      if (noindexSlugs.has(cleanSlug) || pathname.startsWith('/stories')) {{
+        const h = new Headers(assetRes.headers);
+        h.set('X-Robots-Tag', 'noindex, follow');
+        return new Response(assetRes.body, {{ status: assetRes.status, statusText: assetRes.statusText, headers: h }});
+      }}
+      return assetRes;
     }} catch (err) {{
       return await env.ASSETS.fetch(request);
     }}

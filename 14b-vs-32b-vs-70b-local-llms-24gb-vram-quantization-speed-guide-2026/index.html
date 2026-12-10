@@ -6,7 +6,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="/css/styles.min.css?v=005922af" as="style">
+  <link rel="preload" href="/css/styles.min.css?v=34c60502" as="style">
 
   <!-- Google tag (gtag.js) - Google Analytics 4 -->
 
@@ -134,7 +134,7 @@
 
 
   <!-- Pure Compiled CSS (Zero External Scripts, Zero Redirects) -->
-  <link rel="stylesheet" href="/css/styles.min.css?v=005922af">
+  <link rel="stylesheet" href="/css/styles.min.css?v=34c60502">
   
   <script id="articleJsonLd" type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://imtechboss.com/14b-vs-32b-vs-70b-local-llms-24gb-vram-quantization-speed-guide-2026/#article", "isPartOf": {"@type": "WebPage", "@id": "https://imtechboss.com/14b-vs-32b-vs-70b-local-llms-24gb-vram-quantization-speed-guide-2026/"}, "headline": "14B vs 32B vs 70B Local LLMs on 24GB VRAM: Quantization, Context Length & Speed Guide (2026)", "description": "Compare 14B, 32B, and 70B local LLMs on a 24GB GPU. See exact Q4_K_M VRAM fits, KV cache context budgets, PCIe spill cliffs, and interactive VRAM sizing.", "image": ["https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80"], "datePublished": "2026-11-08T00:00:00Z", "dateModified": "2026-11-08T00:00:00Z", "inLanguage": "en-US", "mainEntityOfPage": "https://imtechboss.com/14b-vs-32b-vs-70b-local-llms-24gb-vram-quantization-speed-guide-2026/", "author": {"@type": "Person", "name": "Binod Bhatt", "jobTitle": "Founder & Lead Technical Editor", "url": "https://imtechboss.com/author/binod-bhatt/", "sameAs": ["https://imtechboss.com/author/binod-bhatt/", "https://binodbhatt.com.np", "https://github.com/binodbhatt"], "worksFor": {"@type": "Organization", "name": "Tech Boss", "url": "https://imtechboss.com"}, "knowsAbout": ["Artificial Intelligence", "GPU Benchmarking", "Cloud Infrastructure", "Cybersecurity", "Systems Engineering"]}, "publisher": {"@type": "Organization", "name": "Tech Boss", "url": "https://imtechboss.com", "logo": {"@type": "ImageObject", "url": "https://imtechboss.com/og-image.png"}}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#aioAnswerCapsule", "h1"]}}, {"@type": "BreadcrumbList", "@id": "https://imtechboss.com/14b-vs-32b-vs-70b-local-llms-24gb-vram-quantization-speed-guide-2026/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imtechboss.com/"}, {"@type": "ListItem", "position": 2, "name": "AI & Technology", "item": "https://imtechboss.com/?category=AI & Technology"}, {"@type": "ListItem", "position": 3, "name": "14B vs 32B vs 70B Local LLMs on 24GB VRAM: Quantization, Context Length & Speed Guide (2026)", "item": "https://imtechboss.com/14b-vs-32b-vs-70b-local-llms-24gb-vram-quantization-speed-guide-2026/"}]}, {"@type": "FAQPage", "@id": "https://imtechboss.com/14b-vs-32b-vs-70b-local-llms-24gb-vram-quantization-speed-guide-2026/#faq", "mainEntity": [{"@type": "Question", "name": "Does enabling FlashAttention reduce VRAM usage?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FlashAttention-2 reduces the memory footprint of attention matrices during context ingestion, cutting peak activation memory by 20% to 35% on NVIDIA Ampere, Ada Lovelace, and Blackwell architectures."}}, {"@type": "Question", "name": "Is an RTX 3090 equal to an RTX 4090 for local LLM inference?", "acceptedAnswer": {"@type": "Answer", "text": "Both cards share 24GB of GDDR6X VRAM. The RTX 3090 delivers roughly 936 GB/s memory bandwidth, while the RTX 4090 delivers 1,008 GB/s. Because autoregressive token generation is strictly memory-bandwidth bound, the RTX 4090 is only about 15% to 20% faster than the RTX 3090 at generating tokens."}}, {"@type": "Question", "name": "Can dual 12GB GPUs match a single 24GB GPU?", "acceptedAnswer": {"@type": "Answer", "text": "Dual 12GB cards (such as two RTX 3060 12GB GPUs) provide 24GB combined VRAM via pipeline parallelism or tensor parallelism in llama.cpp. However, communication overhead across standard PCIe lanes reduces token generation speeds compared to a unified 24GB memory pool on a single card."}}]}]}</script>
 </head>
@@ -204,38 +204,34 @@
           </a>
 
           <a 
-            href="/nepal/" 
+            href="/survey-tools/" 
             class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors"
-            title="Nepal Digital Guides &amp; Utilities"
+            title="Survey &amp; Coordinate Calculators"
           >
-            <span>🇳🇵</span>
-            <span>Nepal Hub</span>
+            <span>Survey Tools</span>
           </a>
 
           <a 
             href="/tools/" 
             class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors"
-            title="Free Interactive Tech Tools"
+            title="Free Browser Engineering Tools"
           >
-            <span>🛠️</span>
-            <span>32 Tools</span>
+            <span>Tools</span>
           </a>
 
 
 
           <a 
 
-            href="/stories/" 
+            href="/autocad-lisp/" 
 
             class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
 
-            title="Visual Web Stories"
+            title="AutoCAD LISP Scripts"
 
           >
 
-            <span>⚡</span>
-
-            <span>Stories</span>
+            <span>AutoCAD LISP</span>
 
           </a>
 
@@ -261,17 +257,15 @@
 
           <a 
 
-            href="/deals/" 
+            href="/gis-qgis/" 
 
             class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-full bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-colors"
 
-            title="Curated Tech Deals &amp; Price Drops"
+            title="GIS &amp; QGIS Workflows"
 
           >
 
-            <span>🏷️</span>
-
-            <span>Deals</span>
+            <span>GIS &amp; QGIS</span>
 
           </a>
 
@@ -678,7 +672,7 @@ PARAMETER f16_kv false
 # Thread allocation matching physical CPU performance cores
 PARAMETER num_thread 8</code></pre>
 
-<p>Plan your local inference setup precisely with our interactive <a href="https://imtechboss.com/tools/llm-vram-calculator/">LLM VRAM Calculator</a>, check out our complete walkthrough on running DeepSeek-R1 locally with Ollama and LM Studio, and examine our head-to-head <a href="https://imtechboss.com/deepseek-r1-vs-openai-o3-vs-claude-3-7-reasoning-models-benchmark-comparison-2026/">DeepSeek-R1 vs OpenAI o3 reasoning comparison</a>.</p>
+<p>Plan your local inference setup precisely with our interactive <a href="https://imtechboss.com/tools/llm-vram-calculator/">LLM VRAM Calculator</a>, check out our complete walkthrough on running DeepSeek-R1 locally with Ollama and LM Studio, and examine our head-to-head DeepSeek-R1 vs OpenAI o3 reasoning comparison.</p>
 
 <p>If your primary workload is software development and IDE integration, examine our dedicated <a href="https://imtechboss.com/best-local-ai-models-for-coding-2026-qwen-coder-vs-deepseek-benchmarks/">local AI coding models benchmark comparing Qwen 2.5 Coder 32B and DeepSeek-R1</a>.</p>
 
@@ -746,7 +740,7 @@ PARAMETER num_thread 8</code></pre>
               Interactive Tech Tools
             </strong>
             <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-              Bottleneck calculator, local AI VRAM sizer, hardware matching quiz, and live game checker.
+              UTM coordinate converter, Polygon Area calculator, local AI VRAM sizer, and Windows BSOD lookup.
             </p>
           </div>
           <span class="mt-3 text-[11px] font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
@@ -755,21 +749,21 @@ PARAMETER num_thread 8</code></pre>
           </span>
         </a>
 
-        <a href="/deals/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-amber-500 dark:hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+        <a href="/autocad-lisp/" class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-gray-200/80 dark:border-slate-700/70 hover:border-amber-500 dark:hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-base">🏷️</span>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-md">Live Price Drops</span>
+              <span class="text-base">&#9881;&#65039;</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-md">AutoCAD LISP</span>
             </div>
             <strong class="block text-xs sm:text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-              Curated Hardware Deals
+              AutoCAD LISP Script Library
             </strong>
             <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">
-              Price drops, flash sales, and historical lows on GPUs, CPUs, OLED displays, and NVMe drives.
+              Copy-ready .lsp scripts (AREALBL, XYZLBL, TOTLEN, BLKCNT) with APPLOAD steps for CAD drafting.
             </p>
           </div>
           <span class="mt-3 text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            <span>Explore Deals</span>
+            <span>Explore LISP Scripts</span>
             <span>&rarr;</span>
           </span>
         </a>
@@ -987,7 +981,7 @@ PARAMETER num_thread 8</code></pre>
 
           <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
 
-          <a href="/nepal/" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline transition-colors">Nepal Hub</a> &bull;
+          <a href="/survey-tools/" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline transition-colors">Survey Tools</a> &bull;
 
           <a href="/tools/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">32 Tools</a> &bull; <a href="/archive/" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Topic Archive</a>
 

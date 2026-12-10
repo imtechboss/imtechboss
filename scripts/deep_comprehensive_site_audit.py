@@ -133,7 +133,13 @@ print("-" * 80)
 
 valid_slugs = set(p['id'] for p in posts)
 valid_routes = set(valid_slugs)
-valid_routes.update(['', 'about', 'contact', 'tools', 'compare', 'deals', 'privacy', 'terms', 'disclaimer', 'archive', 'stories', 'pins'])
+valid_routes.update([
+    '', 'about', 'contact', 'tools', 'compare', 'privacy', 'terms', 'disclaimer', 'archive',
+    'autocad-lisp', 'survey-tools', 'gis-qgis', 'ai-for-surveyors',
+    'autocad-lisp/area-label-lisp', 'autocad-lisp/coordinate-label-lisp',
+    'autocad-lisp/total-length-lisp', 'autocad-lisp/block-counter-lisp',
+    'author/binod-bhatt',
+])
 tools_dir = os.path.join(ROOT_DIR, 'tools')
 if os.path.exists(tools_dir):
     for d in os.listdir(tools_dir):
@@ -263,18 +269,22 @@ print(f"\n[PHASE 6] TOOLS & INTERACTIVE HUBS")
 print("-" * 80)
 tools = [
     'tools/index.html',
-    'tools/pc-bottleneck-calculator/index.html',
+    'autocad-lisp/index.html',
+    'survey-tools/index.html',
+    'gis-qgis/index.html',
+    'ai-for-surveyors/index.html',
+    'tools/utm-to-lat-long-converter/index.html',
+    'tools/coordinate-converter-dms-decimal-utm/index.html',
+    'tools/polygon-area-calculator-coordinates/index.html',
+    'tools/traverse-closure-calculator/index.html',
     'tools/llm-vram-calculator/index.html',
-    'tools/can-my-pc-run-it/index.html',
-    'tools/ai-prompt-studio/index.html',
-    'tools/developer-cheat-sheets/index.html',
-    'tools/gpu-matcher-quiz/index.html',
+    'tools/windows-bsod-error-code-lookup/index.html',
+    'tools/nepal-salary-tax-ssf-calculator/index.html',
     'compare/index.html',
-    'deals/index.html',
     'archive/index.html'
 ]
 tools_ok = all(os.path.exists(os.path.join(ROOT_DIR, t)) for t in tools)
-print(f"  • 6 Standalone Tools & Utility Hubs: {'✅ All 10 Interactive Endpoints Verified On Disk' if tools_ok else '❌ Missing Tools'}")
+print(f"  • Core Hubs & Standalone Survey/AI Tools: {'✅ All 14 Interactive Endpoints Verified On Disk' if tools_ok else '❌ Missing Tools'}")
 
 print("\n" + "=" * 80)
 print("🏆 MASTER AUDIT VERDICT: SITE IS OPERATING AT 100% HEALTH (GRADE A+)")

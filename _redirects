@@ -20,7 +20,6 @@ https://www.imtechboss.com/*  https://imtechboss.com/:splat  301
 /disclaimer  /disclaimer/  301!
 /tools       /tools/       301!
 /compare     /compare/     301!
-/deals       /deals/       301!
 /archive     /archive/     301!
 
 # Edge Trailing /index.html Forced 301 Normalization
@@ -112,3 +111,47 @@ https://www.imtechboss.com/*  https://imtechboss.com/:splat  301
 # Purged for Google AdSense Policy Compliance
 /how-to-bypass-android-frp-google-account-lock-2026-guide/* / 301
 /how-to-bypass-android-frp-google-account-lock-2026-guide / 301
+
+# Verified External 301 Redirects (Phase 3)
+/connectips-esewa-khalti-transfer-limit-charges-kyc-fix-nepal-2026   https://binodbhatt.com.np/posts/esewa-vs-khalti-vs-connectips-nepal-digital-wallets-charges-limits-comparison-2026  301!
+/connectips-esewa-khalti-transfer-limit-charges-kyc-fix-nepal-2026/* https://binodbhatt.com.np/posts/esewa-vs-khalti-vs-connectips-nepal-digital-wallets-charges-limits-comparison-2026  301!
+/dollar-card-nepal-2026-chatgpt-claude-aws-bank-fees-guide   https://binodbhatt.com.np/posts/best-dollar-cards-in-nepal-aws-chatgpt-adsense-2026  301!
+/dollar-card-nepal-2026-chatgpt-claude-aws-bank-fees-guide/* https://binodbhatt.com.np/posts/best-dollar-cards-in-nepal-aws-chatgpt-adsense-2026  301!
+/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026   https://binodbhatt.com.np/posts/nagarik-app-nepal-registration-services-guide-2026  301!
+/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/* https://binodbhatt.com.np/posts/nagarik-app-nepal-registration-services-guide-2026  301!
+/meroshare-c-asba-demat-ipo-apply-nepal-error-fix-guide-2026   https://binodbhatt.com.np/posts/meroshare-demat-online-account-opening-ipo-apply-tms-nepal-guide-2026  301!
+/meroshare-c-asba-demat-ipo-apply-nepal-error-fix-guide-2026/* https://binodbhatt.com.np/posts/meroshare-demat-online-account-opening-ipo-apply-tms-nepal-guide-2026  301!
+/national-id-card-nid-nepal-online-form-biometric-status-guide-2026   https://binodbhatt.com.np/posts/national-identity-card-nid-nepal-online-form-nin-status-biometrics-guide-2026  301!
+/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/* https://binodbhatt.com.np/posts/national-identity-card-nid-nepal-online-form-nin-status-biometrics-guide-2026  301!
+/nepal-bluebook-renewal-traffic-fine-online-payment-nagarik-app-2026   https://binodbhatt.com.np/posts/nepal-vehicle-tax-bluebook-online-renew-tmis-guide-2026  301!
+/nepal-bluebook-renewal-traffic-fine-online-payment-nagarik-app-2026/* https://binodbhatt.com.np/posts/nepal-vehicle-tax-bluebook-online-renew-tmis-guide-2026  301!
+/nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026   https://binodbhatt.com.np/posts/nepal-driving-license-online-form-exam-preparation-smart-card-status-guide-2026  301!
+/nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026/* https://binodbhatt.com.np/posts/nepal-driving-license-online-form-exam-preparation-smart-card-status-guide-2026  301!
+/nepal-e-passport-online-application-appointment-renewal-guide-2026   https://binodbhatt.com.np/posts/nepal-epassport-online-form-appointment-booking-fees-status-guide-2026  301!
+/nepal-e-passport-online-application-appointment-renewal-guide-2026/* https://binodbhatt.com.np/posts/nepal-epassport-online-form-appointment-booking-fees-status-guide-2026  301!
+/nepal-freelancing-dollar-income-esewa-tax-guide-2026   https://binodbhatt.com.np/posts/how-to-earn-money-online-in-nepal-legally-freelance-tax-esewa-payouts-2026  301!
+/nepal-freelancing-dollar-income-esewa-tax-guide-2026/* https://binodbhatt.com.np/posts/how-to-earn-money-online-in-nepal-legally-freelance-tax-esewa-payouts-2026  301!
+/nepali-developers-international-payments-wise-payoneer-swift-2026   https://binodbhatt.com.np/posts/nepal-bank-swift-codes-directory-adsense-remittance-2026  301!
+/nepali-developers-international-payments-wise-payoneer-swift-2026/* https://binodbhatt.com.np/posts/nepal-bank-swift-codes-directory-adsense-remittance-2026  301!
+/noc-no-objection-certificate-nepal-online-application-study-abroad-2026   https://binodbhatt.com.np/posts/noc-nepal-online-form-moest-eligibility-documents-payment-guide-2026  301!
+/noc-no-objection-certificate-nepal-online-application-study-abroad-2026/* https://binodbhatt.com.np/posts/noc-nepal-online-form-moest-eligibility-documents-payment-guide-2026  301!
+/nta-mdms-registration-nepal-online-guide-2026   https://binodbhatt.com.np/posts/mdms-nepal-registration-online-check-customs-duty-grey-phones-2026  301!
+/nta-mdms-registration-nepal-online-guide-2026/* https://binodbhatt.com.np/posts/mdms-nepal-registration-online-check-customs-duty-grey-phones-2026  301!
+/personal-pan-card-online-registration-ird-search-nepal-guide-2026   https://binodbhatt.com.np/posts/personal-pan-card-online-nepal-registration-ird-download-guide-2026  301!
+/personal-pan-card-online-registration-ird-search-nepal-guide-2026/* https://binodbhatt.com.np/posts/personal-pan-card-online-nepal-registration-ird-download-guide-2026  301!
+/tools/image-to-pdf-converter-nepal-docs   https://binodbhatt.com.np/tools/images-to-pdf  301!
+/tools/image-to-pdf-converter-nepal-docs/* https://binodbhatt.com.np/tools/images-to-pdf  301!
+/tools/nea-electricity-bill-calculator-nepal   https://binodbhatt.com.np/tools/nea-electricity-bill-calculator  301!
+/tools/nea-electricity-bill-calculator-nepal/* https://binodbhatt.com.np/tools/nea-electricity-bill-calculator  301!
+/tools/nepal-emi-loan-sip-calculator   https://binodbhatt.com.np/tools/nepal-emi-loan-calculator  301!
+/tools/nepal-emi-loan-sip-calculator/* https://binodbhatt.com.np/tools/nepal-emi-loan-calculator  301!
+/tools/nepal-forex-remittance-calculator   https://binodbhatt.com.np/tools/remittance-converter  301!
+/tools/nepal-forex-remittance-calculator/* https://binodbhatt.com.np/tools/remittance-converter  301!
+/tools/nepal-govt-photo-document-compressor   https://binodbhatt.com.np/tools/passport-photo-maker  301!
+/tools/nepal-govt-photo-document-compressor/* https://binodbhatt.com.np/tools/passport-photo-maker  301!
+/tools/nepal-gpa-percentage-calculator   https://binodbhatt.com.np/tools/see-gpa-calculator  301!
+/tools/nepal-gpa-percentage-calculator/* https://binodbhatt.com.np/tools/see-gpa-calculator  301!
+/tools/nepal-land-area-converter   https://www.brbhatta.com/en/tools/land-calculator  301!
+/tools/nepal-land-area-converter/* https://www.brbhatta.com/en/tools/land-calculator  301!
+/tools/nepali-date-converter-bs-to-ad   https://binodbhatt.com.np/tools/nepali-date-converter  301!
+/tools/nepali-date-converter-bs-to-ad/* https://binodbhatt.com.np/tools/nepali-date-converter  301!

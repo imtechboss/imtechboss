@@ -113,7 +113,7 @@ def check_tools_synchronization():
         t = f.read()
     
     errors = []
-    for card_id in ['bottleneckResult', 'quizResultBox', 'gameCheckResult', 'llmResultCard']:
+    for card_id in ['llmResultCard']:
         pattern = rf'id="{card_id}"\s+class="[^"]*hidden'
         if not re.search(pattern, t):
             errors.append(f"Result container #{card_id} is not hidden by default in tools.html!")
