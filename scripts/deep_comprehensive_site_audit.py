@@ -144,6 +144,10 @@ valid_routes.update([
     'gis-qgis/polygon-area-qgis', 'gis-qgis/open-shapefile-fix-crs',
     'gis-qgis/import-dwg-dxf-qgis', 'gis-qgis/export-kml-geojson-qgis',
     'gis-qgis/georeference-image-qgis', 'gis-qgis/choose-utm-zone-nepal',
+    'ai-for-surveyors/ai-tools-for-land-surveyors',
+    'ai-for-surveyors/drone-mapping-software-comparison',
+    'ai-for-surveyors/point-cloud-classification-ai',
+    'ai-for-surveyors/deed-ocr-coordinate-extraction',
     'author/binod-bhatt',
 ])
 tools_dir = os.path.join(ROOT_DIR, 'tools')

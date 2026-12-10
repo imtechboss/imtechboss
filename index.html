@@ -226,10 +226,25 @@
         <b>Polygon Area</b>
         <p>Area from coordinates &mdash; sq.m, hectare, acre, ropani.</p>
       </a>
-      <a class="card" href="/land-solution-nepal-cadastral-calculator/">
+      <a class="card" href="/tools/shapefile-viewer-online/">
         <div class="ico b4">&#128065;&#65039;</div>
-        <b>Shapefile &amp; Cadastral Plotter</b>
-        <p>Plot parcels, partition Kitta-Kaat and inspect boundaries in your browser.</p>
+        <b>Shapefile Viewer Online</b>
+        <p>Inspect .zip, .shp/.dbf/.prj boundaries and export GeoJSON offline.</p>
+      </a>
+      <a class="card" href="/tools/bearing-distance-calculator/">
+        <div class="ico b1">&#128207;</div>
+        <b>Bearing &amp; Distance</b>
+        <p>COGO inverse WCB/DMS bearings, lengths, and polar offsets.</p>
+      </a>
+      <a class="card" href="/tools/slope-gradient-calculator/">
+        <div class="ico b2">&#9968;&#65039;</div>
+        <b>Slope &amp; Gradient</b>
+        <p>Rise/run, % grade, 1:N ratio, angle, and inclined distance.</p>
+      </a>
+      <a class="card" href="/tools/scale-calculator/">
+        <div class="ico b3">&#128207;</div>
+        <b>Scale Calculator (1:N)</b>
+        <p>Map mm to ground m, scaled area factor, and CAD XP zoom.</p>
       </a>
     </div>
 
@@ -261,6 +276,26 @@
         <b>Block Counter LISP</b>
         <p>Count blocks by name for quantity takeoff.</p>
       </a>
+      <a class="card" href="/autocad-lisp/bearing-distance-label-lisp/">
+        <span class="tag">LISP &middot; COGO</span>
+        <b>Bearing-Distance LISP (BDLBL)</b>
+        <p>Label parcel segment lengths and D&deg;M&apos;S&quot; bearings automatically.</p>
+      </a>
+      <a class="card" href="/autocad-lisp/contour-elevation-label-lisp/">
+        <span class="tag">LISP &middot; CONTOURS</span>
+        <b>Contour Elevation LISP (CONTLBL)</b>
+        <p>Fence-label contour elevations with clean MTEXT background masks.</p>
+      </a>
+      <a class="card" href="/autocad-lisp/plot-frame-title-block-lisp/">
+        <span class="tag">LISP &middot; SHEETS</span>
+        <b>Plot Frame LISP (PLOTFRM)</b>
+        <p>Generate scaled A4&ndash;A0 borders, title blocks, and grid ticks.</p>
+      </a>
+      <a class="card" href="/autocad-lisp/text-find-replace-lisp/">
+        <span class="tag">LISP &middot; TEXT</span>
+        <b>Text Replace &amp; Layer LISP</b>
+        <p>Batch TXTREP replacements plus fast layer isolate/freeze tools.</p>
+      </a>
     </div>
 
     <div class="sec" id="gis">
@@ -271,20 +306,25 @@
       <a class="more" href="/gis-qgis/">GIS &amp; QGIS Hub &rarr;</a>
     </div>
     <div class="grid">
-      <a class="card" href="/tools/polygon-area-calculator-coordinates/">
+      <a class="card" href="/gis-qgis/polygon-area-qgis/">
         <div class="ico b2">&#127757;</div>
-        <b>Polygon area in QGIS &amp; Cadastral Units</b>
-        <p>Convert square meters, hectares, ropani-aana, and bigha-kattha accurately.</p>
+        <b>Polygon Area in QGIS: $area vs area()</b>
+        <p>Avoid degree-squared mistakes and copy Ropani/Bigha Field Calculator formulas.</p>
       </a>
-      <a class="card" href="/land-solution-nepal-cadastral-calculator/">
+      <a class="card" href="/gis-qgis/open-shapefile-fix-crs/">
         <div class="ico b1">&#128194;</div>
-        <b>Open CAD Drawings &amp; Cadastral Plots</b>
-        <p>Work with coordinate grids, subdivisions, and the right CRS on your first try.</p>
+        <b>Open Shapefile &amp; Fix CRS</b>
+        <p>Fix missing .prj sidecars safely using Assign Projection vs Reproject Layer.</p>
       </a>
-      <a class="card" href="/gis-qgis/">
+      <a class="card" href="/gis-qgis/import-dwg-dxf-qgis/">
         <div class="ico b3">&#128506;&#65039;</div>
-        <b>CRS Projections &amp; CAD Import</b>
-        <p>Inspect EPSG:32644 / 32645 UTM grids, DXF cleanup, and GeoPackage workflows.</p>
+        <b>Import DWG/DXF &amp; Choose UTM Zone</b>
+        <p>Clean CAD sheets for GeoPackage import, Nepal Zone 44N/45N, KML export &amp; georeferencing.</p>
+      </a>
+      <a class="card" href="/gis-qgis/choose-utm-zone-nepal/">
+        <div class="ico b4">&#129517;</div>
+        <b>Choose UTM Zone (44N vs 45N Guide)</b>
+        <p>Formula, 84&deg;E boundary rules, and WGS84 UTM vs Nepal MUTM differences.</p>
       </a>
     </div>
 
@@ -296,10 +336,20 @@
       <a class="more" href="/ai-for-surveyors/">Explore AI Hub &rarr;</a>
     </div>
     <div class="grid">
-      <a class="card" href="/ai-for-surveyors/">
+      <a class="card" href="/ai-for-surveyors/ai-tools-for-land-surveyors/">
         <div class="ico b4">&#129302;</div>
         <b>AI tools for land surveyors</b>
-        <p>Local LLMs, document extraction, and CAD/engineering automation workflows compared.</p>
+        <p>Local LLMs, photogrammetry, point cloud segmentation, and strict math limits.</p>
+      </a>
+      <a class="card" href="/ai-for-surveyors/drone-mapping-software-comparison/">
+        <div class="ico b2">&#128752;</div>
+        <b>Drone mapping software compare</b>
+        <p>WebODM, Agisoft Metashape, Pix4D, DJI Terra &amp; RealityCapture compared.</p>
+      </a>
+      <a class="card" href="/ai-for-surveyors/deed-ocr-coordinate-extraction/">
+        <div class="ico b3">&#128196;</div>
+        <b>Deed OCR coordinate extraction</b>
+        <p>Offline OCR parsing verified with Traverse Closure &amp; Point Cloud AI guides.</p>
       </a>
       <a class="card" href="/tools/llm-vram-calculator/">
         <div class="ico b1">&#128187;</div>
@@ -364,18 +414,37 @@
     }
 
     var QUICK_ITEMS = [
-      { title: 'AutoCAD LISP Scripts Hub (AREALBL, XYZLBL, TOTLEN, BLKCNT)', url: '/autocad-lisp/', cat: 'AutoCAD LISP' },
-      { title: 'Survey Tools Hub (UTM, Coordinate, Polygon, Traverse)', url: '/survey-tools/', cat: 'Survey Hub' },
+      { title: 'AutoCAD LISP Scripts Hub (9 Free Routines)', url: '/autocad-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Survey Tools Hub (UTM, Bearing, Polygon, Traverse, Shapefile)', url: '/survey-tools/', cat: 'Survey Hub' },
       { title: 'GIS & QGIS Workflows Hub', url: '/gis-qgis/', cat: 'GIS & QGIS' },
-      { title: 'AI for Surveyors Hub (Local LLM & VRAM)', url: '/ai-for-surveyors/', cat: 'AI Hub' },
+      { title: 'AI for Surveyors Hub (Local LLM, Drone, Point Cloud, OCR)', url: '/ai-for-surveyors/', cat: 'AI Hub' },
       { title: 'UTM to Lat / Long Converter (Full Page Tool)', url: '/tools/utm-to-lat-long-converter/', cat: 'Survey Tool' },
       { title: 'Coordinate Converter (DMS / Decimal / UTM)', url: '/tools/coordinate-converter-dms-decimal-utm/', cat: 'Survey Tool' },
       { title: 'Polygon Area Calculator from Coordinates (m2, ha, Ropani)', url: '/tools/polygon-area-calculator-coordinates/', cat: 'Survey Tool' },
       { title: 'Traverse Closure & Bowditch Adjustment Calculator', url: '/tools/traverse-closure-calculator/', cat: 'Survey Tool' },
+      { title: 'Bearing & Distance Calculator (COGO Inverse / Polar)', url: '/tools/bearing-distance-calculator/', cat: 'Survey Tool' },
+      { title: 'Shapefile Viewer Online (.zip, .shp, .dbf, .prj, GeoJSON)', url: '/tools/shapefile-viewer-online/', cat: 'GIS Tool' },
+      { title: 'Slope & Gradient Calculator (% Grade, 1:N Ratio, Angle)', url: '/tools/slope-gradient-calculator/', cat: 'Survey Tool' },
+      { title: 'Scale Calculator (1:N Ground Meters, Area & CAD XP)', url: '/tools/scale-calculator/', cat: 'CAD Tool' },
       { title: 'Area Label AutoCAD LISP (AREALBL)', url: '/autocad-lisp/area-label-lisp/', cat: 'AutoCAD LISP' },
       { title: 'Coordinate Label AutoCAD LISP (XYZLBL)', url: '/autocad-lisp/coordinate-label-lisp/', cat: 'AutoCAD LISP' },
       { title: 'Total Length AutoCAD LISP (TOTLEN)', url: '/autocad-lisp/total-length-lisp/', cat: 'AutoCAD LISP' },
       { title: 'Block Counter AutoCAD LISP (BLKCNT)', url: '/autocad-lisp/block-counter-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Text Find & Replace AutoCAD LISP (TXTREP)', url: '/autocad-lisp/text-find-replace-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Layer Isolate & Freeze AutoCAD LISP (LAYISOQ)', url: '/autocad-lisp/layer-isolate-freeze-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Bearing & Distance Label AutoCAD LISP (BDLBL)', url: '/autocad-lisp/bearing-distance-label-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Contour Elevation Label AutoCAD LISP (CONTLBL)', url: '/autocad-lisp/contour-elevation-label-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Plot Frame & Title Block AutoCAD LISP (PLOTFRM)', url: '/autocad-lisp/plot-frame-title-block-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Polygon Area in QGIS ($area vs area($geometry))', url: '/gis-qgis/polygon-area-qgis/', cat: 'QGIS Guide' },
+      { title: 'Open Shapefile & Fix CRS in QGIS (.prj vs Reproject)', url: '/gis-qgis/open-shapefile-fix-crs/', cat: 'QGIS Guide' },
+      { title: 'Import AutoCAD DWG & DXF into QGIS', url: '/gis-qgis/import-dwg-dxf-qgis/', cat: 'QGIS Guide' },
+      { title: 'Export KML, KMZ & GeoJSON from QGIS', url: '/gis-qgis/export-kml-geojson-qgis/', cat: 'QGIS Guide' },
+      { title: 'Georeference Scanned Maps & Images in QGIS', url: '/gis-qgis/georeference-image-qgis/', cat: 'QGIS Guide' },
+      { title: 'How to Choose UTM Zone (Nepal 44N vs 45N Guide)', url: '/gis-qgis/choose-utm-zone-nepal/', cat: 'QGIS Guide' },
+      { title: 'AI Tools for Land Surveyors & Accuracy Limits', url: '/ai-for-surveyors/ai-tools-for-land-surveyors/', cat: 'AI Guide' },
+      { title: 'Drone Mapping Software Comparison (WebODM, Metashape, Pix4D)', url: '/ai-for-surveyors/drone-mapping-software-comparison/', cat: 'AI Guide' },
+      { title: 'Point Cloud Classification AI Explained', url: '/ai-for-surveyors/point-cloud-classification-ai/', cat: 'AI Guide' },
+      { title: 'Deed OCR & Coordinate Extraction Guide', url: '/ai-for-surveyors/deed-ocr-coordinate-extraction/', cat: 'AI Guide' },
       { title: 'Land Solution: Cadastral Plotter & Kitta-Kaat', url: '/land-solution-nepal-cadastral-calculator/', cat: 'Cadastral App' },
       { title: 'Local AI VRAM Quantization Calculator', url: '/tools/llm-vram-calculator/', cat: 'AI Tool' },
       { title: 'All Browser Utilities Directory', url: '/tools/', cat: 'Tools Hub' }
