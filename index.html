@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="preload" href="/css/styles.min.css?v=005922af" as="style">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <!-- Google tag (gtag.js) - Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQDRHTFW7Q"></script>
@@ -11,14 +10,12 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-HQDRHTFW7Q');
   </script>
+
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="dns-prefetch" href="https://images.unsplash.com">
-  <title>Tech Boss | Nepal Digital Guides, Daily Tools &amp; Tech Benchmarks 2026</title>
-  <meta name="description" content="Nepal's free digital utility hub and tech guide portal: Land area converter, salary tax &amp; SSF calculator, Preeti-Unicode, NID/Passport/Mero Kitta guides, and PC benchmarks.">
+  <title>Tech Boss — AutoCAD LISP, GIS &amp; Survey Tools</title>
+  <meta name="description" content="Free browser-based AutoCAD LISP routines, GIS and QGIS guides, and survey calculators including UTM to Lat/Long, area conversion, and AI workflows for surveyors.">
 
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -27,8 +24,7 @@
   <meta name="theme-color" content="#2563eb">
   <link rel="canonical" href="https://imtechboss.com/">
   <link rel="alternate" type="application/rss+xml" title="Tech Boss RSS Feed" href="https://imtechboss.com/feed.xml">
-  <!-- Pinterest Domain Verification -->
-  <meta name="p:domain_verify" content="69a73e0e492c9a76506188e880b7f470"/>
+  <meta name="p:domain_verify" content="69a73e0e492c9a76506188e880b7f470">
 
   <!-- Structured Data: WebSite + Organization -->
   <script type="application/ld+json">
@@ -37,7 +33,7 @@
     "@type": "WebSite",
     "name": "Tech Boss",
     "url": "https://imtechboss.com",
-    "description": "Nepal's free digital utility hub and tech guide portal: Land area converter, salary tax & SSF calculator, Preeti-Unicode, NID/Passport/Mero Kitta guides, and PC benchmarks.",
+    "description": "Free browser-based AutoCAD LISP routines, GIS guides, and survey calculators including UTM to Lat/Long, polygon area conversion, and AI tools for surveyors.",
     "publisher": {
       "@type": "Organization",
       "name": "Tech Boss",
@@ -49,7 +45,7 @@
     },
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://imtechboss.com/?q={search_term_string}",
+      "target": "https://imtechboss.com/archive/?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   }
@@ -59,1891 +55,374 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech Boss">
   <meta property="og:url" content="https://imtechboss.com/">
-  <meta property="og:title" content="Tech Boss | Nepal Digital Guides, Daily Tools &amp; Tech Benchmarks 2026">
-  <meta property="og:description" content="Nepal's free digital utility hub and tech guide portal: Land area converter, salary tax &amp; SSF calculator, Preeti-Unicode, NID/Passport/Mero Kitta guides, and PC benchmarks.">
+  <meta property="og:title" content="Tech Boss — AutoCAD LISP, GIS &amp; Survey Tools">
+  <meta property="og:description" content="Free browser-based AutoCAD LISP routines, GIS guides, and survey calculators including UTM to Lat/Long, area conversion, and AI workflows for surveyors.">
   <meta property="og:image" content="https://imtechboss.com/og-image.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@imtechboss">
   <meta name="twitter:url" content="https://imtechboss.com/">
-  <meta name="twitter:title" content="Tech Boss | Nepal Digital Guides, Daily Tools &amp; Tech Benchmarks 2026">
-  <meta name="twitter:description" content="Nepal's free digital utility hub and tech guide portal: Land area converter, salary tax &amp; SSF calculator, Preeti-Unicode, NID/Passport/Mero Kitta guides, and PC benchmarks.">
+  <meta name="twitter:title" content="Tech Boss — AutoCAD LISP, GIS &amp; Survey Tools">
+  <meta name="twitter:description" content="Free browser-based AutoCAD LISP routines, GIS guides, and survey calculators including UTM to Lat/Long, area conversion, and AI workflows for surveyors.">
   <meta name="twitter:image" content="https://imtechboss.com/og-image.png">
 
   <!-- Google Fonts: Inter (Non-Render-Blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Google AdSense Account Verification -->
+  <!-- Google AdSense Verification & Auto Ads -->
   <meta name="google-adsense-account" content="ca-pub-1043419685176632">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043419685176632" crossorigin="anonymous"></script>
 
-  <!-- Pure Compiled CSS (Zero External Scripts, Zero Redirects) -->
-  <link rel="stylesheet" href="/css/styles.min.css?v=005922af">
+  <style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:#0f172a;background:#f6f8fc;overflow-x:hidden}
+    header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(255,255,255,.88);border-bottom:1px solid #e2e8f0;padding:13px 20px}
+    .hdr-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:-.5px;text-decoration:none;color:#0f172a}
+    .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 8px 20px rgba(37,99,235,.35);flex-shrink:0}
+    .logo span{background:linear-gradient(90deg,#2563eb,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+    nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+    nav a{color:#334155;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+    nav a:hover{color:#2563eb}
+    .wrap{max-width:1120px;margin:auto;padding:24px 16px 56px}
+    .hero{position:relative;overflow:hidden;border-radius:26px;padding:48px 34px;color:#fff;background:radial-gradient(700px 340px at 85% -10%,rgba(6,182,212,.55),transparent 60%),radial-gradient(600px 300px at 0% 110%,rgba(37,99,235,.6),transparent 60%),linear-gradient(135deg,#071a3d,#0b2a63 55%,#073b5c)}
+    .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 90% at 50% 40%,#000,transparent);-webkit-mask-image:radial-gradient(80% 90% at 50% 40%,#000,transparent)}
+    .hero>*{position:relative}
+    .pill{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.4px}
+    .hero h1{font-size:44px;line-height:1.08;letter-spacing:-1.1px;margin:18px 0 14px;max-width:760px}
+    .hero h1 em{font-style:normal;background:linear-gradient(90deg,#38bdf8,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:#c7d6f2;font-size:17px;line-height:1.55;max-width:640px;margin:0}
+    .search-box{position:relative;max-width:620px;margin-top:26px}
+    .search{display:flex;gap:8px;width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:15px;padding:6px;backdrop-filter:blur(8px)}
+    .search input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-size:15px;padding:8px 10px;min-width:0}
+    .search input::placeholder{color:#a9bedd}
+    .btn{background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;border:0;padding:11px 18px;border-radius:11px;font-weight:800;cursor:pointer;font-size:14px;box-shadow:0 10px 24px rgba(6,182,212,.35);white-space:nowrap;flex-shrink:0}
+    .search-results{display:none;margin-top:8px;background:#fff;color:#0f172a;border-radius:14px;border:1px solid #dbe4f0;box-shadow:0 18px 40px rgba(15,23,42,.22);overflow:hidden;text-align:left}
+    .search-results.open{display:block}
+    .search-results a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;text-decoration:none;color:#0f172a;border-bottom:1px solid #f1f5f9;font-size:13.5px;font-weight:600}
+    .search-results a:last-child{border-bottom:0}
+    .search-results a:hover{background:#eff6ff;color:#1d4ed8}
+    .search-results span.cat{font-size:11px;font-weight:800;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:999px;flex-shrink:0}
+    .stats{display:flex;gap:22px 28px;flex-wrap:wrap;margin-top:28px}
+    .stats b{font-size:21px;display:block}
+    .stats small{color:#a9bedd;font-weight:600}
+    .sec{display:flex;justify-content:space-between;align-items:end;margin:40px 0 16px;gap:14px;flex-wrap:wrap}
+    .sec h2{margin:0;font-size:25px;letter-spacing:-.5px}
+    .sec p{margin:4px 0 0;color:#64748b;font-size:14.5px}
+    .more{color:#2563eb;font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:15px}
+    a.card,div.card{background:#fff;border:1px solid #e6ecf5;border-radius:18px;padding:20px;transition:.22s;box-shadow:0 2px 10px rgba(15,23,42,.04);text-decoration:none;color:inherit;display:block}
+    a.card:hover,div.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,23,42,.11);border-color:#bfdbfe}
+    .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:13px}
+    .b1{background:#dbeafe}.b2{background:#dcfce7}.b3{background:#fef3c7}.b4{background:#ede9fe}
+    .card b{font-size:16.5px;display:block;margin-bottom:6px;color:#0f172a}
+    .card p{margin:0;color:#64748b;font-size:14px;line-height:1.5}
+    .tag{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.4px;margin-bottom:11px}
+    .tool{background:#fff;border:1px solid #e6ecf5;border-radius:20px;padding:22px;box-shadow:0 14px 36px rgba(15,23,42,.07)}
+    .toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px}
+    label{font-size:12px;font-weight:800;color:#475569;letter-spacing:.3px;display:block}
+    .tool input{width:100%;padding:12px;border:1.5px solid #dbe4f0;border-radius:11px;margin-top:6px;font-size:15.5px;outline:0;color:#0f172a;background:#fff}
+    .tool input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+    #out{margin-top:16px;background:linear-gradient(90deg,#eff6ff,#ecfeff);border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;word-break:break-word;color:#0f172a}
+    .band{margin-top:42px;border-radius:22px;padding:30px;color:#fff;background:linear-gradient(120deg,#0b2a63,#065f46);display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .band h3{margin:0 0 6px;font-size:23px}
+    .band p{margin:0;color:#c7d6f2;max-width:560px;line-height:1.5}
+    footer{color:#64748b;font-size:13.5px;margin-top:40px;border-top:1px solid #e2e8f0;padding-top:22px;display:flex;flex-direction:column;gap:12px}
+    .ftr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .ftr-links{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;font-weight:600}
+    .ftr-links a{color:#475569;text-decoration:none}
+    .ftr-links a:hover{color:#2563eb;text-decoration:underline}
+    @media(max-width:640px){
+      header{padding:12px 14px}
+      .wrap{padding:18px 14px 44px}
+      .hero{padding:30px 20px;border-radius:20px}
+      .hero h1{font-size:30px;letter-spacing:-.7px}
+      .hero p{font-size:15px}
+      .search{flex-direction:column;padding:8px}
+      .search .btn{width:100%}
+      nav{gap:8px 12px}
+      nav a{font-size:13px}
+      .band{padding:24px 20px}
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-900 dark:bg-slate-950 dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-200">
-
-  <!-- Skip to Content (Accessibility) -->
-  <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold">Skip to main content</a>
-
-  <!-- Top Breaking News Bar -->
-  <div class="bg-slate-900 text-white text-xs py-2 px-4 border-b border-slate-800 overflow-hidden relative">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-2 flex-shrink-0 z-10 bg-slate-900 pr-3">
-        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-600 text-white font-bold uppercase tracking-wider text-[10px] animate-pulse">
-          Breaking
-        </span>
-      </div>
-      <div class="overflow-hidden relative w-full mx-4">
-        <div id="tickerContent" class="ticker-track text-gray-300">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-      <div id="currentDateTime" class="hidden md:flex items-center gap-1.5 text-gray-400 flex-shrink-0 tabular-nums font-mono text-xs">
-        <!-- Live Date & Time -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Primary Header -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 glass-nav border-b border-gray-200 dark:border-slate-800 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Logo & Brand -->
-        <div class="flex items-center gap-3">
-          <a href="/" class="flex items-center gap-2.5 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
-              TB
-            </div>
-            <div>
-              <span class="text-2xl font-extrabold tracking-tight font-sans text-gray-950 dark:text-white">
-                Tech<span class="text-blue-600">Boss</span>
-              </span>
-              <span class="block text-[10px] uppercase font-semibold tracking-widest text-emerald-600 dark:text-emerald-400 -mt-0.5">
-                Nepal Digital &amp; Tools Hub
-              </span>
-            </div>
-          </a>
-        </div>
-
-        <!-- Search Bar (Desktop) -->
-        <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
-          <div class="relative w-full">
-            <input 
-              type="text" 
-              id="desktopSearchInput"
-              placeholder="Search articles, stories, tags..."
-              aria-label="Search articles, stories, and tags"
-              class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-gray-100 dark:bg-slate-800/80 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all placeholder-gray-500 dark:placeholder-gray-400"
-            >
-            <svg class="w-4 h-4 absolute left-3.5 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
-            <button id="clearSearchBtn" aria-label="Clear search query" data-nosnippet="" class="hidden absolute right-3 top-2.5 text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"><span aria-hidden="true" data-nosnippet="">&times;</span></button>
-          </div>
-        </div>
-
-        <!-- Header Actions -->
-        <div class="flex items-center gap-2 sm:gap-2.5">
-          <!-- Social Links (Desktop) -->
-          <div class="hidden lg:flex items-center gap-1 border-r border-gray-200 dark:border-slate-800 pr-2.5">
-            <a href="https://github.com/binodbhatt" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors" title="GitHub">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="mailto:founder@imtechboss.com" class="p-2 rounded-full text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors" title="Email Binod">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            </a>
-          </div>
-
-          <!-- Nepal Digital Hub Link -->
-          <a 
-            href="/nepal/" 
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-bold rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all"
-            title="Nepal Digital Guides &amp; Daily Utilities"
-          >
-            <span>🇳🇵</span>
-            <span>Nepal Hub</span>
-          </a>
-
-          <!-- Interactive Tools Link -->
-          <a 
-            href="/tools/" 
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-all"
-            title="Free Interactive Tech Tools"
-          >
-            <span>🛠️</span>
-            <span>32 Tools</span>
-          </a>
-
-          <!-- Web Stories Link -->
-          <a 
-            href="/stories/" 
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-all"
-            title="Visual Web Stories"
-          >
-            <span>⚡</span>
-            <span>Stories</span>
-          </a>
-
-          <!-- Versus Compare Engine Link -->
-          <a 
-            href="/compare/" 
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-full bg-rose-50 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-all"
-            title="Hardware &amp; AI Versus Comparison Engine"
-          >
-            <span>⚔️</span>
-            <span>Compare</span>
-          </a>
-
-          <!-- Tech Deals Link -->
-          <a 
-            href="/deals/" 
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-full bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900/60 transition-all"
-            title="Curated Tech Deals &amp; Price Drops"
-          >
-            <span>🏷️</span>
-            <span>Deals</span>
-          </a>
-
-          <!-- Archive Directory Link -->
-          <a 
-            href="/archive/" 
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all"
-            title="Complete Article Directory & Archive"
-          >
-            <span>📚</span>
-            <span>Archive</span>
-          </a>
-
-          <!-- Contact Us Button -->
-          <button 
-            class="page-trigger hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-sm hover:shadow transition-all active:scale-95"
-            data-page="contact"
-            title="Get in touch with Tech Boss"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-            </svg>
-            <span>Contact Us</span>
-          </button>
-
-          <!-- Bookmarks Filter Trigger -->
-          <button 
-            id="bookmarksFilterBtn"
-            class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors relative"
-            title="Saved Articles"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
-            </svg>
-            <span id="bookmarksCountBadge" data-nosnippet="" aria-hidden="true" class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-4 h-4 rounded-full items-center justify-center"></span>
-          </button>
-
-          <!-- Dark / Light Mode Toggle -->
-          <button 
-            id="themeToggleBtn"
-            class="p-2 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
-            title="Toggle theme"
-            aria-label="Toggle theme"
-          >
-            <!-- Sun Icon (shown in dark mode) -->
-            <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-            </svg>
-            <!-- Moon Icon (shown in light mode) -->
-            <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-            </svg>
-          </button>
-
-          <!-- Mobile Menu Toggle Button -->
-          <button 
-            id="mobileMenuBtn"
-            class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
-            title="Toggle menu"
-            aria-expanded="false"
-            aria-label="Toggle navigation menu"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Mobile Search Input (Visible only on mobile) -->
-      <div class="md:hidden pb-3">
-        <div class="relative w-full">
-          <input 
-            type="text" 
-            id="mobileSearchInput"
-            placeholder="Search stories..."
-            aria-label="Search stories"
-            class="w-full pl-10 pr-4 py-2 text-sm rounded-full bg-gray-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:outline-none transition-all placeholder-gray-500 dark:placeholder-gray-400"
-          >
-          <svg class="w-4 h-4 absolute left-3.5 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Navigation Categories Bar -->
-      <nav id="categoryNavBar" class="hidden md:flex items-center gap-1 border-t border-gray-100 dark:border-slate-800/80 py-2.5 overflow-x-auto">
-        <!-- Categories injected dynamically -->
+<body>
+  <header>
+    <div class="hdr-inner">
+      <a href="/" class="logo" aria-label="Tech Boss Home">
+        <div class="mark">TB</div>
+        Tech<span>Boss</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/tools/">AutoCAD LISP</a>
+        <a href="/nepal/">Survey Tools</a>
+        <a href="/archive/">GIS &amp; QGIS</a>
+        <a href="/tools/llm-vram-calculator/">AI for Surveyors</a>
+        <a href="/about/">About</a>
       </nav>
-
-    </div>
-
-    <!-- Mobile Drawer Dropdown -->
-    <div id="mobileDrawer" data-nosnippet="" aria-hidden="true" class="hidden md:hidden border-t border-gray-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-4 shadow-xl">
-      <!-- Quick Navigation Grid -->
-      <div class="grid grid-cols-2 gap-2 pb-3 border-b border-gray-100 dark:border-slate-800">
-        <a href="/nepal/" class="col-span-2 flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/30 rounded-xl hover:bg-emerald-100 transition-colors">
-          <span>🇳🇵</span> Nepal Digital Hub &amp; Govt Form Guides
-        </a>
-        <a href="/tools/" class="flex items-center gap-2 px-3 py-2.5 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 rounded-xl hover:bg-blue-100 transition-colors">
-          <span>🛠️</span> 22 Daily Tools
-        </a>
-        <a href="/archive/" class="flex items-center gap-2 px-3 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-300 bg-gray-100 dark:bg-slate-800 rounded-xl hover:bg-gray-200 transition-colors">
-          <span>📚</span> All Guides
-        </a>
-        <a href="/compare/" class="flex items-center gap-2 px-3 py-2.5 text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-900/30 rounded-xl hover:bg-rose-100 transition-colors">
-          <span>⚔️</span> Compare
-        </a>
-        <a href="/deals/" class="flex items-center gap-2 px-3 py-2.5 text-xs font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 rounded-xl hover:bg-amber-100 transition-colors">
-          <span>🏷️</span> Deals Radar
-        </a>
-        <a href="/stories/" class="flex items-center gap-2 px-3 py-2.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl hover:bg-indigo-100 transition-colors">
-          <span>⚡</span> Web Stories
-        </a>
-      </div>
-
-      <div class="font-semibold text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Categories</div>
-      <div id="mobileCategoryList" class="flex flex-col space-y-1">
-        <!-- Injected dynamically -->
-      </div>
-
-      <div class="pt-3 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
-        <a href="/about/" class="hover:text-blue-600 font-medium">About</a>
-        <a href="/contact/" class="hover:text-blue-600 font-medium">Contact</a>
-        <a href="/privacy/" class="hover:text-blue-600 font-medium">Privacy</a>
-        <a href="/terms/" class="hover:text-blue-600 font-medium">Terms</a>
-        <a href="/disclaimer/" class="hover:text-blue-600 font-medium">Disclaimer</a>
-      </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main id="mainContent" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 w-full">
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill">FREE TOOLS &middot; NO SIGNUP &middot; RUNS IN YOUR BROWSER</span>
+      <h1>AutoCAD LISP, GIS calculators &amp; <em>survey tech</em> that just works</h1>
+      <p>Practical tools for land surveyors, CAD drafters and GIS users &mdash; built from real field and office work in Nepal, used anywhere in the world.</p>
 
-    <!-- Tool-First & Nepal Digital Interactive Launchpad -->
-    <section id="toolsLaunchpad" class="mb-8 p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🇳🇵 Nepal Daily Utilities &amp; Digital Guides (100% Free, Zero Signup)</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 dark:text-white mt-0.5">22 Instant Calculators, Form Tools &amp; Tech Diagnostics</h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <a href="/nepal/" class="px-3.5 py-2 text-xs font-bold rounded-full bg-emerald-600 text-white hover:bg-emerald-700 transition-colors">
-            🇳🇵 Nepal Guides &rarr;
-          </a>
-          <a href="/tools/" class="px-3.5 py-2 text-xs font-bold rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors">
-            All 32 Tools &rarr;
-          </a>
-        </div>
+      <div class="search-box">
+        <form class="search" id="heroSearchForm" onsubmit="return runHeroSearch(event)">
+          <input id="heroSearchInput" type="search" placeholder="Search a tool or LISP&hellip; e.g. area label, UTM converter, PDF" aria-label="Search tools and guides">
+          <button type="submit" class="btn">Search</button>
+        </form>
+        <div id="heroSearchResults" class="search-results" role="region" aria-live="polite"></div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-        <a href="/tools/nepal-land-area-converter/" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 hover:border-emerald-500 transition-all flex items-start gap-3">
-          <span class="text-xl">📐</span>
-          <div>
-            <div class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">Nepal Land Area Converter</div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Ropani-Aana-Paisa ↔ Bigha-Kattha &amp; NPR price</div>
-          </div>
-        </a>
-        <a href="/tools/nepal-salary-tax-ssf-calculator/" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 hover:border-blue-500 transition-all flex items-start gap-3">
-          <span class="text-xl">💰</span>
-          <div>
-            <div class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">Nepal Salary Tax &amp; SSF (FY 83/84)</div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Unified FY 83/84 slabs, SSF &amp; 5% IT Export TDS</div>
-          </div>
-        </a>
-        <a href="/tools/nepal-govt-photo-document-compressor/" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 hover:border-indigo-500 transition-all flex items-start gap-3">
-          <span class="text-xl">🪪</span>
-          <div>
-            <div class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">Govt Form Photo Compressor</div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Shrink JPG under 50KB/100KB for Loksewa &amp; NID</div>
-          </div>
-        </a>
-        <a href="/tools/preeti-to-unicode-nepali-converter/" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 hover:border-purple-500 transition-all flex items-start gap-3">
-          <span class="text-xl">अ</span>
-          <div>
-            <div class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">Preeti &harr; Unicode Converter</div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Instant offline Devanagari Unicode typing tool</div>
-          </div>
-        </a>
-        <a href="/tools/nepal-emi-loan-sip-calculator/" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 hover:border-amber-500 transition-all flex items-start gap-3">
-          <span class="text-xl">🏦</span>
-          <div>
-            <div class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">Nepal Loan EMI &amp; SIP Calculator</div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Home/Auto EMI &amp; mutual fund wealth in NPR</div>
-          </div>
-        </a>
-        <a href="/tools/nepal-laptop-budget-finder/" class="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 hover:border-teal-500 transition-all flex items-start gap-3">
-          <span class="text-xl">💻</span>
-          <div>
-            <div class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white">Nepal Laptop &amp; PC Budget Finder</div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Best specs for Rs. 50k–2.5L coding &amp; gaming</div>
-          </div>
-        </a>
-      </div>
-      <div class="pt-3 border-t border-gray-100 dark:border-slate-800 flex flex-wrap items-center gap-2 text-[11px]">
-        <span class="font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mr-1">Popular Nepal Guides:</span>
-        <a href="/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/" class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-semibold hover:underline">NID Online Form</a>
-        <a href="/nepal-e-passport-online-application-appointment-renewal-guide-2026/" class="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold hover:underline">e-Passport Booking</a>
-        <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 font-semibold hover:underline">Loksewa Form Fix</a>
-        <a href="/meroshare-c-asba-demat-ipo-apply-nepal-error-fix-guide-2026/" class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-semibold hover:underline">Meroshare &amp; C-ASBA</a>
-        <a href="/nepal-bluebook-renewal-traffic-fine-online-payment-nagarik-app-2026/" class="px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 font-semibold hover:underline">Bluebook &amp; Traffic Fine</a>
-        <a href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/" class="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 font-semibold hover:underline">Mero Kitta &amp; License</a>
-      </div>
-    </section>
-    
-    <!-- Hero / Top Stories Section -->
-    <section id="heroSection" class="mb-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
-        <!-- Big Featured Lead Story -->
-        <div class="lg:col-span-8 group cursor-pointer" id="featuredArticleContainer">
-          <a 
-            href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/" 
-            class="block relative rounded-3xl overflow-hidden shadow-xl aspect-[16/9] md:aspect-[21/11] bg-slate-900 group cursor-pointer"
-            data-id="personal-pan-card-online-registration-ird-search-nepal-guide-2026"
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" 
-              alt="Personal PAN Card Online Registration &amp; IRD Search Guide Nepal (2026)" 
-              width="1200"
-              height="675"
-              fetchpriority="high"
-              decoding="async"
-              class="zoom-img w-full h-full object-cover opacity-80 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
-              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-            >
-            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent flex flex-col justify-end p-6 sm:p-8 md:p-10 text-white">
-              <div class="flex items-center gap-3 mb-3">
-                <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-blue-600 text-white shadow">
-                  Featured Story
-                </span>
-                <span class="text-xs text-gray-300 font-medium">Nepal Tech</span>
-                <span class="text-xs text-gray-400">•</span>
-                <span class="text-xs text-gray-300 font-medium">7 min read</span>
-              </div>
-              <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold font-serif-heading leading-tight mb-3 group-hover:text-blue-300 transition-colors">
-                Personal PAN Card Online Registration &amp; IRD Search Guide Nepal (2026)
-              </h1>
-              <p class="text-xs sm:text-sm text-gray-300 max-w-2xl line-clamp-2 mb-4 leading-relaxed">
-                Register a free Personal PAN card online in Nepal via Nagarik App or IRD Taxpayer Portal, verify your 9-digit PAN number, and fix citizenship mismatch errors.
-              </p>
-              <div class="flex items-center justify-between pt-2">
-                <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center ring-2 ring-white/50">
-                    BB
-                  </div>
-                  <div>
-                    <p class="text-xs font-bold">Binod Bhatt</p>
-                    <p class="text-[10px] text-gray-400">Founder &amp; Editor • Nov 28, 2026</p>
-                  </div>
-                </div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold hover:bg-white/30 transition-colors">
-                  <span>Read Story</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                  </svg>
-                </span>
-              </div>
-            </div>
-          </a>
-        </div>
 
-        <!-- Trending Highlights Side Column -->
-        <div class="lg:col-span-4 flex flex-col justify-between">
-          <div class="border-b-2 border-slate-900 dark:border-blue-500 pb-2 mb-4 flex items-center justify-between">
-            <h2 class="text-lg font-bold uppercase tracking-wider flex items-center gap-2">
-              <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.316.492-.53 1.05-.69 1.636-.21.767-.32 1.554-.37 2.34-.1.085-.198.175-.294.27-.893.89-1.47 2.115-1.47 3.47 0 2.762 2.238 5 5 5s5-2.238 5-5c0-1.802-.958-3.38-2.39-4.267-.282-.175-.583-.32-.897-.433-.61-.22-1.258-.337-1.917-.348a6.97 6.97 0 00-.79-3.763zM10 16a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path>
-              </svg>
-              Trending Stories
-            </h2>
-            <span class="text-xs text-gray-500 dark:text-gray-400">Updated Live</span>
-          </div>
-
-          <div id="trendingListContainer" class="space-y-4">
-            <a 
-              href="/police-clearance-report-opcr-nepal-online-apply-status-guide-2026/" 
-              class="group flex gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200/70 dark:border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer" 
-              data-id="police-clearance-report-opcr-nepal-online-apply-status-guide-2026"
-            >
-              <span class="text-2xl font-black font-serif-heading text-gray-300 dark:text-slate-700 group-hover:text-blue-600 transition-colors flex-shrink-0 w-6">
-                01
-              </span>
-              <div class="flex-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                  Nepal Tech
-                </span>
-                <h3 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 mt-0.5">
-                  Police Clearance Report (OPCR) Nepal (2026): Online Apply, Verification &amp; Status
-                </h3>
-                <span class="text-[10px] text-gray-400 block mt-1">Binod Bhatt • Nov 28, 2026</span>
-              </div>
-            </a>
-            <a 
-              href="/noc-no-objection-certificate-nepal-online-application-study-abroad-2026/" 
-              class="group flex gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200/70 dark:border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer" 
-              data-id="noc-no-objection-certificate-nepal-online-application-study-abroad-2026"
-            >
-              <span class="text-2xl font-black font-serif-heading text-gray-300 dark:text-slate-700 group-hover:text-blue-600 transition-colors flex-shrink-0 w-6">
-                02
-              </span>
-              <div class="flex-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                  Nepal Tech
-                </span>
-                <h3 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 mt-0.5">
-                  NOC (No Objection Certificate) Nepal (2026): Online Form, Fees &amp; Verification
-                </h3>
-                <span class="text-[10px] text-gray-400 block mt-1">Binod Bhatt • Nov 28, 2026</span>
-              </div>
-            </a>
-            <a 
-              href="/nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026/" 
-              class="group flex gap-3 p-3 rounded-xl bg-white dark:bg-slate-900 border border-gray-200/70 dark:border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer" 
-              data-id="nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026"
-            >
-              <span class="text-2xl font-black font-serif-heading text-gray-300 dark:text-slate-700 group-hover:text-blue-600 transition-colors flex-shrink-0 w-6">
-                03
-              </span>
-              <div class="flex-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                  Nepal Tech
-                </span>
-                <h3 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 mt-0.5">
-                  Nepal Driving License Likhit Exam &amp; 70-Point Trial Pass Guide (2026)
-                </h3>
-                <span class="text-[10px] text-gray-400 block mt-1">Binod Bhatt • Nov 28, 2026</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
+      <div class="stats">
+        <div><b>32+</b><small>Free tools</small></div>
+        <div><b>126+</b><small>Technical guides</small></div>
+        <div><b>100%</b><small>Browser-based</small></div>
+        <div><b>0</b><small>Signup needed</small></div>
       </div>
     </section>
 
-    <!-- Hardware Radar & Interactive Hubs Showcase Banner -->
-    <div id="interactiveHubsBanner" class="my-6 sm:my-8 p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white shadow-xl border border-indigo-800/40 relative overflow-hidden not-prose">
-      <div class="absolute -right-12 -top-12 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-12 -bottom-12 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold tracking-wide uppercase mb-3 border border-blue-400/20">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Tech Boss Interactive Hubs
-          </div>
-          <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">
-            Benchmark Hardware, Track Live Deals &amp; Calculate AI VRAM
-          </h3>
-          <p class="text-xs sm:text-sm text-indigo-200/80 mt-1.5 max-w-2xl leading-relaxed">
-            Directly access our flagship hardware comparison radar, curated price-drop tracker, and real-time GPU compute sizing tools.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-shrink-0">
-          <a href="/deals/" class="group flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 transition-all hover:scale-[1.02] shadow-sm">
-            <span class="text-2xl flex-shrink-0">🔥</span>
-            <div>
-              <div class="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">Tech Deals Tracker</div>
-              <div class="text-[11px] text-indigo-200/70">Live Price Drops &gt;</div>
-            </div>
-          </a>
-
-          <a href="/compare/" class="group flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 transition-all hover:scale-[1.02] shadow-sm">
-            <span class="text-2xl flex-shrink-0">⚡</span>
-            <div>
-              <div class="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">Silicon Compare</div>
-              <div class="text-[11px] text-indigo-200/70">GPU &amp; CPU Benchmarks &gt;</div>
-            </div>
-          </a>
-
-          <a href="/tools/?tool=vram" class="group flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 transition-all hover:scale-[1.02] shadow-sm">
-            <span class="text-2xl flex-shrink-0">🧮</span>
-            <div>
-              <div class="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">AI VRAM Estimator</div>
-              <div class="text-[11px] text-indigo-200/70">LLM Memory Calc &gt;</div>
-            </div>
-          </a>
-        </div>
+    <div class="sec" id="tools">
+      <div>
+        <h2>Free survey tools</h2>
+        <p>Fast calculators surveyors open every day.</p>
       </div>
+      <a class="more" href="/tools/">All tools &rarr;</a>
     </div>
 
-    
-
-    <!-- Category Filter Bar & Content Header -->
-    <section class="border-t border-gray-200 dark:border-slate-800 pt-6 mb-6">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h2 id="sectionTitle" class="text-2xl sm:text-3xl font-bold font-serif-heading">Latest Stories</h2>
-          <p id="sectionSubtitle" class="text-sm text-gray-500 dark:text-gray-400 mt-1">Explore all curated analyses and stories from our newsroom.</p>
-        </div>
-
-        <!-- Filter Pill Chips -->
-        <div id="filterPillsContainer" class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
-          <!-- Injected via JS -->
-        </div>
+    <div class="tool">
+      <span class="tag">TRY IT LIVE &mdash; UTM TO LAT / LONG</span>
+      <div class="toolgrid">
+        <div><label for="e">UTM EASTING (m)</label><input id="e" type="number" step="any" value="334000"></div>
+        <div><label for="n">UTM NORTHING (m)</label><input id="n" type="number" step="any" value="3062000"></div>
+        <div><label for="z">ZONE (Nepal 44 / 45)</label><input id="z" type="number" min="1" max="60" value="45"></div>
       </div>
+      <button type="button" class="btn" style="margin-top:16px" onclick="conv()">Convert coordinates</button>
+      <div id="out">Result appears here &mdash; click Convert coordinates</div>
+    </div>
+
+    <div class="grid" style="margin-top:15px">
+      <a class="card" href="/tools/">
+        <div class="ico b1">&#129517;</div>
+        <b>Coordinate Converter</b>
+        <p>DMS, decimal degrees and UTM in one place.</p>
+      </a>
+      <a class="card" href="/tools/">
+        <div class="ico b2">&#128208;</div>
+        <b>Traverse Closure</b>
+        <p>Misclosure, precision ratio and adjustment check.</p>
+      </a>
+      <a class="card" href="/tools/nepal-land-area-converter/">
+        <div class="ico b3">&#128506;&#65039;</div>
+        <b>Polygon Area</b>
+        <p>Area from coordinates &mdash; sq.m, hectare, acre, ropani.</p>
+      </a>
+      <a class="card" href="/land-solution-nepal-cadastral-calculator/">
+        <div class="ico b4">&#128065;&#65039;</div>
+        <b>Shapefile &amp; Cadastral Plotter</b>
+        <p>Plot parcels, partition Kitta-Kaat and inspect boundaries in your browser.</p>
+      </a>
+    </div>
+
+    <div class="sec" id="lisp">
+      <div>
+        <h2>AutoCAD LISP library</h2>
+        <p>Copy, load with APPLOAD, done. Practical CAD drafting utilities and browser tools.</p>
+      </div>
+      <a class="more" href="/tools/">All LISP &amp; Tools &rarr;</a>
+    </div>
+    <div class="grid">
+      <a class="card" href="/tools/">
+        <span class="tag">LISP &middot; AREA</span>
+        <b>Area Label LISP</b>
+        <p>Click a polyline, get area + perimeter label automatically.</p>
+      </a>
+      <a class="card" href="/tools/">
+        <span class="tag">LISP &middot; POINTS</span>
+        <b>Coordinate Label LISP</b>
+        <p>X / Y / Z labels for survey points in one click.</p>
+      </a>
+      <a class="card" href="/tools/">
+        <span class="tag">LISP &middot; LENGTH</span>
+        <b>Total Length LISP</b>
+        <p>Add lengths of lines and polylines instantly.</p>
+      </a>
+      <a class="card" href="/tools/">
+        <span class="tag">LISP &middot; COUNT</span>
+        <b>Block Counter LISP</b>
+        <p>Count blocks by name for quantity takeoff.</p>
+      </a>
+    </div>
+
+    <div class="sec" id="gis">
+      <div>
+        <h2>GIS &amp; QGIS guides</h2>
+        <p>Short, practical answers to real land, CAD, and mapping workflows.</p>
+      </div>
+      <a class="more" href="/archive/">All guides &rarr;</a>
+    </div>
+    <div class="grid">
+      <a class="card" href="/tools/nepal-land-area-converter/">
+        <div class="ico b2">&#127757;</div>
+        <b>Polygon area in QGIS &amp; Cadastral Units</b>
+        <p>Convert square meters, hectares, ropani-aana, and bigha-kattha accurately.</p>
+      </a>
+      <a class="card" href="/land-solution-nepal-cadastral-calculator/">
+        <div class="ico b1">&#128194;</div>
+        <b>Open CAD Drawings &amp; Cadastral Plots</b>
+        <p>Work with coordinate grids, subdivisions, and the right CRS on your first try.</p>
+      </a>
+      <a class="card" href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/">
+        <div class="ico b3">&#128204;</div>
+        <b>Mero Kitta &amp; Digital Cadastral Maps</b>
+        <p>Download digital parcel maps and verify plot records cleanly.</p>
+      </a>
+    </div>
+
+    <div class="sec" id="ai">
+      <div>
+        <h2>AI for surveyors</h2>
+        <p>Where AI actually saves survey office hours.</p>
+      </div>
+      <a class="more" href="/best-local-ai-models-2026-ranking/">Explore &rarr;</a>
+    </div>
+    <div class="grid">
+      <a class="card" href="/best-local-ai-models-2026-ranking/">
+        <div class="ico b4">&#129302;</div>
+        <b>AI tools for land surveyors</b>
+        <p>Local LLMs, document extraction, and CAD/engineering automation workflows compared.</p>
+      </a>
+      <a class="card" href="/tools/llm-vram-calculator/">
+        <div class="ico b1">&#128187;</div>
+        <b>Local AI VRAM calculator</b>
+        <p>How much GPU memory your local LLM really needs.</p>
+      </a>
+    </div>
+
+    <section class="band">
+      <div>
+        <h3>Surveying from your phone?</h3>
+        <p>Land Solution &mdash; field land measurement, plot partitioning and ward maps for all 753 local levels of Nepal.</p>
+      </div>
+      <a class="btn" href="/land-solution-nepal-cadastral-calculator/" style="text-decoration:none">Get the app</a>
     </section>
 
-    <!-- Curated Editorial Topic Hubs -->
-    <div class="mb-8 p-4 rounded-2xl bg-gradient-to-r from-blue-50/80 via-indigo-50/80 to-purple-50/80 dark:from-slate-900 dark:via-slate-900/90 dark:to-slate-900 border border-blue-100/90 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse flex-shrink-0"></span>
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Editorial Topic Hubs</h4>
-          <p class="text-[11px] text-gray-500 dark:text-gray-400">Deep-dive technical clusters &amp; head-to-head showdowns</p>
-        </div>
+    <footer id="about">
+      <div class="ftr-top">
+        <span>Tech Boss by <b><a href="/author/binod-bhatt/" style="color:inherit;text-decoration:none">Binod Bhatt</a></b> &mdash; survey, CAD &amp; GIS tools from Nepal, for the world.</span>
+        <span>
+          <a href="https://www.brbhatta.com" target="_blank" rel="noopener" style="color:#475569;text-decoration:none">brbhatta.com</a> &middot;
+          <a href="https://binodbhatt.com.np" target="_blank" rel="noopener" style="color:#475569;text-decoration:none">binodbhatt.com.np</a>
+        </span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button class="topic-hub-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-bold text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 shadow-xs transition-all active:scale-95" data-search="hardware">
-          🖥️ Next-Gen Hardware
-        </button>
-        <button class="topic-hub-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-bold text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 shadow-xs transition-all active:scale-95" data-search="ai">
-          🤖 AI &amp; Reasoning
-        </button>
-        <button class="topic-hub-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-xs font-bold text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 shadow-xs transition-all active:scale-95" data-search="gaming">
-          🎮 Gaming &amp; FPS
-        </button>
-        <a href="/tools/" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 shadow-xs transition-all flex items-center gap-1">
-          <span>🛠️</span>
-          <span>Free Tools →</span>
-        </a>
+      <div class="ftr-links">
+        <a href="/tools/">All 32 Tools</a>
+        <a href="/nepal/">Nepal Hub</a>
+        <a href="/archive/">Archive (126+ Guides)</a>
+        <a href="/about/">About Us</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/disclaimer/">Disclaimer</a>
       </div>
-    </div>
-
-    <!-- Content & Sidebar Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      
-      <!-- Article Cards Grid -->
-      <div class="lg:col-span-8">
-        <div id="articlesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="personal-pan-card-online-registration-ird-search-nepal-guide-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Personal PAN Card Online Registration &amp; IRD Search Guide Nepal (2026)" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 28, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/">Personal PAN Card Online Registration &amp; IRD Search Guide Nepal (2026)</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Register a free Personal PAN card online in Nepal via Nagarik App or IRD Taxpayer Portal, verify your 9-digit PAN number, and fix citizenship mismatch errors.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/personal-pan-card-online-registration-ird-search-nepal-guide-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="police-clearance-report-opcr-nepal-online-apply-status-guide-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/police-clearance-report-opcr-nepal-online-apply-status-guide-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Police Clearance Report (OPCR) Nepal (2026): Online Apply, Verification &amp; Status" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 28, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/police-clearance-report-opcr-nepal-online-apply-status-guide-2026/">Police Clearance Report (OPCR) Nepal (2026): Online Apply, Verification &amp; Status</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Apply for a Nepal Police Clearance Report (OPCR) online in 2026: opcr.nepalpolice.gov.np registration, required documents, processing time, and MoFA attestation.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/police-clearance-report-opcr-nepal-online-apply-status-guide-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="noc-no-objection-certificate-nepal-online-application-study-abroad-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/noc-no-objection-certificate-nepal-online-application-study-abroad-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80" 
-                    alt="NOC (No Objection Certificate) Nepal (2026): Online Form, Fees &amp; Verification" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 28, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/noc-no-objection-certificate-nepal-online-application-study-abroad-2026/">NOC (No Objection Certificate) Nepal (2026): Online Form, Fees &amp; Verification</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Complete 2026 Nepal NOC online application guide on noc.moest.gov.np: required academic transcripts, Rs. 2,000 fee payment, bank swift transfer, and fix tips.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/noc-no-objection-certificate-nepal-online-application-study-abroad-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Nepal Driving License Likhit Exam &amp; 70-Point Trial Pass Guide (2026)" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 28, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026/">Nepal Driving License Likhit Exam &amp; 70-Point Trial Pass Guide (2026)</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Pass the Nepal DoTM Driving License Likhit written test and 70-point practical trial in 2026: 500-question syllabus, Category A/K/B scoring, and retake rules.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/nepal-driving-license-likhit-exam-70-point-trial-pass-guide-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="connectips-esewa-khalti-transfer-limit-charges-kyc-fix-nepal-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/connectips-esewa-khalti-transfer-limit-charges-kyc-fix-nepal-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80" 
-                    alt="ConnectIPS, eSewa &amp; Khalti Limits (2026): Bank Charges &amp; KYC Fix Guide" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 28, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/connectips-esewa-khalti-transfer-limit-charges-kyc-fix-nepal-2026/">ConnectIPS, eSewa &amp; Khalti Limits (2026): Bank Charges &amp; KYC Fix Guide</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Compare 2026 NRB daily/monthly transfer limits and bank charges for ConnectIPS, eSewa, and Khalti in Nepal, plus fixes for failed KYC and pending transfers.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/connectips-esewa-khalti-transfer-limit-charges-kyc-fix-nepal-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="national-id-card-nid-nepal-online-form-biometric-status-guide-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=80" 
-                    alt="National ID Card (NID) Nepal (2026): Online Pre-Enrollment, Biometric Date &amp; Status Check" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 25, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/">National ID Card (NID) Nepal (2026): Online Pre-Enrollment, Biometric Date &amp; Status Check</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Complete 2026 Nepal National ID (NID / Rastriya Parichayapatra) guide: DoNIDCR online pre-enrollment form, biometric station booking, and SMS/portal status check.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/national-id-card-nid-nepal-online-form-biometric-status-guide-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="nepal-e-passport-online-application-appointment-renewal-guide-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/nepal-e-passport-online-application-appointment-renewal-guide-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Nepal e-Passport Online Application (2026): Appointment Date, Fees &amp; Renewal Guide" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 25, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/nepal-e-passport-online-application-appointment-renewal-guide-2026/">Nepal e-Passport Online Application (2026): Appointment Date, Fees &amp; Renewal Guide</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Step-by-step 2026 Nepal e-Passport online pre-enrollment guide: DoP appointment date booking tips, NID verification, Tripureshwor vs DAO fees, and renewal fixes.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/nepal-e-passport-online-application-appointment-renewal-guide-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="loksewa-online-application-form-payment-photo-size-fix-nepal-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Loksewa Online Form Nepal (2026): Registration, Fee Payment &amp; Photo Size Fix Guide" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 25, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/">Loksewa Online Form Nepal (2026): Registration, Fee Payment &amp; Photo Size Fix Guide</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Solve Loksewa (PSC Nepal) online form errors in 2026: Master ID setup, passport photo &amp; signature KB compression, and ConnectIPS/eSewa payment.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/loksewa-online-application-form-payment-photo-size-fix-nepal-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="meroshare-c-asba-demat-ipo-apply-nepal-error-fix-guide-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/meroshare-c-asba-demat-ipo-apply-nepal-error-fix-guide-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Meroshare, C-ASBA CRN &amp; Demat IPO Apply Nepal (2026): Setup &amp; Error Fix Guide" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 25, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/meroshare-c-asba-demat-ipo-apply-nepal-error-fix-guide-2026/">Meroshare, C-ASBA CRN &amp; Demat IPO Apply Nepal (2026): Setup &amp; Error Fix Guide</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Complete 2026 Nepal Meroshare &amp; C-ASBA guide: how to get a CRN number, apply for IPOs online, renew Demat/Meroshare accounts, and fix PIN/password lock errors.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/meroshare-c-asba-demat-ipo-apply-nepal-error-fix-guide-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="nepal-bluebook-renewal-traffic-fine-online-payment-nagarik-app-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/nepal-bluebook-renewal-traffic-fine-online-payment-nagarik-app-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Nepal Bluebook Renewal &amp; Traffic Fine Online Payment (2026): Nagarik App &amp; eSewa Guide" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 25, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/nepal-bluebook-renewal-traffic-fine-online-payment-nagarik-app-2026/">Nepal Bluebook Renewal &amp; Traffic Fine Online Payment (2026): Nagarik App &amp; eSewa Guide</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Pay Nepal vehicle tax, renew Bluebook online (Bagmati VRS / TMIS), and settle traffic police chit fines instantly via Nagarik App, eSewa, Khalti, and ConnectIPS.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/nepal-bluebook-renewal-traffic-fine-online-payment-nagarik-app-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="budget-pc-build-under-50000-80000-nepal-2026-ssd-ram-prices">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/budget-pc-build-under-50000-80000-nepal-2026-ssd-ram-prices/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Budget PC Build Under Rs. 50,000 &amp; Rs. 80,000 in Nepal (2026) + Laptop SSD &amp; RAM Upgrade Prices" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 23, 2026</span>
-                    <span>•</span>
-                    <span>8 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/budget-pc-build-under-50000-80000-nepal-2026-ssd-ram-prices/">Budget PC Build Under Rs. 50,000 &amp; Rs. 80,000 in Nepal (2026) + Laptop SSD &amp; RAM Upgrade Prices</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Build a fast PC under Rs. 50,000 or Rs. 80,000 in Nepal (2026) without scam PSUs, plus current NVMe SSD and DDR4/DDR5 RAM upgrade prices for laptops.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/budget-pc-build-under-50000-80000-nepal-2026-ssd-ram-prices/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Mero Kitta, Nagarik App Web Login &amp; Driving License Online Form Guide in Nepal (2026)" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 22, 2026</span>
-                    <span>•</span>
-                    <span>8 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/">Mero Kitta, Nagarik App Web Login &amp; Driving License Online Form Guide in Nepal (2026)</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Complete 2026 Nepal digital portal troubleshooting guide: Mero Kitta online map &amp; kitta number check, Nagarik App web login fixes, and Driving License online form.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="best-monitors-under-30000-nepal-2026-coding-2k-gaming-guide">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/best-monitors-under-30000-nepal-2026-coding-2k-gaming-guide/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Best Monitors Under Rs. 25,000 &amp; 30,000 in Nepal (2026): Coding, IPS &amp; 2K Gaming Picks" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 22, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/best-monitors-under-30000-nepal-2026-coding-2k-gaming-guide/">Best Monitors Under Rs. 25,000 &amp; 30,000 in Nepal (2026): Coding, IPS &amp; 2K Gaming Picks</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Compare the best monitors under Rs. 25,000 and Rs. 30,000 in Nepal for 2026. 100Hz–180Hz IPS coding displays, 2K QHD text clarity, and Kathmandu buying checks.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/best-monitors-under-30000-nepal-2026-coding-2k-gaming-guide/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="starlink-in-nepal-2026-price-availability-nta-rules-alternatives">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/starlink-in-nepal-2026-price-availability-nta-rules-alternatives/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Starlink in Nepal (2026): Availability, Price in NPR, NTA Rules &amp; Backup Internet Guide" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 22, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/starlink-in-nepal-2026-price-availability-nta-rules-alternatives/">Starlink in Nepal (2026): Availability, Price in NPR, NTA Rules &amp; Backup Internet Guide</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Is Starlink available in Nepal in 2026? Understand NTA telecom licensing rules, estimated NPR hardware &amp; monthly pricing, and Dual-WAN failover alternatives.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/starlink-in-nepal-2026-price-availability-nta-rules-alternatives/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="best-laptops-under-1-lakh-npr-nepal-2026-coding-csit-guide">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/best-laptops-under-1-lakh-npr-nepal-2026-coding-csit-guide/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Best Laptops Under 1 Lakh NPR in Nepal (2026): Coding, CSIT &amp; Engineering Picks" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 19, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/best-laptops-under-1-lakh-npr-nepal-2026-coding-csit-guide/">Best Laptops Under 1 Lakh NPR in Nepal (2026): Coding, CSIT &amp; Engineering Picks</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Compare the best laptops under Rs. 1,00,000 in Nepal for 2026. Exact CPU, 16GB RAM, IPS display specs, and Kathmandu store checks for CSIT and developers.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/best-laptops-under-1-lakh-npr-nepal-2026-coding-csit-guide/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="best-gaming-local-ai-pc-build-nepal-2026-budget-guide">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/best-gaming-local-ai-pc-build-nepal-2026-budget-guide/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Best Gaming &amp; Local AI PC Build in Nepal (2026): Rs. 1.5 Lakh vs Rs. 2.5 Lakh NPR" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 19, 2026</span>
-                    <span>•</span>
-                    <span>8 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/best-gaming-local-ai-pc-build-nepal-2026-budget-guide/">Best Gaming &amp; Local AI PC Build in Nepal (2026): Rs. 1.5 Lakh vs Rs. 2.5 Lakh NPR</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Build a balanced gaming and Ollama local AI desktop in Nepal for Rs. 1.5 Lakh or Rs. 2.5 Lakh NPR. Verified CPU, RTX VRAM, ATX 3.1 PSU, and NEA power tips.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/best-gaming-local-ai-pc-build-nepal-2026-budget-guide/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="dollar-card-nepal-2026-chatgpt-claude-aws-bank-fees-guide">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/dollar-card-nepal-2026-chatgpt-claude-aws-bank-fees-guide/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Dollar Card in Nepal (2026): Bank Fees, Limits &amp; Fixes for ChatGPT, Claude, AWS &amp; Domains" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 19, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/dollar-card-nepal-2026-chatgpt-claude-aws-bank-fees-guide/">Dollar Card in Nepal (2026): Bank Fees, Limits &amp; Fixes for ChatGPT, Claude, AWS &amp; Domains</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Compare Nepal prepaid USD Dollar Cards in 2026 for ChatGPT Plus, Claude Pro, AWS, Cloudflare domains, and Google Play Console. Issuance fees and decline fixes.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/dollar-card-nepal-2026-chatgpt-claude-aws-bank-fees-guide/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="worldlink-vianet-cgnet-router-wifi-mesh-gaming-ping-fix-nepal">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/worldlink-vianet-cgnet-router-wifi-mesh-gaming-ping-fix-nepal/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80" 
-                    alt="WorldLink, Vianet &amp; CGNet Router Setup in Nepal: Fix Gaming Ping &amp; Concrete Wall Wi-Fi" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 19, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/worldlink-vianet-cgnet-router-wifi-mesh-gaming-ping-fix-nepal/">WorldLink, Vianet &amp; CGNet Router Setup in Nepal: Fix Gaming Ping &amp; Concrete Wall Wi-Fi</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Fix high ping, packet loss, and upstairs Wi-Fi dead zones on WorldLink, Vianet, CGNet, and Subisu fiber in Nepal using wired Cat6 AP mode and 5GHz tuning.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/worldlink-vianet-cgnet-router-wifi-mesh-gaming-ping-fix-nepal/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="nepali-developers-international-payments-wise-payoneer-swift-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/nepali-developers-international-payments-wise-payoneer-swift-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" 
-                    alt="How Nepali Developers Receive International Payments (2026): SWIFT, Payoneer &amp; Tax Basics" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 19, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/nepali-developers-international-payments-wise-payoneer-swift-2026/">How Nepali Developers Receive International Payments (2026): SWIFT, Payoneer &amp; Tax Basics</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Practical 2026 guide for Nepali remote developers and freelancers to receive USD/EUR payments via SWIFT wire, Payoneer, Wise transfers, and 5% IT export tax.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/nepali-developers-international-payments-wise-payoneer-swift-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="run-local-ai-ollama-budget-gaming-laptop-nepal-rtx-3050-4050-4060">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/run-local-ai-ollama-budget-gaming-laptop-nepal-rtx-3050-4050-4060/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Run Local AI (Ollama) on Budget Gaming Laptops in Nepal: RTX 3050, 4050 &amp; 4060 Guide" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Nepal Tech
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 19, 2026</span>
-                    <span>•</span>
-                    <span>7 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/run-local-ai-ollama-budget-gaming-laptop-nepal-rtx-3050-4050-4060/">Run Local AI (Ollama) on Budget Gaming Laptops in Nepal: RTX 3050, 4050 &amp; 4060 Guide</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Run offline Ollama AI coding models on RTX 3050 6GB, RTX 4050 6GB, and RTX 4060 8GB laptops in Nepal. Exact Q4_K_M models, Flash Attention flags, and thermal tips.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/run-local-ai-ollama-budget-gaming-laptop-nepal-rtx-3050-4050-4060/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="how-much-vram-for-local-llms-2026-gguf-benchmarks">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/how-much-vram-for-local-llms-2026-gguf-benchmarks/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=1200&q=80" 
-                    alt="How Much VRAM Do You Really Need for Local LLMs in 2026? (7B, 14B, 32B &amp; 70B GGUF Sizing Guide)" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    AI &amp; Technology
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 15, 2026</span>
-                    <span>•</span>
-                    <span>8 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/how-much-vram-for-local-llms-2026-gguf-benchmarks/">How Much VRAM Do You Really Need for Local LLMs in 2026? (7B, 14B, 32B &amp; 70B GGUF Sizing Guide)</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Calculate exact VRAM requirements for 7B, 14B, 32B, and 70B local LLMs on 8GB to 24GB GPUs. Compare Q4_K_M vs Q8_0 GGUF weights, KV cache, and context limits.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/how-much-vram-for-local-llms-2026-gguf-benchmarks/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="how-to-recover-corrupted-nvme-ssd-data-windows-11">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/how-to-recover-corrupted-nvme-ssd-data-windows-11/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1200&q=80" 
-                    alt="How to Recover Corrupted NVMe SSD and Restore Lost Files in Windows 11 (2026)" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Tech Guides
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 15, 2026</span>
-                    <span>•</span>
-                    <span>5 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/how-to-recover-corrupted-nvme-ssd-data-windows-11/">How to Recover Corrupted NVMe SSD and Restore Lost Files in Windows 11 (2026)</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Facing a RAW partition, 0-byte drive, or corrupted NVMe SSD in Windows 11? Follow our read-only S.M.A.R.T., WinFR extraction, and safe MFT recovery steps.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/how-to-recover-corrupted-nvme-ssd-data-windows-11/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="best-free-anti-ransomware-tools-windows-11-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/best-free-anti-ransomware-tools-windows-11-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80" 
-                    alt="5 Best Free Anti-Ransomware &amp; Endpoint Protection Tools for Windows 11 (2026)" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Cybersecurity
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 15, 2026</span>
-                    <span>•</span>
-                    <span>5 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/best-free-anti-ransomware-tools-windows-11-2026/">5 Best Free Anti-Ransomware &amp; Endpoint Protection Tools for Windows 11 (2026)</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Get reliable free ransomware protection on Windows 11 in 2026. Compare Controlled Folder Access, Hardentools ASR, on-demand scanners, and 3-2-1 backup layers.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/best-free-anti-ransomware-tools-windows-11-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          <article class="article-card bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-gray-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group" data-id="windows-11-slow-after-update-fix-2026">
-              <div class="relative overflow-hidden aspect-[16/10] bg-gray-100 dark:bg-slate-800">
-                <a href="/windows-11-slow-after-update-fix-2026/" class="block w-full h-full cursor-pointer" aria-hidden="true" tabindex="-1">
-                  <img 
-                    src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=1200&q=80" 
-                    alt="Windows 11 Slow After Update? 7 Tested Fixes to Restore Speed (2026)" 
-                    loading="lazy" 
-                    class="zoom-img w-full h-full object-cover"
-                    onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
-                  >
-                </a>
-                <div class="absolute top-3 left-3 flex gap-2 pointer-events-none">
-                  <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-white/90 dark:bg-slate-900/90 text-blue-600 dark:text-blue-400 backdrop-blur-md shadow-sm">
-                    Tech Guides
-                  </span>
-                </div>
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-2.5">
-                    <span>Nov 15, 2026</span>
-                    <span>•</span>
-                    <span>5 min read</span>
-                  </div>
-                  <h2 class="font-bold text-base sm:text-lg text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug">
-                    <a href="/windows-11-slow-after-update-fix-2026/">Windows 11 Slow After Update? 7 Tested Fixes to Restore Speed (2026)</a>
-                  </h2>
-                  <p class="text-xs text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">
-                    Fix sluggish menus, high CPU, and slow boots after a Windows 11 update. Follow 7 ordered steps: DISM/SFC repair, SoftwareDistribution reset, and index rebuild.
-                  </p>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
-                      BB
-                    </div>
-                    <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Binod Bhatt</span>
-                  </div>
-                  <a href="/windows-11-slow-after-update-fix-2026/" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                    <span>Read</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-        </div>
-
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden"></div>
-
-        <!-- Archive Callout Banner for Crawlers & Readers -->
-        <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-800/40 text-center shadow-lg relative overflow-hidden">
-          <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">Complete Topic Index</span>
-          <h3 class="text-lg sm:text-xl font-bold text-white mt-3 mb-2">Looking for More Stories &amp; Benchmarks?</h3>
-          <p class="text-xs sm:text-sm text-slate-300 mb-4 max-w-xl mx-auto leading-relaxed">Explore our full static directory of all 126+ technical deep-dives, hardware teardowns, local AI setups, and optimization guides grouped by category.</p>
-          <a href="/archive/" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all hover:scale-105">
-            <span>Browse Full 126+ Article Archive</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Sidebar -->
-      <aside class="lg:col-span-4 space-y-6">
-        
-        <!-- Newsletter Box -->
-        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
-          <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-blue-200 block mb-1">Tech Boss Dispatch</span>
-          <h3 class="text-base font-extrabold mb-1.5">Tech Boss Newsletter</h3>
-          <p class="text-blue-100 text-xs mb-3.5 leading-relaxed">
-            Get curated AI innovations, smartphone reviews, and pro gaming guides delivered to your inbox.
-          </p>
-          <form id="newsletterForm" class="space-y-2">
-            <input 
-              type="email" 
-              id="newsletterEmail" 
-              required
-              placeholder="Enter your email address..."
-              aria-label="Email address"
-              class="w-full px-3.5 py-2 text-xs text-gray-900 bg-white rounded-xl border-0 focus:outline-none focus:ring-2 focus:ring-blue-300"
-            >
-            <button 
-              type="submit" 
-              class="w-full py-2 px-4 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-xl shadow transition-all active:scale-98"
-            >
-              Subscribe Free
-            </button>
-          </form>
-        </div>
-
-        <!-- Trending Topics / Tags -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-gray-200 dark:border-slate-800">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
-            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-            </svg>
-            Popular Topics
-          </h3>
-          <div id="trendingTagsContainer" class="flex flex-wrap gap-1.5">
-            <!-- Injected via JS -->
-          </div>
-        </div>
-
-        
-
-        <!-- Social Media & Connect Box -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-gray-200 dark:border-slate-800">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
-            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-            Follow &amp; Connect
-          </h3>
-          <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">Stay updated with AI trends, gaming guides, and tech reviews.</p>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <a href="https://github.com/binodbhatt" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-200 font-semibold hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub</span>
-            </a>
-            <a href="mailto:founder@imtechboss.com" class="flex items-center gap-2 p-2 rounded-xl bg-red-50 dark:bg-slate-800 text-red-600 dark:text-red-400 font-semibold hover:bg-red-100 dark:hover:bg-slate-700 transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              <span>Email</span>
-            </a>
-            <a href="https://imtechboss.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2 rounded-xl bg-indigo-50 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 font-semibold hover:bg-indigo-100 dark:hover:bg-slate-700 transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-              <span>Website</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- About The Portal -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-gray-200 dark:border-slate-800">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100 mb-2">About Tech Boss</h3>
-          <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
-            Nepal's practical digital portal &amp; engineering hub by Binod Bhatt — featuring 32 free daily utilities, NID/Passport/Mero Kitta guides, and verified tech benchmarks.
-          </p>
-          <div class="flex items-center justify-between pt-1 border-t border-gray-100 dark:border-slate-800">
-            <a href="/about/" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-              About Tech Boss &rarr;
-            </a>
-            <span class="text-[10px] text-gray-400">imtechboss.com</span>
-          </div>
-        </div>
-
-      </aside>
-
-    </div>
-
+    </footer>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 mt-6 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        
-        <div class="md:col-span-2 space-y-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-extrabold text-xs cursor-pointer select-none secret-admin-trigger" title="Tech Boss">TB</div>
-            <span class="text-xl font-extrabold font-sans text-gray-950 dark:text-white">Tech<span class="text-blue-600">Boss</span></span>
-          </div>
-          <p class="text-xs text-gray-500 dark:text-gray-400 max-w-sm leading-relaxed">
-            Tech Boss &mdash; Nepal's digital utility hub &amp; technical guide portal covering e-Governance forms, daily calculators, Windows diagnostics, Local AI, and PC hardware.
-          </p>
-          <div class="text-xs text-gray-400">
-            Founded &amp; Maintained by <a href="/author/binod-bhatt/" class="hover:underline text-gray-600 dark:text-gray-300 font-semibold">Binod Bhatt</a> (Kathmandu, Nepal).
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100 mb-3">Categories</h4>
-          <ul class="space-y-2 text-xs text-gray-600 dark:text-gray-400">
-            <li><button class="footer-cat-btn hover:text-emerald-600 dark:hover:text-emerald-400 font-semibold transition-colors text-left" data-category="Nepal Tech">🇳🇵 Nepal Digital &amp; Tech</button></li>
-            <li><button class="footer-cat-btn hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left" data-category="Tech Guides">Tech Guides &amp; How-To</button></li>
-            <li><button class="footer-cat-btn hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left" data-category="AI & Technology">AI &amp; Machine Learning</button></li>
-            <li><button class="footer-cat-btn hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left" data-category="Hardware">Hardware &amp; Silicon</button></li>
-            <li><button class="footer-cat-btn hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left" data-category="Cybersecurity">Cybersecurity &amp; Privacy</button></li>
-            <li><button class="footer-cat-btn hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left" data-category="Gaming">Gaming &amp; Consoles</button></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-gray-100 mb-3">Connect &amp; Contact</h4>
-          <ul class="space-y-2 text-xs text-gray-600 dark:text-gray-400">
-            <li><a href="mailto:founder@imtechboss.com" class="hover:text-blue-600 transition-colors flex items-center gap-2"><span>&#9993;</span> Email: <!--email_off-->founder@imtechboss.com<!--/email_off--></a></li>
-            <li><a href="https://imtechboss.com" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors flex items-center gap-2"><span>&#127760;</span> Portal: imtechboss.com</a></li>
-            <li><a href="https://github.com/binodbhatt" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition-colors flex items-center gap-2"><span>&#128187;</span> GitHub: @binodbhatt</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="border-t border-gray-100 dark:border-slate-800 mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500">
-        <p id="secretAdminTrigger" class="cursor-default select-none" title="Tech Boss Journal">&copy; 2026 Tech Boss. All rights reserved.</p>
-        <div class="flex flex-wrap gap-4 mt-4 sm:mt-0 font-medium">
-          <a href="/about/" class="hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">About Us</a>
-          <a href="/tools/" class="text-blue-600 dark:text-blue-400 font-bold hover:underline transition-colors">Tech Tools</a>
-          <a href="/compare/" class="text-blue-600 dark:text-blue-400 font-bold hover:underline transition-colors">Compare</a>
-          <a href="/contact/" class="hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Contact Us</a>
-          <a href="/privacy/" class="hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Privacy Policy</a>
-          <a href="/terms/" class="hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Terms of Service</a>
-          <a href="/disclaimer/" class="hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">Disclaimer</a>
-        </div>
-      </div>
-      <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-4 text-center sm:text-left leading-relaxed">
-        <strong>Affiliate Disclosure:</strong> Tech Boss is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no additional cost to you. We independently evaluate hardware specifications, software tools, and verified official documentation.
-      </p>
-    </div>
-  </footer>
-
-
-
-
-
-  <!-- Static Page Modal (About Us, Contact, Privacy Policy, Disclaimer) -->
-  <div id="pageModal" data-nosnippet="" aria-hidden="true" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-y-auto bg-black/60 backdrop-blur-sm">
-    <div class="relative bg-white dark:bg-slate-900 w-full max-w-3xl rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 my-auto overflow-hidden">
-      <!-- Close Button -->
-      <button id="closePageModalBtn" aria-label="Close modal" data-nosnippet="" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200 flex items-center justify-center transition-colors shadow"><span aria-hidden="true" data-nosnippet="">&times;</span></button>
-      <div id="pageModalContent" class="max-h-[85vh] overflow-y-auto p-6 sm:p-8">
-        <!-- Injected via JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Global Spotlight Search Modal (Ctrl + K) -->
-  <div id="searchModal" data-nosnippet="" aria-hidden="true" class="fixed inset-0 z-50 hidden flex items-start justify-center pt-16 sm:pt-24 p-4 bg-black/75 backdrop-blur-sm">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[80vh]">
-      <div class="p-4 border-b border-gray-200 dark:border-slate-800 flex items-center gap-3">
-        <svg class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <input 
-          type="text" 
-          id="spotlightSearchInput" 
-          placeholder="Search stories, hardware reviews, and guides..." 
-          aria-label="Search stories, notes, and reviews"
-          class="w-full bg-transparent text-sm sm:text-base text-gray-900 dark:text-white focus:outline-none font-medium"
-        >
-        <button id="closeSearchModalBtn" aria-label="Close modal" class="p-1 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-500 hover:text-gray-900 dark:hover:text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-      </div>
-      <div id="spotlightSearchResults" class="p-3 overflow-y-auto space-y-1 divide-y divide-gray-100 dark:divide-slate-800/40 text-xs">
-        <p class="text-gray-400 text-center py-8">Type keywords above to search curated tech articles...</p>
-      </div>
-      <div class="p-3 bg-gray-50 dark:bg-slate-950 border-t border-gray-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-gray-500">
-        <span>Shortcut: Press <kbd class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-slate-800 font-mono">Ctrl + K</kbd> anytime</span>
-        <span id="spotlightCountBadge">126 stories indexed</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Global Toast Notification -->
-  <div id="toastNotification" data-nosnippet="" aria-hidden="true" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2.5 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl text-xs font-semibold">
-    <span id="toastIcon" aria-hidden="true" data-nosnippet="">&#10003;</span>
-    <span id="toastMessage" data-nosnippet=""></span>
-  </div>
-
-  <!-- Scripts (Lightweight 68KB metadata index instead of 1.65MB full-HTML data.js) -->
-  <script src="/js/posts-index.js?v=3f2e5833" defer></script>
-  <script src="/js/pages.js?v=316793a6" defer></script>
-  <script src="/js/app.js?v=7505f241" defer></script>
-  <script src="/js/vip-drawer.js?v=23bb0c06" defer></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(registrations => {
-        for (let registration of registrations) {
-          registration.unregister();
-        }
-      });
-      if (window.caches) {
-        caches.keys().then(keys => {
-          for (let k of keys) caches.delete(k);
-        });
+    function conv() {
+      var E = parseFloat(document.getElementById('e').value);
+      var N = parseFloat(document.getElementById('n').value);
+      var Z = parseInt(document.getElementById('z').value, 10);
+      var outEl = document.getElementById('out');
+      if (!isFinite(E) || !isFinite(N) || !isFinite(Z) || Z < 1 || Z > 60) {
+        outEl.textContent = 'Please enter valid Easting, Northing, and UTM Zone (1-60).';
+        return;
       }
+      var a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+      var x = E - 500000, y = N, lon0 = (Z - 1) * 6 - 180 + 3;
+      var M = y / k0, mu = M / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256));
+      var e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+      var fp = mu + (3 * e1 / 2 - 27 * Math.pow(e1, 3) / 32) * Math.sin(2 * mu) + (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(4 * mu) + (151 * Math.pow(e1, 3) / 96) * Math.sin(6 * mu);
+      var cosFp = Math.cos(fp), sinFp = Math.sin(fp), tanFp = Math.tan(fp);
+      var C = ep2 * cosFp * cosFp, T = tanFp * tanFp;
+      var R = a * (1 - e2) / Math.pow(1 - e2 * sinFp * sinFp, 1.5);
+      var Nn = a / Math.sqrt(1 - e2 * sinFp * sinFp);
+      var D = x / (Nn * k0);
+      var lat = fp - (Nn * tanFp / R) * (D * D / 2 - (5 + 3 * T + 10 * C - 4 * C * C - 9 * ep2) * Math.pow(D, 4) / 24);
+      var lon = lon0 + (180 / Math.PI) * (D - (1 + 2 * T + C) * Math.pow(D, 3) / 6) / cosFp;
+      lat *= 180 / Math.PI;
+      outEl.textContent = 'Latitude: ' + lat.toFixed(6) + '   |   Longitude: ' + lon.toFixed(6);
     }
+
+    var QUICK_ITEMS = [
+      { title: 'UTM to Lat / Long Converter (Live on Homepage)', url: '#tools', cat: 'Survey Tool' },
+      { title: 'Nepal Land Area Converter (Ropani, Bigha, Sq.m)', url: '/tools/nepal-land-area-converter/', cat: 'Survey Tool' },
+      { title: 'Land Solution: Cadastral Plotter & Kitta-Kaat', url: '/land-solution-nepal-cadastral-calculator/', cat: 'Cadastral App' },
+      { title: 'Mero Kitta Digital Map & Parcel Verification Guide', url: '/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/', cat: 'GIS Guide' },
+      { title: 'Merge & Split PDF Studio (Zero Upload)', url: '/tools/private-pdf-merge-split-studio/', cat: 'PDF Tool' },
+      { title: 'Image to PDF Converter (Citizenship & Field Scans)', url: '/tools/image-to-pdf-converter-nepal-docs/', cat: 'PDF Tool' },
+      { title: 'Local AI VRAM Quantization Calculator', url: '/tools/llm-vram-calculator/', cat: 'AI Tool' },
+      { title: 'All 32 Free Browser Utilities', url: '/tools/', cat: 'Tools Hub' }
+    ];
+    var articlesIndexLoaded = false;
+
+    function loadArticlesIndex(cb) {
+      if (articlesIndexLoaded || typeof initialArticles !== 'undefined') {
+        articlesIndexLoaded = true;
+        cb();
+        return;
+      }
+      var s = document.createElement('script');
+      s.src = '/js/posts-index.js';
+      s.onload = function () { articlesIndexLoaded = true; cb(); };
+      s.onerror = function () { cb(); };
+      document.body.appendChild(s);
+    }
+
+    function runHeroSearch(e) {
+      if (e) e.preventDefault();
+      var q = (document.getElementById('heroSearchInput').value || '').trim().toLowerCase();
+      var box = document.getElementById('heroSearchResults');
+      if (!q) { box.classList.remove('open'); return false; }
+
+      loadArticlesIndex(function () {
+        var hits = [];
+        QUICK_ITEMS.forEach(function (it) {
+          if (it.title.toLowerCase().indexOf(q) !== -1 || it.cat.toLowerCase().indexOf(q) !== -1) hits.push(it);
+        });
+        if (typeof initialArticles !== 'undefined' && Array.isArray(initialArticles)) {
+          initialArticles.forEach(function (a) {
+            if (hits.length >= 8) return;
+            var hay = ((a.title || '') + ' ' + (a.category || '') + ' ' + (a.excerpt || '')).toLowerCase();
+            if (hay.indexOf(q) !== -1) hits.push({ title: a.title, url: '/' + a.id + '/', cat: a.category || 'Guide' });
+          });
+        }
+        if (!hits.length) {
+          box.innerHTML = '<a href="/archive/"><span>No exact homepage match &mdash; browse all 126+ guides in Archive</span><span class="cat">Archive</span></a>';
+        } else {
+          box.innerHTML = hits.slice(0, 7).map(function (h) {
+            var safeTitle = String(h.title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            var safeCat = String(h.cat).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return '<a href="' + h.url + '"><span>' + safeTitle + '</span><span class="cat">' + safeCat + '</span></a>';
+          }).join('');
+        }
+        box.classList.add('open');
+      });
+      return false;
+    }
+
+    document.getElementById('heroSearchInput').addEventListener('input', function () {
+      if (this.value.trim().length >= 2) runHeroSearch();
+      else document.getElementById('heroSearchResults').classList.remove('open');
+    });
   </script>
 </body>
 </html>
