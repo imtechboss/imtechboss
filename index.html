@@ -159,10 +159,10 @@
         Tech<span>Boss</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="/tools/">AutoCAD LISP</a>
-        <a href="/nepal/">Survey Tools</a>
-        <a href="/archive/">GIS &amp; QGIS</a>
-        <a href="/tools/llm-vram-calculator/">AI for Surveyors</a>
+        <a href="/autocad-lisp/">AutoCAD LISP</a>
+        <a href="/survey-tools/">Survey Tools</a>
+        <a href="/gis-qgis/">GIS &amp; QGIS</a>
+        <a href="/ai-for-surveyors/">AI for Surveyors</a>
         <a href="/about/">About</a>
       </nav>
     </div>
@@ -195,7 +195,7 @@
         <h2>Free survey tools</h2>
         <p>Fast calculators surveyors open every day.</p>
       </div>
-      <a class="more" href="/tools/">All tools &rarr;</a>
+      <a class="more" href="/survey-tools/">All survey tools &rarr;</a>
     </div>
 
     <div class="tool">
@@ -205,22 +205,22 @@
         <div><label for="n">UTM NORTHING (m)</label><input id="n" type="number" step="any" value="3062000"></div>
         <div><label for="z">ZONE (Nepal 44 / 45)</label><input id="z" type="number" min="1" max="60" value="45"></div>
       </div>
-      <button type="button" class="btn" style="margin-top:16px" onclick="conv()">Convert coordinates</button>
+      <button type="button" class="btn" style="margin-top:16px" onclick="conv()">Convert coordinates</button> <a href="/tools/utm-to-lat-long-converter/" style="margin-left:14px;font-size:13px;font-weight:700;color:#2563eb;text-decoration:none;">Open full UTM converter &rarr;</a>
       <div id="out">Result appears here &mdash; click Convert coordinates</div>
     </div>
 
     <div class="grid" style="margin-top:15px">
-      <a class="card" href="/tools/">
+      <a class="card" href="/tools/coordinate-converter-dms-decimal-utm/">
         <div class="ico b1">&#129517;</div>
         <b>Coordinate Converter</b>
         <p>DMS, decimal degrees and UTM in one place.</p>
       </a>
-      <a class="card" href="/tools/">
+      <a class="card" href="/tools/traverse-closure-calculator/">
         <div class="ico b2">&#128208;</div>
         <b>Traverse Closure</b>
         <p>Misclosure, precision ratio and adjustment check.</p>
       </a>
-      <a class="card" href="/tools/nepal-land-area-converter/">
+      <a class="card" href="/tools/polygon-area-calculator-coordinates/">
         <div class="ico b3">&#128506;&#65039;</div>
         <b>Polygon Area</b>
         <p>Area from coordinates &mdash; sq.m, hectare, acre, ropani.</p>
@@ -237,25 +237,25 @@
         <h2>AutoCAD LISP library</h2>
         <p>Copy, load with APPLOAD, done. Practical CAD drafting utilities and browser tools.</p>
       </div>
-      <a class="more" href="/tools/">All LISP &amp; Tools &rarr;</a>
+      <a class="more" href="/autocad-lisp/">All LISP &amp; Tools &rarr;</a>
     </div>
     <div class="grid">
-      <a class="card" href="/tools/">
+      <a class="card" href="/autocad-lisp/area-label-lisp/">
         <span class="tag">LISP &middot; AREA</span>
         <b>Area Label LISP</b>
         <p>Click a polyline, get area + perimeter label automatically.</p>
       </a>
-      <a class="card" href="/tools/">
+      <a class="card" href="/autocad-lisp/coordinate-label-lisp/">
         <span class="tag">LISP &middot; POINTS</span>
         <b>Coordinate Label LISP</b>
         <p>X / Y / Z labels for survey points in one click.</p>
       </a>
-      <a class="card" href="/tools/">
+      <a class="card" href="/autocad-lisp/total-length-lisp/">
         <span class="tag">LISP &middot; LENGTH</span>
         <b>Total Length LISP</b>
         <p>Add lengths of lines and polylines instantly.</p>
       </a>
-      <a class="card" href="/tools/">
+      <a class="card" href="/autocad-lisp/block-counter-lisp/">
         <span class="tag">LISP &middot; COUNT</span>
         <b>Block Counter LISP</b>
         <p>Count blocks by name for quantity takeoff.</p>
@@ -267,10 +267,10 @@
         <h2>GIS &amp; QGIS guides</h2>
         <p>Short, practical answers to real land, CAD, and mapping workflows.</p>
       </div>
-      <a class="more" href="/archive/">All guides &rarr;</a>
+      <a class="more" href="/gis-qgis/">GIS &amp; QGIS Hub &rarr;</a>
     </div>
     <div class="grid">
-      <a class="card" href="/tools/nepal-land-area-converter/">
+      <a class="card" href="/tools/polygon-area-calculator-coordinates/">
         <div class="ico b2">&#127757;</div>
         <b>Polygon area in QGIS &amp; Cadastral Units</b>
         <p>Convert square meters, hectares, ropani-aana, and bigha-kattha accurately.</p>
@@ -292,10 +292,10 @@
         <h2>AI for surveyors</h2>
         <p>Where AI actually saves survey office hours.</p>
       </div>
-      <a class="more" href="/best-local-ai-models-2026-ranking/">Explore &rarr;</a>
+      <a class="more" href="/ai-for-surveyors/">Explore AI Hub &rarr;</a>
     </div>
     <div class="grid">
-      <a class="card" href="/best-local-ai-models-2026-ranking/">
+      <a class="card" href="/ai-for-surveyors/">
         <div class="ico b4">&#129302;</div>
         <b>AI tools for land surveyors</b>
         <p>Local LLMs, document extraction, and CAD/engineering automation workflows compared.</p>
@@ -363,14 +363,21 @@
     }
 
     var QUICK_ITEMS = [
-      { title: 'UTM to Lat / Long Converter (Live on Homepage)', url: '#tools', cat: 'Survey Tool' },
-      { title: 'Nepal Land Area Converter (Ropani, Bigha, Sq.m)', url: '/tools/nepal-land-area-converter/', cat: 'Survey Tool' },
+      { title: 'AutoCAD LISP Scripts Hub (AREALBL, XYZLBL, TOTLEN, BLKCNT)', url: '/autocad-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Survey Tools Hub (UTM, Coordinate, Polygon, Traverse)', url: '/survey-tools/', cat: 'Survey Hub' },
+      { title: 'GIS & QGIS Workflows Hub', url: '/gis-qgis/', cat: 'GIS & QGIS' },
+      { title: 'AI for Surveyors Hub (Local LLM & VRAM)', url: '/ai-for-surveyors/', cat: 'AI Hub' },
+      { title: 'UTM to Lat / Long Converter (Full Page Tool)', url: '/tools/utm-to-lat-long-converter/', cat: 'Survey Tool' },
+      { title: 'Coordinate Converter (DMS / Decimal / UTM)', url: '/tools/coordinate-converter-dms-decimal-utm/', cat: 'Survey Tool' },
+      { title: 'Polygon Area Calculator from Coordinates (m2, ha, Ropani)', url: '/tools/polygon-area-calculator-coordinates/', cat: 'Survey Tool' },
+      { title: 'Traverse Closure & Bowditch Adjustment Calculator', url: '/tools/traverse-closure-calculator/', cat: 'Survey Tool' },
+      { title: 'Area Label AutoCAD LISP (AREALBL)', url: '/autocad-lisp/area-label-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Coordinate Label AutoCAD LISP (XYZLBL)', url: '/autocad-lisp/coordinate-label-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Total Length AutoCAD LISP (TOTLEN)', url: '/autocad-lisp/total-length-lisp/', cat: 'AutoCAD LISP' },
+      { title: 'Block Counter AutoCAD LISP (BLKCNT)', url: '/autocad-lisp/block-counter-lisp/', cat: 'AutoCAD LISP' },
       { title: 'Land Solution: Cadastral Plotter & Kitta-Kaat', url: '/land-solution-nepal-cadastral-calculator/', cat: 'Cadastral App' },
-      { title: 'Mero Kitta Digital Map & Parcel Verification Guide', url: '/mero-kitta-nagarik-app-driving-license-online-form-nepal-guide-2026/', cat: 'GIS Guide' },
-      { title: 'Merge & Split PDF Studio (Zero Upload)', url: '/tools/private-pdf-merge-split-studio/', cat: 'PDF Tool' },
-      { title: 'Image to PDF Converter (Citizenship & Field Scans)', url: '/tools/image-to-pdf-converter-nepal-docs/', cat: 'PDF Tool' },
       { title: 'Local AI VRAM Quantization Calculator', url: '/tools/llm-vram-calculator/', cat: 'AI Tool' },
-      { title: 'All 32 Free Browser Utilities', url: '/tools/', cat: 'Tools Hub' }
+      { title: 'All Browser Utilities Directory', url: '/tools/', cat: 'Tools Hub' }
     ];
     var articlesIndexLoaded = false;
 

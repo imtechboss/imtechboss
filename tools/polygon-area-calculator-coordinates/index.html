@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polygon Area Calculator from Coordinates (m2, ha, Acre, Ropani) | Tech Boss</title>
+  <meta name="description" content="Calculate polygon area, perimeter, boundary azimuths, and SVG shape preview from Easting/Northing coordinates in m2, hectares, acres, sq ft, Ropani, and Bigha.">
+  <meta name="author" content="Binod Bhatt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-adsense-account" content="ca-pub-1043419685176632">
+  <link rel="canonical" href="https://imtechboss.com/tools/polygon-area-calculator-coordinates/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6feb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='white'%3ETB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech Boss">
+  <meta property="og:title" content="Polygon Area Calculator from Coordinates (m2, ha, Acre, Ropani) | Tech Boss">
+  <meta property="og:description" content="Calculate polygon area, perimeter, boundary azimuths, and SVG shape preview from Easting/Northing coordinates in m2, hectares, acres, sq ft, Ropani, and Bigha.">
+  <meta property="og:url" content="https://imtechboss.com/tools/polygon-area-calculator-coordinates/">
+  <meta property="og:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Polygon Area Calculator from Coordinates (m2, ha, Acre, Ropani) | Tech Boss">
+  <meta name="twitter:description" content="Calculate polygon area, perimeter, boundary azimuths, and SVG shape preview from Easting/Northing coordinates in m2, hectares, acres, sq ft, Ropani, and Bigha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQDRHTFW7Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HQDRHTFW7Q');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043419685176632" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imtechboss.com/"}, {"@type": "ListItem", "position": 2, "name": "Survey Tools", "item": "https://imtechboss.com/survey-tools/"}, {"@type": "ListItem", "position": 3, "name": "Polygon Area Calculator", "item": "https://imtechboss.com/tools/polygon-area-calculator-coordinates/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Coordinate Polygon Area Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://imtechboss.com/tools/polygon-area-calculator-coordinates/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What conversion constants are used for Ropani and Bigha?", "acceptedAnswer": {"@type": "Answer", "text": "Standard Nepal Department of Survey cadastral constants: 1 Ropani = 5,476 sq ft = 508.737047 m² (16 Aana, 64 Paisa, 256 Daam) and 1 Bigha = 72,900 sq ft = 6,772.631616 m² (20 Kattha, 400 Dhur)."}}, {"@type": "Question", "name": "Does vertex order (clockwise vs counterclockwise) change the area?", "acceptedAnswer": {"@type": "Answer", "text": "No. Our Shoelace evaluator takes the absolute value of the signed cross-product sum and reports winding orientation separately (CW or CCW). However, vertices MUST be ordered along the perimeter—self-intersecting bowtie sequences produce an algebraic signed area instead of simple geometry."}}, {"@type": "Question", "name": "Why does this calculator shift coordinates relative to Point 1?", "acceptedAnswer": {"@type": "Answer", "text": "Subtracting (X1, Y1) from all vertices before multiplying prevents floating-point precision loss on 7-digit UTM Northing values such as 3,062,000+ meters."}}, {"@type": "Question", "name": "Should I close the polygon by repeating Point 1 at the end?", "acceptedAnswer": {"@type": "Answer", "text": "Optional. If your final row repeats the first coordinate within 0.001 m, the calculator automatically ignores the duplicate closing row before rendering legs and area."}}]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eef2f6;
+  --ink: #0d1117;
+  --muted: #57606a;
+  --line: #d0d7de;
+  --accent: #1f6feb;
+  --accent-dark: #1158c7;
+  --accent-soft: #ddf4ff;
+  --ok: #1a7f37;
+  --ok-soft: #dafbe1;
+  --warn: #9a6700;
+  --warn-soft: #fff8c5;
+  --err: #cf222e;
+  --err-soft: #ffebe9;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: var(--mono); }
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.nav a {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+.hero {
+  background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 0 32px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.breadcrumb a { color: var(--muted); font-weight: 500; }
+.breadcrumb a:hover { color: var(--accent); }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.lead {
+  margin: 0;
+  max-width: 780px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.band { padding: 38px 0; }
+.band-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 38px 0;
+}
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.grid-2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+}
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+a.card { color: inherit; }
+a.card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(31, 111, 235, 0.08);
+}
+.card-tag {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+.card-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.card-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--surface); text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.tool-panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(13, 17, 23, 0.04);
+}
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid rgba(31, 111, 235, 0.25);
+  border-color: var(--accent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.result-box {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px;
+}
+.result-box.hidden { display: none; }
+.stat-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+}
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-val {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+.code-wrap {
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+pre.code-block {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.formula-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tr:last-child td { border-bottom: none; }
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.notice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.notice-ok { background: var(--ok-soft); border: 1px solid #aceebb; color: #116329; }
+.notice-warn { background: var(--warn-soft); border: 1px solid #fae17d; color: #633c01; }
+.notice-err { background: var(--err-soft); border: 1px solid #ffcecb; color: #82071e; }
+.pill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pill-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.site-footer {
+  background: #0d1117;
+  color: #c9d1d9;
+  padding: 40px 0 28px;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  padding-bottom: 24px;
+  border-bottom: 1px solid #21262d;
+}
+.footer-col h4 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+.footer-col a {
+  display: block;
+  color: #8b949e;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+.footer-col a:hover { color: #ffffff; }
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #8b949e;
+  font-size: 0.84rem;
+}
+@media (max-width: 640px) {
+  .header-inner { gap: 10px; }
+  .nav { gap: 12px; font-size: 0.86rem; }
+  .hero { padding: 26px 0 22px; }
+  .band, .band-alt { padding: 28px 0; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>Tech Boss</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="/autocad-lisp/">AutoCAD LISP</a>
+        <a href="/survey-tools/" class="active">Survey Tools</a>
+        <a href="/gis-qgis/">GIS &amp; QGIS</a>
+        <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+        <span aria-hidden="true">/</span> <a href="/survey-tools/">Survey Tools</a>
+        <span aria-hidden="true">/</span> <span>Polygon Area Calculator</span>
+        </div>
+        <span class="eyebrow">SURVEY TOOL / AREA &amp; BOUNDARIES</span>
+        <h1>Polygon Area Calculator from Coordinates</h1>
+        <p class="lead">Paste Easting/Northing parcel coordinates to calculate exact shifted-Shoelace area in m², hectares, acres, Ropani, and Bigha with an instant SVG boundary preview.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="tool-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h2 style="margin:0;">Polygon Area &amp; Boundary Calculator</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" onclick="loadPolyPreset('square')">100m &times; 100m Square (1 ha)</button>
+              <button type="button" class="btn" onclick="loadPolyPreset('kathmandu')">5-Corner UTM Parcel</button>
+              <button type="button" class="btn" onclick="loadPolyPreset('ropani')">Exact 1-Ropani Box</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="field">
+                <label for="polyInput">Vertices: <code>Easting, Northing</code> (or <code>PointID, Easting, Northing</code>) one per line</label>
+                <textarea id="polyInput" rows="9">P1, 334000.00, 3062000.00
+P2, 334045.50, 3062004.20
+P3, 334051.00, 3062038.80
+P4, 334014.20, 3062047.50
+P5, 333996.40, 3062022.10</textarea>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn-primary" onclick="calcPolyArea()">Calculate Area</button>
+                <button type="button" class="btn" onclick="clearPoly()">Clear</button>
+              </div>
+              <div id="polyErr" class="notice notice-err" style="display:none;"></div>
+            </div>
+
+            <div>
+              <div style="border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:10px;">
+                <div style="font-size:0.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Boundary Preview (SVG Plan)</div>
+                <svg id="polySvg" viewBox="0 0 360 250" style="width:100%;height:230px;display:block;background:#ffffff;border:1px solid var(--line);border-radius:6px;"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="polyResults" class="result-box">
+            <div class="stat-grid">
+              <div class="stat-card"><div class="stat-label">Area (m&sup2;)</div><div class="stat-val" id="paSqm">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Hectares (ha)</div><div class="stat-val" id="paHa">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Acres</div><div class="stat-val" id="paAcres">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Square Feet</div><div class="stat-val" id="paSqft">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Ropani - Aana - Paisa - Daam</div><div class="stat-val" id="paRopani" style="font-size:0.95rem;">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Bigha - Kattha - Dhur</div><div class="stat-val" id="paBigha" style="font-size:0.95rem;">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Perimeter</div><div class="stat-val" id="paPerim">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Centroid (Ec, Nc) &amp; Order</div><div class="stat-val" id="paCentroid" style="font-size:0.86rem;">&mdash;</div></div>
+            </div>
+            <div id="polySegWrap" class="table-wrap" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-alt">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <h2>How to Use</h2>
+            <ol style="margin:0;padding-left:20px;color:var(--muted);">
+              <li>Paste planar projected coordinates (<code>X/Easting, Y/Northing</code> in meters) around your parcel perimeter in order.</li>
+              <li>Click <strong>Calculate Area</strong> to compute exact area, boundary lengths, azimuths, and Nepal cadastral units.</li>
+              <li>Inspect the live SVG plot to spot swapped X/Y columns or crossed boundary lines immediately.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h2>Gauss Shoelace Formula</h2>
+            <div class="formula-box">
+              dx_i = E_i - E_0 ,&nbsp; dy_i = N_i - N_0<br>
+              2 * A = &Sigma; (dx_i * dy_{i+1} - dx_{i+1} * dy_i)<br>
+              Area (m&sup2;) = |2 * A| / 2<br>
+              1 ha = 10,000 m&sup2; | 1 acre = 4,046.8564224 m&sup2;<br>
+              1 Ropani = 508.737047 m&sup2; | 1 Bigha = 6,772.631616 m&sup2;
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2>Worked Example (100m &times; 100m Grid Block)</h2>
+        <div class="card">
+          <p class="card-desc">For corners <code>(0,0), (100,0), (100,100), (0,100)</code>:</p>
+          <ul style="margin:8px 0 0;padding-left:20px;color:var(--muted);">
+            <li><code>|2A| = |(0*0 - 100*0) + (100*100 - 100*0) + (100*100 - 0*100) + (0*0 - 0*100)| = 20,000</code> &rarr; <strong>Area = 10,000.00 m&sup2;</strong>.</li>
+            <li>Equals <strong>1.0000 ha</strong>, <strong>2.4711 acres</strong>, <strong>19 Ropani 10 Aana 1.99 Paisa</strong>, and <strong>1 Bigha 9 Kattha 10.62 Dhur</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="band-alt">
+      <div class="container">
+        <h2>Polygon Area Calculator FAQ</h2>
+        <div class="faq-list">
+        <div class="faq-item">
+          <h3>What conversion constants are used for Ropani and Bigha?</h3>
+          <p>Standard Nepal Department of Survey cadastral constants: 1 Ropani = 5,476 sq ft = 508.737047 m² (16 Aana, 64 Paisa, 256 Daam) and 1 Bigha = 72,900 sq ft = 6,772.631616 m² (20 Kattha, 400 Dhur).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does vertex order (clockwise vs counterclockwise) change the area?</h3>
+          <p>No. Our Shoelace evaluator takes the absolute value of the signed cross-product sum and reports winding orientation separately (CW or CCW). However, vertices MUST be ordered along the perimeter—self-intersecting bowtie sequences produce an algebraic signed area instead of simple geometry.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does this calculator shift coordinates relative to Point 1?</h3>
+          <p>Subtracting (X1, Y1) from all vertices before multiplying prevents floating-point precision loss on 7-digit UTM Northing values such as 3,062,000+ meters.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I close the polygon by repeating Point 1 at the end?</h3>
+          <p>Optional. If your final row repeats the first coordinate within 0.001 m, the calculator automatically ignores the duplicate closing row before rendering legs and area.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="container">
+        <h2>Companion CAD &amp; Survey Pages</h2>
+        <div class="pill-links">
+          <a class="pill-link" href="/autocad-lisp/area-label-lisp/">AREALBL AutoCAD Area LISP</a>
+          <a class="pill-link" href="/tools/traverse-closure-calculator/">Traverse Closure Calculator</a>
+          <a class="pill-link" href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long Converter</a>
+          <a class="pill-link" href="/land-solution-nepal-cadastral-calculator/">Land Solution Cadastral Guide</a>
+          <a class="pill-link" href="/survey-tools/">Survey Tools Hub</a>
+          <a class="pill-link" href="/autocad-lisp/">AutoCAD LISP Hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Tech Boss</h4>
+          <p style="margin:0;color:#8b949e;">AutoCAD LISP scripts, browser-only coordinate &amp; survey calculators, QGIS workflows, and local AI workstation guides by <a href="/author/binod-bhatt/" style="display:inline;color:#c9d1d9;">Binod Bhatt</a>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Hubs</h4>
+          <a href="/autocad-lisp/">AutoCAD LISP Scripts</a>
+          <a href="/survey-tools/">Survey &amp; COGO Tools</a>
+          <a href="/gis-qgis/">GIS &amp; QGIS Workflows</a>
+          <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Calculators</h4>
+          <a href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long</a>
+          <a href="/tools/coordinate-converter-dms-decimal-utm/">DMS / Decimal / UTM</a>
+          <a href="/tools/polygon-area-calculator-coordinates/">Polygon Area Calculator</a>
+          <a href="/tools/traverse-closure-calculator/">Traverse Closure</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site &amp; Legal</h4>
+          <a href="/tools/">All Tools Directory</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tech Boss (imtechboss.com). Client-side tools process data locally in your browser.</span>
+        <span>Engineering &amp; Survey Portal</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const SQFT_PER_SQM = 10.763910416709722;
+    const SQM_PER_ROPANI = 5476 / SQFT_PER_SQM; // 508.737047 m2
+    const SQM_PER_BIGHA = 72900 / SQFT_PER_SQM; // 6772.631616 m2
+
+    function toRopaniString(sqm) {
+      const totalDaam = Math.round((sqm / SQM_PER_ROPANI) * 256 * 100) / 100;
+      const r = Math.floor(totalDaam / 256);
+      let rem = totalDaam - r * 256;
+      const a = Math.floor(rem / 16);
+      rem -= a * 16;
+      const p = Math.floor(rem / 4);
+      const d = rem - p * 4;
+      return `${r}R-${a}A-${p}P-${d.toFixed(2)}D`;
+    }
+
+    function toBighaString(sqm) {
+      const totalDhur = Math.round((sqm / SQM_PER_BIGHA) * 400 * 100) / 100;
+      const b = Math.floor(totalDhur / 400);
+      let rem = totalDhur - b * 400;
+      const k = Math.floor(rem / 20);
+      const d = rem - k * 20;
+      return `${b}B-${k}K-${d.toFixed(2)}D`;
+    }
+
+    function parsePolyPoints(raw) {
+      const lines = raw.trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const pts = [];
+      for (let i = 0; i < lines.length; i++) {
+        const toks = lines[i].split(/[\s,;|\t]+/).filter(Boolean);
+        let label = `P${i + 1}`, e, n;
+        if (toks.length >= 3 && isNaN(Number(toks[0]))) {
+          label = toks[0];
+          e = parseFloat(toks[1]);
+          n = parseFloat(toks[2]);
+        } else if (toks.length >= 2) {
+          e = parseFloat(toks[0]);
+          n = parseFloat(toks[1]);
+        } else {
+          throw new Error(`Line ${i + 1}: expected "Easting, Northing" or "ID, Easting, Northing".`);
+        }
+        if (!Number.isFinite(e) || !Number.isFinite(n)) {
+          throw new Error(`Line ${i + 1}: invalid numeric coordinate.`);
+        }
+        pts.push({ label, e, n });
+      }
+      if (pts.length >= 4) {
+        const first = pts[0], last = pts[pts.length - 1];
+        if (Math.hypot(first.e - last.e, first.n - last.n) < 1e-4) pts.pop();
+      }
+      if (pts.length < 3) throw new Error('Enter at least 3 distinct corners to form a closed polygon.');
+      return pts;
+    }
+
+    function computePolygonMetrics(pts) {
+      const e0 = pts[0].e, n0 = pts[0].n;
+      let signed2A = 0, cxNum = 0, cyNum = 0, perimeter = 0;
+      const segs = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length];
+        const x1 = a.e - e0, y1 = a.n - n0;
+        const x2 = b.e - e0, y2 = b.n - n0;
+        const cross = x1 * y2 - x2 * y1;
+        signed2A += cross;
+        cxNum += (x1 + x2) * cross;
+        cyNum += (y1 + y2) * cross;
+        const de = b.e - a.e, dn = b.n - a.n;
+        const len = Math.hypot(de, dn);
+        perimeter += len;
+        let wcb = (Math.atan2(de, dn) * 180) / Math.PI;
+        if (wcb < 0) wcb += 360;
+        segs.push({ from: a.label, to: b.label, len, wcb });
+      }
+      const areaSqm = Math.abs(signed2A) / 2.0;
+      const cx = e0 + (signed2A !== 0 ? cxNum / (3 * signed2A) : 0);
+      const cy = n0 + (signed2A !== 0 ? cyNum / (3 * signed2A) : 0);
+      return {
+        areaSqm,
+        hectares: areaSqm / 10000.0,
+        acres: areaSqm / 4046.8564224,
+        sqft: areaSqm * SQFT_PER_SQM,
+        perimeter,
+        centroidE: cx,
+        centroidN: cy,
+        orientation: signed2A >= 0 ? 'CCW' : 'CW',
+        segs,
+      };
+    }
+
+    function renderPolySvg(pts, cx, cy) {
+      const svg = document.getElementById('polySvg');
+      const es = pts.map(p => p.e), ns = pts.map(p => p.n);
+      const minE = Math.min(...es), maxE = Math.max(...es);
+      const minN = Math.min(...ns), maxN = Math.max(...ns);
+      const span = Math.max(maxE - minE, maxN - minN, 1);
+      const W = 360, H = 250, pad = 28;
+      const scale = Math.min((W - 2 * pad) / Math.max(maxE - minE, 1e-6), (H - 2 * pad) / Math.max(maxN - minN, 1e-6));
+      const sx = e => pad + ((W - 2 * pad) - (maxE - minE) * scale) / 2 + (e - minE) * scale;
+      const sy = n => H - pad - ((H - 2 * pad) - (maxN - minN) * scale) / 2 - (n - minN) * scale;
+      const polyPts = pts.map(p => `${sx(p.e).toFixed(1)},${sy(p.n).toFixed(1)}`).join(' ');
+      const nodes = pts.map(p => {
+        const x = sx(p.e).toFixed(1), y = sy(p.n).toFixed(1);
+        return `<circle cx="${x}" cy="${y}" r="4" fill="#1f6feb" /><text x="${Number(x)+6}" y="${Number(y)-5}" font-size="10" font-family="monospace" fill="#0d1117">${p.label}</text>`;
+      }).join('');
+      const cxp = sx(cx).toFixed(1), cyp = sy(cy).toFixed(1);
+      svg.innerHTML = `<polygon points="${polyPts}" fill="rgba(31,111,235,0.12)" stroke="#1f6feb" stroke-width="2" />
+        <circle cx="${cxp}" cy="${cyp}" r="3.5" fill="#cf222e" />
+        ${nodes}`;
+    }
+
+    function calcPolyArea() {
+      const errBox = document.getElementById('polyErr');
+      errBox.style.display = 'none';
+      try {
+        const pts = parsePolyPoints(document.getElementById('polyInput').value);
+        const m = computePolygonMetrics(pts);
+        document.getElementById('paSqm').textContent = m.areaSqm.toLocaleString('en-US', { maximumFractionDigits: 3 }) + ' m²';
+        document.getElementById('paHa').textContent = m.hectares.toFixed(5) + ' ha';
+        document.getElementById('paAcres').textContent = m.acres.toFixed(5) + ' ac';
+        document.getElementById('paSqft').textContent = m.sqft.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' sq ft';
+        document.getElementById('paRopani').textContent = toRopaniString(m.areaSqm);
+        document.getElementById('paBigha').textContent = toBighaString(m.areaSqm);
+        document.getElementById('paPerim').textContent = `${m.perimeter.toFixed(3)} m (${(m.perimeter * 3.280839895).toFixed(2)} ft)`;
+        document.getElementById('paCentroid').textContent = `${m.centroidE.toFixed(2)}, ${m.centroidN.toFixed(2)} (${m.orientation})`;
+        renderPolySvg(pts, m.centroidE, m.centroidN);
+        const tbody = m.segs.map(s => `<tr><td>${s.from} &rarr; ${s.to}</td><td class="mono">${s.len.toFixed(3)} m</td><td class="mono">${s.wcb.toFixed(4)}°</td></tr>`).join('');
+        document.getElementById('polySegWrap').innerHTML = `<table><thead><tr><th>Boundary Leg</th><th>Length (m)</th><th>WCB (deg)</th></tr></thead><tbody>${tbody}</tbody></table>`;
+      } catch (err) {
+        errBox.textContent = err.message || 'Could not compute polygon.';
+        errBox.style.display = 'block';
+      }
+    }
+
+    function loadPolyPreset(key) {
+      const map = {
+        square: "P1, 0, 0\nP2, 100, 0\nP3, 100, 100\nP4, 0, 100",
+        kathmandu: "P1, 334000.00, 3062000.00\nP2, 334045.50, 3062004.20\nP3, 334051.00, 3062038.80\nP4, 334014.20, 3062047.50\nP5, 333996.40, 3062022.10",
+        ropani: "P1, 0, 0\nP2, 22.5552, 0\nP3, 22.5552, 22.5552\nP4, 0, 22.5552"
+      };
+      document.getElementById('polyInput').value = map[key] || map.square;
+      calcPolyArea();
+    }
+
+    function clearPoly() {
+      document.getElementById('polyInput').value = '';
+      document.getElementById('polyErr').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', calcPolyArea);
+  </script>
+</body>
+</html>

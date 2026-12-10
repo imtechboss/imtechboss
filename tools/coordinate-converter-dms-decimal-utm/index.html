@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordinate Converter: DMS / Decimal Degrees / UTM (With Batch CSV) | Tech Boss</title>
+  <meta name="description" content="Convert DMS, Decimal Degrees, DDM, and WGS84 UTM coordinates in one tool. Supports single-point lookup and multi-row batch CSV export offline in your browser.">
+  <meta name="author" content="Binod Bhatt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-adsense-account" content="ca-pub-1043419685176632">
+  <link rel="canonical" href="https://imtechboss.com/tools/coordinate-converter-dms-decimal-utm/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6feb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='white'%3ETB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech Boss">
+  <meta property="og:title" content="Coordinate Converter: DMS / Decimal Degrees / UTM (With Batch CSV) | Tech Boss">
+  <meta property="og:description" content="Convert DMS, Decimal Degrees, DDM, and WGS84 UTM coordinates in one tool. Supports single-point lookup and multi-row batch CSV export offline in your browser.">
+  <meta property="og:url" content="https://imtechboss.com/tools/coordinate-converter-dms-decimal-utm/">
+  <meta property="og:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coordinate Converter: DMS / Decimal Degrees / UTM (With Batch CSV) | Tech Boss">
+  <meta name="twitter:description" content="Convert DMS, Decimal Degrees, DDM, and WGS84 UTM coordinates in one tool. Supports single-point lookup and multi-row batch CSV export offline in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQDRHTFW7Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HQDRHTFW7Q');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043419685176632" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imtechboss.com/"}, {"@type": "ListItem", "position": 2, "name": "Survey Tools", "item": "https://imtechboss.com/survey-tools/"}, {"@type": "ListItem", "position": 3, "name": "Coordinate Converter", "item": "https://imtechboss.com/tools/coordinate-converter-dms-decimal-utm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DMS Decimal UTM Coordinate Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://imtechboss.com/tools/coordinate-converter-dms-decimal-utm/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does Decimal Degrees convert to Degrees Minutes Seconds (DMS)?", "acceptedAnswer": {"@type": "Answer", "text": "Take the integer part for Degrees (D), multiply the decimal fraction by 60 for Minutes (M integer part), and multiply the remaining minute fraction by 60 for Seconds (S)."}}, {"@type": "Question", "name": "Can I convert both Northern and Southern Hemisphere UTM points in batch mode?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For UTM batch rows, format each line as Easting, Northing, ZoneN or ZoneS (for example 334000, 3062000, 45N or 334890, 6252080, 56S)."}}, {"@type": "Question", "name": "What happens if a batch point sits near a UTM zone boundary?", "acceptedAnswer": {"@type": "Answer", "text": "Automatic mode uses the standard 6-degree zone formula floor((lon + 180) / 6) + 1. If your project forces one zone across an administrative border, check individual stations with our dedicated UTM tool."}}, {"@type": "Question", "name": "Are my field coordinates stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both single-point and multi-line batch conversions execute in browser memory with zero network transmission."}}]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eef2f6;
+  --ink: #0d1117;
+  --muted: #57606a;
+  --line: #d0d7de;
+  --accent: #1f6feb;
+  --accent-dark: #1158c7;
+  --accent-soft: #ddf4ff;
+  --ok: #1a7f37;
+  --ok-soft: #dafbe1;
+  --warn: #9a6700;
+  --warn-soft: #fff8c5;
+  --err: #cf222e;
+  --err-soft: #ffebe9;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: var(--mono); }
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.nav a {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+.hero {
+  background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 0 32px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.breadcrumb a { color: var(--muted); font-weight: 500; }
+.breadcrumb a:hover { color: var(--accent); }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.lead {
+  margin: 0;
+  max-width: 780px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.band { padding: 38px 0; }
+.band-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 38px 0;
+}
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.grid-2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+}
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+a.card { color: inherit; }
+a.card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(31, 111, 235, 0.08);
+}
+.card-tag {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+.card-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.card-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--surface); text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.tool-panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(13, 17, 23, 0.04);
+}
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid rgba(31, 111, 235, 0.25);
+  border-color: var(--accent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.result-box {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px;
+}
+.result-box.hidden { display: none; }
+.stat-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+}
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-val {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+.code-wrap {
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+pre.code-block {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.formula-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tr:last-child td { border-bottom: none; }
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.notice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.notice-ok { background: var(--ok-soft); border: 1px solid #aceebb; color: #116329; }
+.notice-warn { background: var(--warn-soft); border: 1px solid #fae17d; color: #633c01; }
+.notice-err { background: var(--err-soft); border: 1px solid #ffcecb; color: #82071e; }
+.pill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pill-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.site-footer {
+  background: #0d1117;
+  color: #c9d1d9;
+  padding: 40px 0 28px;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  padding-bottom: 24px;
+  border-bottom: 1px solid #21262d;
+}
+.footer-col h4 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+.footer-col a {
+  display: block;
+  color: #8b949e;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+.footer-col a:hover { color: #ffffff; }
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #8b949e;
+  font-size: 0.84rem;
+}
+@media (max-width: 640px) {
+  .header-inner { gap: 10px; }
+  .nav { gap: 12px; font-size: 0.86rem; }
+  .hero { padding: 26px 0 22px; }
+  .band, .band-alt { padding: 28px 0; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>Tech Boss</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="/autocad-lisp/">AutoCAD LISP</a>
+        <a href="/survey-tools/" class="active">Survey Tools</a>
+        <a href="/gis-qgis/">GIS &amp; QGIS</a>
+        <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+        <span aria-hidden="true">/</span> <a href="/survey-tools/">Survey Tools</a>
+        <span aria-hidden="true">/</span> <span>Coordinate Converter</span>
+        </div>
+        <span class="eyebrow">SURVEY TOOL / MULTI-FORMAT COORDINATES</span>
+        <h1>Coordinate Converter (DMS / Decimal / UTM)</h1>
+        <p class="lead">Switch freely between Degrees-Minutes-Seconds, Decimal Degrees, and WGS84 UTM — including multi-row batch CSV conversion.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="tool-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h2 style="margin:0;">Single-Point Converter (DMS / Decimal / UTM)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" onclick="setCoordMode('dd')">From Decimal (DD)</button>
+              <button type="button" class="btn" onclick="setCoordMode('dms')">From DMS</button>
+              <button type="button" class="btn" onclick="setCoordMode('utm')">From UTM</button>
+            </div>
+          </div>
+
+          <div id="modeDD" class="coord-mode">
+            <div class="form-grid">
+              <div class="field"><label for="ccLatDD">Latitude (Decimal Degrees)</label><input id="ccLatDD" type="number" step="any" value="27.717245"></div>
+              <div class="field"><label for="ccLonDD">Longitude (Decimal Degrees)</label><input id="ccLonDD" type="number" step="any" value="85.323960"></div>
+            </div>
+          </div>
+
+          <div id="modeDMS" class="coord-mode" style="display:none;">
+            <div class="form-grid">
+              <div class="field"><label for="dmsLatD">Lat Deg</label><input id="dmsLatD" type="number" min="0" max="90" value="27"></div>
+              <div class="field"><label for="dmsLatM">Lat Min</label><input id="dmsLatM" type="number" min="0" max="59" value="43"></div>
+              <div class="field"><label for="dmsLatS">Lat Sec</label><input id="dmsLatS" type="number" step="any" min="0" max="59.999999" value="2.08"></div>
+              <div class="field"><label for="dmsLatH">N/S</label><select id="dmsLatH"><option value="1" selected>N</option><option value="-1">S</option></select></div>
+              <div class="field"><label for="dmsLonD">Lon Deg</label><input id="dmsLonD" type="number" min="0" max="180" value="85"></div>
+              <div class="field"><label for="dmsLonM">Lon Min</label><input id="dmsLonM" type="number" min="0" max="59" value="19"></div>
+              <div class="field"><label for="dmsLonS">Lon Sec</label><input id="dmsLonS" type="number" step="any" min="0" max="59.999999" value="26.26"></div>
+              <div class="field"><label for="dmsLonH">E/W</label><select id="dmsLonH"><option value="1" selected>E</option><option value="-1">W</option></select></div>
+            </div>
+          </div>
+
+          <div id="modeUTM" class="coord-mode" style="display:none;">
+            <div class="form-grid">
+              <div class="field"><label for="ccUtmE">Easting (m)</label><input id="ccUtmE" type="number" step="any" value="334789.84"></div>
+              <div class="field"><label for="ccUtmN">Northing (m)</label><input id="ccUtmN" type="number" step="any" value="3067004.88"></div>
+              <div class="field"><label for="ccUtmZ">Zone (1-60)</label><input id="ccUtmZ" type="number" min="1" max="60" value="45"></div>
+              <div class="field"><label for="ccUtmH">Hemisphere</label><select id="ccUtmH"><option value="N" selected>N</option><option value="S">S</option></select></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" onclick="runCoordConverter()">Convert All Formats</button>
+          </div>
+          <div id="ccErr" class="notice notice-err" style="display:none;"></div>
+
+          <div class="result-box">
+            <div class="stat-grid">
+              <div class="stat-card"><div class="stat-label">Decimal Degrees (DD)</div><div class="stat-val" id="ccOutDD">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">DMS</div><div class="stat-val" id="ccOutDMS" style="font-size:0.92rem;">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">Deg Decimal Min (DDM)</div><div class="stat-val" id="ccOutDDM" style="font-size:0.92rem;">&mdash;</div></div>
+              <div class="stat-card"><div class="stat-label">WGS84 UTM (E, N, Zone)</div><div class="stat-val" id="ccOutUTM" style="font-size:0.92rem;">&mdash;</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-panel" style="margin-top:22px;">
+          <h2 style="margin:0 0 10px;">Batch CSV Coordinate Converter</h2>
+          <p class="card-desc" style="margin-bottom:12px;">Paste one coordinate per line. For <code>DD &rarr; UTM</code> use <code>Lat, Lon</code>. For <code>UTM &rarr; DD</code> use <code>Easting, Northing, 45N</code>.</p>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="field">
+              <label for="batchMode">Conversion Direction</label>
+              <select id="batchMode">
+                <option value="dd2utm" selected>Decimal Degrees (Lat, Lon) &rarr; WGS84 UTM</option>
+                <option value="utm2dd">UTM (Easting, Northing, ZoneN/S) &rarr; Decimal &amp; DMS</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="batchInput">Input Coordinates</label>
+            <textarea id="batchInput" rows="4">27.717245, 85.323960
+28.209583, 83.985567
+26.452475, 87.271781</textarea>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" onclick="runBatchCoords()">Convert Batch</button>
+            <button type="button" class="btn" onclick="downloadBatchCsv()">Download Result CSV</button>
+          </div>
+          <div id="batchTableWrap" class="table-wrap" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-alt">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <h2>How to Use</h2>
+            <ol style="margin:0;padding-left:20px;color:var(--muted);">
+              <li>Pick your input source tab: <strong>From Decimal (DD)</strong>, <strong>From DMS</strong>, or <strong>From UTM</strong>.</li>
+              <li>Enter coordinates and click <strong>Convert All Formats</strong> to view DD, DMS, DDM, and UTM outputs simultaneously.</li>
+              <li>For multiple GPS waypoints or control monuments, paste CSV rows in the <strong>Batch CSV Converter</strong> and download the output table.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h2>DMS &harr; Decimal Formulas</h2>
+            <div class="formula-box">
+              DD = sign * (|D| + M / 60 + S / 3600)<br>
+              D = trunc(|DD|)<br>
+              M = trunc((|DD| - D) * 60)<br>
+              S = ((|DD| - D) * 60 - M) * 60
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2>Worked Example (Kathmandu Station)</h2>
+        <div class="card">
+          <p class="card-desc">Decimal input <code>Lat = 27.717245&deg;</code>, <code>Lon = 85.323960&deg;</code> converts to:</p>
+          <ul style="margin:8px 0 0;padding-left:20px;color:var(--muted);">
+            <li><strong>DMS:</strong> <code>27&deg; 43' 02.08" N, 85&deg; 19' 26.26" E</code></li>
+            <li><strong>DDM:</strong> <code>27&deg; 43.0347' N, 85&deg; 19.4376' E</code></li>
+            <li><strong>WGS84 UTM:</strong> Zone <code>45N</code> (EPSG:32645), <code>E = 334,789.84 m</code>, <code>N = 3,067,004.88 m</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="band-alt">
+      <div class="container">
+        <h2>Coordinate Converter FAQ</h2>
+        <div class="faq-list">
+        <div class="faq-item">
+          <h3>How does Decimal Degrees convert to Degrees Minutes Seconds (DMS)?</h3>
+          <p>Take the integer part for Degrees (D), multiply the decimal fraction by 60 for Minutes (M integer part), and multiply the remaining minute fraction by 60 for Seconds (S).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I convert both Northern and Southern Hemisphere UTM points in batch mode?</h3>
+          <p>Yes. For UTM batch rows, format each line as Easting, Northing, ZoneN or ZoneS (for example 334000, 3062000, 45N or 334890, 6252080, 56S).</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens if a batch point sits near a UTM zone boundary?</h3>
+          <p>Automatic mode uses the standard 6-degree zone formula floor((lon + 180) / 6) + 1. If your project forces one zone across an administrative border, check individual stations with our dedicated UTM tool.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are my field coordinates stored anywhere?</h3>
+          <p>No. Both single-point and multi-line batch conversions execute in browser memory with zero network transmission.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="container">
+        <h2>Explore Other Survey &amp; LISP Tools</h2>
+        <div class="pill-links">
+          <a class="pill-link" href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long Converter</a>
+          <a class="pill-link" href="/tools/polygon-area-calculator-coordinates/">Polygon Area Calculator</a>
+          <a class="pill-link" href="/tools/traverse-closure-calculator/">Traverse Closure Calculator</a>
+          <a class="pill-link" href="/autocad-lisp/coordinate-label-lisp/">XYZLBL Coordinate Label LISP</a>
+          <a class="pill-link" href="/survey-tools/">Survey Tools Hub</a>
+          <a class="pill-link" href="/gis-qgis/">GIS &amp; QGIS Hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Tech Boss</h4>
+          <p style="margin:0;color:#8b949e;">AutoCAD LISP scripts, browser-only coordinate &amp; survey calculators, QGIS workflows, and local AI workstation guides by <a href="/author/binod-bhatt/" style="display:inline;color:#c9d1d9;">Binod Bhatt</a>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Hubs</h4>
+          <a href="/autocad-lisp/">AutoCAD LISP Scripts</a>
+          <a href="/survey-tools/">Survey &amp; COGO Tools</a>
+          <a href="/gis-qgis/">GIS &amp; QGIS Workflows</a>
+          <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Calculators</h4>
+          <a href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long</a>
+          <a href="/tools/coordinate-converter-dms-decimal-utm/">DMS / Decimal / UTM</a>
+          <a href="/tools/polygon-area-calculator-coordinates/">Polygon Area Calculator</a>
+          <a href="/tools/traverse-closure-calculator/">Traverse Closure</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site &amp; Legal</h4>
+          <a href="/tools/">All Tools Directory</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tech Boss (imtechboss.com). Client-side tools process data locally in your browser.</span>
+        <span>Engineering &amp; Survey Portal</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+
+// Shared WGS84 Ellipsoid Geodesy Helpers
+const WGS84_A = 6378137.0;
+const WGS84_F = 1.0 / 298.257223563;
+const WGS84_E2 = WGS84_F * (2.0 - WGS84_F);
+const WGS84_EP2 = WGS84_E2 / (1.0 - WGS84_E2);
+const UTM_K0 = 0.9996;
+
+function deg2rad(d) { return (d * Math.PI) / 180.0; }
+function rad2deg(r) { return (r * 180.0) / Math.PI; }
+
+function formatDMS(degVal, posChar, negChar, secPrec = 2) {
+  const dir = degVal >= 0 ? posChar : negChar;
+  const abs = Math.abs(degVal);
+  let d = Math.floor(abs);
+  const remM = (abs - d) * 60.0;
+  let m = Math.floor(remM);
+  let s = (remM - m) * 60.0;
+  const factor = Math.pow(10, secPrec);
+  s = Math.round(s * factor) / factor;
+  if (s >= 60.0) { s -= 60.0; m += 1; }
+  if (m >= 60) { m -= 60; d += 1; }
+  return `${d}° ${String(m).padStart(2, '0')}' ${s.toFixed(secPrec).padStart(secPrec + 3, '0')}" ${dir}`;
+}
+
+function formatDDM(degVal, posChar, negChar) {
+  const dir = degVal >= 0 ? posChar : negChar;
+  const abs = Math.abs(degVal);
+  let d = Math.floor(abs);
+  let m = (abs - d) * 60.0;
+  if (m >= 59.999999) { m = 0; d += 1; }
+  return `${d}° ${m.toFixed(4)}' ${dir}`;
+}
+
+function latLonToUtm(lat, lon, forceZone = null) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -80 || lat > 84 || lon < -180 || lon > 180) {
+    throw new Error('Latitude must be within [-80°, 84°] and Longitude within [-180°, 180°] for standard UTM.');
+  }
+  const zone = forceZone ? Number(forceZone) : (Math.floor((lon + 180) / 6) % 60) + 1;
+  const lon0Deg = (zone - 1) * 6 - 180 + 3;
+  const latRad = deg2rad(lat);
+  const lonRad = deg2rad(lon);
+  const lon0Rad = deg2rad(lon0Deg);
+  const sinLat = Math.sin(latRad);
+  const cosLat = Math.cos(latRad);
+  const tanLat = Math.tan(latRad);
+
+  const N = WGS84_A / Math.sqrt(1 - WGS84_E2 * sinLat * sinLat);
+  const T = tanLat * tanLat;
+  const C = WGS84_EP2 * cosLat * cosLat;
+  const A = cosLat * (lonRad - lon0Rad);
+
+  const e4 = WGS84_E2 * WGS84_E2;
+  const e6 = e4 * WGS84_E2;
+  const M = WGS84_A * (
+    (1 - WGS84_E2 / 4 - 3 * e4 / 64 - 5 * e6 / 256) * latRad
+    - (3 * WGS84_E2 / 8 + 3 * e4 / 32 + 45 * e6 / 1024) * Math.sin(2 * latRad)
+    + (15 * e4 / 256 + 45 * e6 / 1024) * Math.sin(4 * latRad)
+    - (35 * e6 / 3072) * Math.sin(6 * latRad)
+  );
+
+  const A2 = A * A, A3 = A2 * A, A4 = A3 * A, A5 = A4 * A, A6 = A5 * A;
+  const easting = UTM_K0 * N * (
+    A
+    + (1 - T + C) * A3 / 6
+    + (5 - 18 * T + T * T + 72 * C - 58 * WGS84_EP2) * A5 / 120
+  ) + 500000.0;
+
+  let northing = UTM_K0 * (
+    M + N * tanLat * (
+      A2 / 2
+      + (5 - T + 9 * C + 4 * C * C) * A4 / 24
+      + (61 - 58 * T + T * T + 600 * C - 330 * WGS84_EP2) * A6 / 720
+    )
+  );
+  const hemisphere = lat >= 0 ? 'N' : 'S';
+  if (lat < 0) northing += 10000000.0;
+  const epsg = (lat >= 0 ? 32600 : 32700) + zone;
+  return { easting, northing, zone, hemisphere, centralMeridian: lon0Deg, epsg };
+}
+
+function utmToLatLon(easting, northing, zone, hemisphere) {
+  if (!Number.isFinite(easting) || !Number.isFinite(northing)) {
+    throw new Error('Easting and Northing must be valid numbers.');
+  }
+  if (!Number.isInteger(zone) || zone < 1 || zone > 60) {
+    throw new Error('UTM Zone must be an integer between 1 and 60.');
+  }
+  if (easting < 100000 || easting > 900000) {
+    throw new Error('Easting looks out of valid UTM band range (expected ~100,000 to 900,000 m).');
+  }
+  if (northing < 0 || northing > 10000000) {
+    throw new Error('Northing must be between 0 and 10,000,000 m.');
+  }
+  const hem = String(hemisphere).toUpperCase() === 'S' ? 'S' : 'N';
+  const x = easting - 500000.0;
+  const y = hem === 'S' ? northing - 10000000.0 : northing;
+  const lon0Deg = (zone - 1) * 6 - 180 + 3;
+  const lon0Rad = deg2rad(lon0Deg);
+
+  const M = y / UTM_K0;
+  const e1 = (1 - Math.sqrt(1 - WGS84_E2)) / (1 + Math.sqrt(1 - WGS84_E2));
+  const e4 = WGS84_E2 * WGS84_E2;
+  const e6 = e4 * WGS84_E2;
+  const mu = M / (WGS84_A * (1 - WGS84_E2 / 4 - 3 * e4 / 64 - 5 * e6 / 256));
+
+  const phi1 = mu
+    + (3 * e1 / 2 - 27 * Math.pow(e1, 3) / 32) * Math.sin(2 * mu)
+    + (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(4 * mu)
+    + (151 * Math.pow(e1, 3) / 96) * Math.sin(6 * mu)
+    + (1097 * Math.pow(e1, 4) / 512) * Math.sin(8 * mu);
+
+  const sinP = Math.sin(phi1);
+  const cosP = Math.cos(phi1);
+  const tanP = Math.tan(phi1);
+
+  const N1 = WGS84_A / Math.sqrt(1 - WGS84_E2 * sinP * sinP);
+  const T1 = tanP * tanP;
+  const C1 = WGS84_EP2 * cosP * cosP;
+  const R1 = WGS84_A * (1 - WGS84_E2) / Math.pow(1 - WGS84_E2 * sinP * sinP, 1.5);
+  const D = x / (N1 * UTM_K0);
+  const D2 = D * D, D3 = D2 * D, D4 = D3 * D, D5 = D4 * D, D6 = D5 * D;
+
+  const latRad = phi1 - (N1 * tanP / R1) * (
+    D2 / 2
+    - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * WGS84_EP2) * D4 / 24
+    + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * WGS84_EP2 - 3 * C1 * C1) * D6 / 720
+  );
+
+  const lonRad = lon0Rad + (
+    D
+    - (1 + 2 * T1 + C1) * D3 / 6
+    + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * WGS84_EP2 + 24 * T1 * T1) * D5 / 120
+  ) / cosP;
+
+  const lat = rad2deg(latRad);
+  const lon = rad2deg(lonRad);
+
+  // Grid convergence & point scale factor
+  const convRad = tanP * D - (1 + 2 * T1 - C1) * tanP * D3 / 3;
+  const scaleFactor = UTM_K0 * (1 + (1 + C1) * D2 / 2 + (5 - 4 * T1 + 42 * C1 + 13 * C1 * C1 - 28 * WGS84_EP2) * D4 / 24);
+  const epsg = (hem === 'N' ? 32600 : 32700) + zone;
+
+  return {
+    lat,
+    lon,
+    centralMeridian: lon0Deg,
+    convergenceDeg: rad2deg(convRad),
+    scaleFactor,
+    epsg,
+  };
+}
+
+    let activeCoordMode = 'dd';
+    let lastBatchCsv = '';
+
+    function setCoordMode(mode) {
+      activeCoordMode = mode;
+      document.getElementById('modeDD').style.display = mode === 'dd' ? 'block' : 'none';
+      document.getElementById('modeDMS').style.display = mode === 'dms' ? 'block' : 'none';
+      document.getElementById('modeUTM').style.display = mode === 'utm' ? 'block' : 'none';
+      runCoordConverter();
+    }
+
+    function runCoordConverter() {
+      const errBox = document.getElementById('ccErr');
+      errBox.style.display = 'none';
+      try {
+        let lat, lon, utm;
+        if (activeCoordMode === 'dd') {
+          lat = parseFloat(document.getElementById('ccLatDD').value);
+          lon = parseFloat(document.getElementById('ccLonDD').value);
+          utm = latLonToUtm(lat, lon);
+        } else if (activeCoordMode === 'dms') {
+          const ld = Math.abs(parseFloat(document.getElementById('dmsLatD').value)) || 0;
+          const lm = Math.abs(parseFloat(document.getElementById('dmsLatM').value)) || 0;
+          const ls = Math.abs(parseFloat(document.getElementById('dmsLatS').value)) || 0;
+          const lh = parseFloat(document.getElementById('dmsLatH').value);
+          const od = Math.abs(parseFloat(document.getElementById('dmsLonD').value)) || 0;
+          const om = Math.abs(parseFloat(document.getElementById('dmsLonM').value)) || 0;
+          const os = Math.abs(parseFloat(document.getElementById('dmsLonS').value)) || 0;
+          const oh = parseFloat(document.getElementById('dmsLonH').value);
+          lat = lh * (ld + lm / 60 + ls / 3600);
+          lon = oh * (od + om / 60 + os / 3600);
+          utm = latLonToUtm(lat, lon);
+        } else {
+          const e = parseFloat(document.getElementById('ccUtmE').value);
+          const n = parseFloat(document.getElementById('ccUtmN').value);
+          const z = parseInt(document.getElementById('ccUtmZ').value, 10);
+          const h = document.getElementById('ccUtmH').value;
+          const geo = utmToLatLon(e, n, z, h);
+          lat = geo.lat;
+          lon = geo.lon;
+          utm = { easting: e, northing: n, zone: z, hemisphere: h, epsg: geo.epsg };
+        }
+        document.getElementById('ccOutDD').textContent = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+        document.getElementById('ccOutDMS').textContent = `${formatDMS(lat, 'N', 'S')} | ${formatDMS(lon, 'E', 'W')}`;
+        document.getElementById('ccOutDDM').textContent = `${formatDDM(lat, 'N', 'S')} | ${formatDDM(lon, 'E', 'W')}`;
+        document.getElementById('ccOutUTM').textContent = `${utm.easting.toFixed(3)} E, ${utm.northing.toFixed(3)} N (Zone ${utm.zone}${utm.hemisphere})`;
+      } catch (err) {
+        errBox.textContent = err.message || 'Invalid coordinate input.';
+        errBox.style.display = 'block';
+      }
+    }
+
+    function runBatchCoords() {
+      const mode = document.getElementById('batchMode').value;
+      const raw = document.getElementById('batchInput').value.trim();
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const rows = [];
+      const csvLines = [];
+      if (mode === 'dd2utm') {
+        csvLines.push('Input_Lat,Input_Lon,Zone,Hem,Easting_m,Northing_m,EPSG');
+      } else {
+        csvLines.push('Easting_m,Northing_m,Zone,Lat_DD,Lon_DD,Lat_DMS,Lon_DMS');
+      }
+      for (const line of lines) {
+        const parts = line.split(/[\s,;]+/).filter(Boolean);
+        try {
+          if (mode === 'dd2utm') {
+            const lat = parseFloat(parts[0]);
+            const lon = parseFloat(parts[1]);
+            const u = latLonToUtm(lat, lon);
+            rows.push([line, `${u.zone}${u.hemisphere}`, u.easting.toFixed(3), u.northing.toFixed(3), `EPSG:${u.epsg}`]);
+            csvLines.push(`${lat},${lon},${u.zone},${u.hemisphere},${u.easting.toFixed(3)},${u.northing.toFixed(3)},EPSG:${u.epsg}`);
+          } else {
+            const e = parseFloat(parts[0]);
+            const n = parseFloat(parts[1]);
+            const zToken = (parts[2] || '45N').toUpperCase();
+            const hem = zToken.endsWith('S') ? 'S' : 'N';
+            const zone = parseInt(zToken.replace(/[NS]/g, ''), 10);
+            const g = utmToLatLon(e, n, zone, hem);
+            const dmsStr = `${formatDMS(g.lat,'N','S')} / ${formatDMS(g.lon,'E','W')}`;
+            rows.push([`${e}, ${n} (${zone}${hem})`, `${g.lat.toFixed(6)}, ${g.lon.toFixed(6)}`, dmsStr, `EPSG:${g.epsg}`, 'OK']);
+            csvLines.push(`${e},${n},${zone}${hem},${g.lat.toFixed(6)},${g.lon.toFixed(6)},"${formatDMS(g.lat,'N','S')}","${formatDMS(g.lon,'E','W')}"`);
+          }
+        } catch (ex) {
+          rows.push([line, 'ERR', ex.message, '-', '-']);
+        }
+      }
+      lastBatchCsv = csvLines.join('\n');
+      const headers = mode === 'dd2utm'
+        ? ['Input (Lat, Lon)', 'Zone', 'Easting (m)', 'Northing (m)', 'EPSG']
+        : ['Input UTM', 'Lat, Lon (DD)', 'DMS', 'EPSG', 'Status'];
+      const thead = '<thead><tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr></thead>';
+      const tbody = '<tbody>' + rows.map(r => '<tr>' + r.map(c => `<td class="mono" style="font-size:0.84rem;">${c}</td>`).join('') + '</tr>').join('') + '</tbody>';
+      document.getElementById('batchTableWrap').innerHTML = `<table>${thead}${tbody}</table>`;
+    }
+
+    function downloadBatchCsv() {
+      if (!lastBatchCsv) runBatchCoords();
+      const blob = new Blob([lastBatchCsv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'converted-coordinates.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { runCoordConverter(); runBatchCoords(); });
+  </script>
+</body>
+</html>

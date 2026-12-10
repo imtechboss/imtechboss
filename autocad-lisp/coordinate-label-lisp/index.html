@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordinate Label AutoCAD LISP (XYZLBL) — Easting/Northing Leader | Tech Boss</title>
+  <meta name="description" content="Copy-ready Coordinate Label AutoCAD LISP (XYZLBL). Pick points in AutoCAD to place clean WCS Easting, Northing, and optional Z elevation leader annotations.">
+  <meta name="author" content="Binod Bhatt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-adsense-account" content="ca-pub-1043419685176632">
+  <link rel="canonical" href="https://imtechboss.com/autocad-lisp/coordinate-label-lisp/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6feb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='white'%3ETB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech Boss">
+  <meta property="og:title" content="Coordinate Label AutoCAD LISP (XYZLBL) — Easting/Northing Leader | Tech Boss">
+  <meta property="og:description" content="Copy-ready Coordinate Label AutoCAD LISP (XYZLBL). Pick points in AutoCAD to place clean WCS Easting, Northing, and optional Z elevation leader annotations.">
+  <meta property="og:url" content="https://imtechboss.com/autocad-lisp/coordinate-label-lisp/">
+  <meta property="og:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coordinate Label AutoCAD LISP (XYZLBL) — Easting/Northing Leader | Tech Boss">
+  <meta name="twitter:description" content="Copy-ready Coordinate Label AutoCAD LISP (XYZLBL). Pick points in AutoCAD to place clean WCS Easting, Northing, and optional Z elevation leader annotations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQDRHTFW7Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HQDRHTFW7Q');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043419685176632" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imtechboss.com/"}, {"@type": "ListItem", "position": 2, "name": "AutoCAD LISP", "item": "https://imtechboss.com/autocad-lisp/"}, {"@type": "ListItem", "position": 3, "name": "Coordinate Label AutoCAD LISP (XYZLBL)", "item": "https://imtechboss.com/autocad-lisp/coordinate-label-lisp/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Coordinate Label AutoCAD LISP (XYZLBL)", "author": {"@type": "Person", "name": "Binod Bhatt"}, "url": "https://imtechboss.com/autocad-lisp/coordinate-label-lisp/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does XYZLBL label X,Y instead of N,E?", "acceptedAnswer": {"@type": "Answer", "text": "The MTEXT string formats WCS X as E: (Easting) and WCS Y as N: (Northing), matching civil surveying conventions in AutoCAD."}}, {"@type": "Question", "name": "Can I omit Z elevation on 2D cadastral drawings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. At the prompt Include Z elevation? [Yes/No], press Enter to accept No and place clean 2-line Easting/Northing tags."}}, {"@type": "Question", "name": "Why use trans ptUcs 1 0 inside the script?", "acceptedAnswer": {"@type": "Answer", "text": "If a drafter sets a local building-aligned UCS, raw getpoint returns UCS coordinates. Translating from code 1 to code 0 protects real survey grid coordinates."}}]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eef2f6;
+  --ink: #0d1117;
+  --muted: #57606a;
+  --line: #d0d7de;
+  --accent: #1f6feb;
+  --accent-dark: #1158c7;
+  --accent-soft: #ddf4ff;
+  --ok: #1a7f37;
+  --ok-soft: #dafbe1;
+  --warn: #9a6700;
+  --warn-soft: #fff8c5;
+  --err: #cf222e;
+  --err-soft: #ffebe9;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: var(--mono); }
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.nav a {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+.hero {
+  background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 0 32px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.breadcrumb a { color: var(--muted); font-weight: 500; }
+.breadcrumb a:hover { color: var(--accent); }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.lead {
+  margin: 0;
+  max-width: 780px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.band { padding: 38px 0; }
+.band-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 38px 0;
+}
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.grid-2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+}
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+a.card { color: inherit; }
+a.card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(31, 111, 235, 0.08);
+}
+.card-tag {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+.card-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.card-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--surface); text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.tool-panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(13, 17, 23, 0.04);
+}
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid rgba(31, 111, 235, 0.25);
+  border-color: var(--accent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.result-box {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px;
+}
+.result-box.hidden { display: none; }
+.stat-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+}
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-val {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+.code-wrap {
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+pre.code-block {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.formula-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tr:last-child td { border-bottom: none; }
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.notice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.notice-ok { background: var(--ok-soft); border: 1px solid #aceebb; color: #116329; }
+.notice-warn { background: var(--warn-soft); border: 1px solid #fae17d; color: #633c01; }
+.notice-err { background: var(--err-soft); border: 1px solid #ffcecb; color: #82071e; }
+.pill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pill-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.site-footer {
+  background: #0d1117;
+  color: #c9d1d9;
+  padding: 40px 0 28px;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  padding-bottom: 24px;
+  border-bottom: 1px solid #21262d;
+}
+.footer-col h4 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+.footer-col a {
+  display: block;
+  color: #8b949e;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+.footer-col a:hover { color: #ffffff; }
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #8b949e;
+  font-size: 0.84rem;
+}
+@media (max-width: 640px) {
+  .header-inner { gap: 10px; }
+  .nav { gap: 12px; font-size: 0.86rem; }
+  .hero { padding: 26px 0 22px; }
+  .band, .band-alt { padding: 28px 0; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>Tech Boss</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="/autocad-lisp/" class="active">AutoCAD LISP</a>
+        <a href="/survey-tools/">Survey Tools</a>
+        <a href="/gis-qgis/">GIS &amp; QGIS</a>
+        <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+        <span aria-hidden="true">/</span> <a href="/autocad-lisp/">AutoCAD LISP</a>
+        <span aria-hidden="true">/</span> <span>Coordinate Label AutoCAD LISP (XYZLBL)</span>
+        </div>
+        <span class="eyebrow">AUTOCAD LISP / XYZLBL</span>
+        <h1>Coordinate Label AutoCAD LISP (XYZLBL)</h1>
+        <p class="lead">Pick corners or control monuments repeatedly to drop crisp WCS Easting, Northing, and optional Z elevation leader notes.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="stat-grid" style="margin-bottom:20px;">
+          <div class="stat-card"><div class="stat-label">Command Name</div><div class="stat-val">XYZLBL</div></div>
+          <div class="stat-card"><div class="stat-label">File Name</div><div class="stat-val">xyzlbl.lsp</div></div>
+          <div class="stat-card"><div class="stat-label">Supported Entities</div><div class="stat-val" style="font-size:0.9rem;">Point Pick (Any Geometry Snap / Coordinates)</div></div>
+          <div class="stat-card"><div class="stat-label">CAD Compatibility</div><div class="stat-val" style="font-size:0.9rem;">AutoCAD / Civil 3D / BricsCAD</div></div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-bar">
+            <span>xyzlbl.lsp &mdash; Command: <strong>XYZLBL</strong></span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btnCopyLisp" class="btn" style="padding:6px 12px;font-size:0.82rem;" onclick="copyLispCode()">Copy LISP Code</button>
+              <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.82rem;" onclick="downloadLispFile()">Download xyzlbl.lsp</button>
+            </div>
+          </div>
+          <pre class="code-block"><code id="lispCodeBlock">;;; ==========================================================================
+;;; XYZLBL.LSP — Survey Coordinate Leader Annotator (WCS Easting/Northing)
+;;; Command : XYZLBL
+;;; Author  : Binod Bhatt (imtechboss.com/autocad-lisp/coordinate-label-lisp/)
+;;; ==========================================================================
+(vl-load-com)
+
+(defun c:XYZLBL ( / *error* doc oldCmd th prec incZ ptUcs lpUcs ptWcs lpWcs lblStr count)
+  (defun *error* (msg)
+    (if oldCmd (setvar &quot;CMDECHO&quot; oldCmd))
+    (if doc (vla-EndUndoMark doc))
+    (if (and msg (not (wcmatch (strcase msg) &quot;*CANCEL*,*QUIT*,*EXIT*&quot;)))
+      (princ (strcat &quot;\nXYZLBL Error: &quot; msg))
+    )
+    (princ)
+  )
+
+  (setq doc (vla-get-ActiveDocument (vlax-get-acad-object)))
+  (vla-StartUndoMark doc)
+  (setq oldCmd (getvar &quot;CMDECHO&quot;))
+  (setvar &quot;CMDECHO&quot; 0)
+
+  (initget 4)
+  (setq prec (getint &quot;\nCoordinate decimal places &lt;3&gt;: &quot;))
+  (if (null prec) (setq prec 3))
+
+  (initget &quot;Yes No&quot;)
+  (setq incZ (getkword &quot;\nInclude Z elevation? [Yes/No] &lt;No&gt;: &quot;))
+  (if (null incZ) (setq incZ &quot;No&quot;))
+
+  (initget 6)
+  (setq th (getreal (strcat &quot;\nText height &lt;&quot; (rtos (getvar &quot;TEXTSIZE&quot;) 2 2) &quot;&gt;: &quot;)))
+  (if (null th) (setq th (getvar &quot;TEXTSIZE&quot;)))
+
+  (setq count 0)
+  (while (setq ptUcs (getpoint &quot;\nPick survey point [Enter to finish]: &quot;))
+    (setq lpUcs (getpoint ptUcs &quot;\nPick label placement point [Enter for auto-offset]: &quot;))
+    (if (null lpUcs)
+      (setq lpUcs (list (+ (car ptUcs) (* th 3.0)) (+ (cadr ptUcs) (* th 3.0)) (caddr ptUcs)))
+    )
+    (setq ptWcs (trans ptUcs 1 0)
+          lpWcs (trans lpUcs 1 0))
+    (setq lblStr (strcat &quot;E: &quot; (rtos (car ptWcs) 2 prec)
+                         &quot;\\PN: &quot; (rtos (cadr ptWcs) 2 prec)))
+    (if (= incZ &quot;Yes&quot;)
+      (setq lblStr (strcat lblStr &quot;\\PZ: &quot; (rtos (caddr ptWcs) 2 prec)))
+    )
+
+    ;; Draw non-snapping leader line in WCS via entmakex
+    (entmakex
+      (list
+        (cons 0 &quot;LINE&quot;)
+        (cons 10 ptWcs)
+        (cons 11 lpWcs)
+      )
+    )
+    ;; Place small target circle at pick point
+    (entmakex
+      (list
+        (cons 0 &quot;CIRCLE&quot;)
+        (cons 10 ptWcs)
+        (cons 40 (* th 0.25))
+      )
+    )
+    ;; Place formatted MTEXT beside leader tip
+    (entmakex
+      (list
+        (cons 0 &quot;MTEXT&quot;)
+        (cons 100 &quot;AcDbEntity&quot;)
+        (cons 100 &quot;AcDbMText&quot;)
+        (cons 10 (list (+ (car lpWcs) (* th 0.4)) (cadr lpWcs) 0.0))
+        (cons 40 th)
+        (cons 71 4) ; Middle-Left justification
+        (cons 1 lblStr)
+      )
+    )
+    (setq count (1+ count))
+  )
+
+  (princ (strcat &quot;\nXYZLBL finished: placed &quot; (itoa count) &quot; WCS coordinate label(s).&quot;))
+  (setvar &quot;CMDECHO&quot; oldCmd)
+  (vla-EndUndoMark doc)
+  (princ)
+)</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-alt">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <h2>How to Load &amp; Run via APPLOAD</h2>
+            <ol style="margin:0;padding-left:20px;color:var(--muted);">
+              <li>Download or save the script as <code>xyzlbl.lsp</code>.</li>
+              <li>Run <code>APPLOAD</code> in AutoCAD and load <code>xyzlbl.lsp</code>.</li>
+              <li>Type <code>XYZLBL</code> and set decimal precision, Z-elevation toggle, and text height.</li>
+              <li>Enable endpoint/node OSNAP (`F3`), pick each survey corner, then click where the label text should sit (or press Enter for automatic diagonal offset).</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h2>Command-Line Session Transcript Example</h2>
+            <pre class="formula-box" style="margin:0;">Command: XYZLBL
+Coordinate decimal places &lt;3&gt;: 3
+Include Z elevation? [Yes/No] &lt;No&gt;: No
+Text height &lt;1.00&gt;: 1.2
+Pick survey point [Enter to finish]: &lt;pick P1&gt;
+Pick label placement point [Enter for auto-offset]: &lt;pick or Enter&gt;
+Pick survey point [Enter to finish]: &lt;Enter&gt;
+XYZLBL finished: placed 1 WCS coordinate label(s).</pre>
+            <h3 style="margin-top:14px;">CAD Notes &amp; Safeguards</h3>
+            <ul style="margin:0;padding-left:20px;color:var(--muted);">
+              <li>Uses <code>(trans ptUcs 1 0)</code> so labeled Easting and Northing always report true World Coordinate System (WCS) values even when working inside a rotated UCS.</li>
+              <li>Leader lines and target circles are emitted via <code>entmakex</code> so running object snaps cannot accidentally distort label placement.</li>
+              <li>Verify WGS84 Lat/Long equivalents using our <a href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long Converter</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="container">
+        <h2>XYZLBL LISP Frequently Asked Questions</h2>
+        <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does XYZLBL label X,Y instead of N,E?</h3>
+          <p>The MTEXT string formats WCS X as E: (Easting) and WCS Y as N: (Northing), matching civil surveying conventions in AutoCAD.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I omit Z elevation on 2D cadastral drawings?</h3>
+          <p>Yes. At the prompt Include Z elevation? [Yes/No], press Enter to accept No and place clean 2-line Easting/Northing tags.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why use trans ptUcs 1 0 inside the script?</h3>
+          <p>If a drafter sets a local building-aligned UCS, raw getpoint returns UCS coordinates. Translating from code 1 to code 0 protects real survey grid coordinates.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="band-alt">
+      <div class="container">
+        <h2>More AutoCAD LISP Scripts &amp; Survey Tools</h2>
+        <div class="pill-links">
+          <a class="pill-link" href="/autocad-lisp/">AutoCAD LISP Hub</a>
+          <a class="pill-link" href="/autocad-lisp/area-label-lisp/">Area Label (AREALBL)</a>
+          <a class="pill-link" href="/autocad-lisp/coordinate-label-lisp/">Coordinate Label (XYZLBL)</a>
+          <a class="pill-link" href="/autocad-lisp/total-length-lisp/">Total Length (TOTLEN)</a>
+          <a class="pill-link" href="/autocad-lisp/block-counter-lisp/">Block Counter (BLKCNT)</a>
+          <a class="pill-link" href="/tools/polygon-area-calculator-coordinates/">Polygon Area Calculator</a>
+          <a class="pill-link" href="/survey-tools/">Survey Tools Hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Tech Boss</h4>
+          <p style="margin:0;color:#8b949e;">AutoCAD LISP scripts, browser-only coordinate &amp; survey calculators, QGIS workflows, and local AI workstation guides by <a href="/author/binod-bhatt/" style="display:inline;color:#c9d1d9;">Binod Bhatt</a>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Hubs</h4>
+          <a href="/autocad-lisp/">AutoCAD LISP Scripts</a>
+          <a href="/survey-tools/">Survey &amp; COGO Tools</a>
+          <a href="/gis-qgis/">GIS &amp; QGIS Workflows</a>
+          <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Calculators</h4>
+          <a href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long</a>
+          <a href="/tools/coordinate-converter-dms-decimal-utm/">DMS / Decimal / UTM</a>
+          <a href="/tools/polygon-area-calculator-coordinates/">Polygon Area Calculator</a>
+          <a href="/tools/traverse-closure-calculator/">Traverse Closure</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site &amp; Legal</h4>
+          <a href="/tools/">All Tools Directory</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tech Boss (imtechboss.com). Client-side tools process data locally in your browser.</span>
+        <span>Engineering &amp; Survey Portal</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function copyLispCode() {
+      const code = document.getElementById('lispCodeBlock').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(() => {
+          const btn = document.getElementById('btnCopyLisp');
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy LISP Code'; }, 1800);
+        });
+      }
+    }
+    function downloadLispFile() {
+      const code = document.getElementById('lispCodeBlock').textContent;
+      const blob = new Blob([code], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'xyzlbl.lsp';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

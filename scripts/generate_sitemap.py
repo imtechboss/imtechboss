@@ -96,6 +96,18 @@ CORE_AND_TOOL_ROUTES = [
     ("https://imtechboss.com/nepal/", "nepal/index.html", True),
     ("https://imtechboss.com/author/binod-bhatt/", "author/binod-bhatt/index.html", False),
     ("https://imtechboss.com/about/", "about/index.html", False),
+    ("https://imtechboss.com/autocad-lisp/", "autocad-lisp/index.html", False),
+    ("https://imtechboss.com/survey-tools/", "survey-tools/index.html", False),
+    ("https://imtechboss.com/gis-qgis/", "gis-qgis/index.html", False),
+    ("https://imtechboss.com/ai-for-surveyors/", "ai-for-surveyors/index.html", False),
+    ("https://imtechboss.com/tools/utm-to-lat-long-converter/", "tools/utm-to-lat-long-converter/index.html", False),
+    ("https://imtechboss.com/tools/coordinate-converter-dms-decimal-utm/", "tools/coordinate-converter-dms-decimal-utm/index.html", False),
+    ("https://imtechboss.com/tools/polygon-area-calculator-coordinates/", "tools/polygon-area-calculator-coordinates/index.html", False),
+    ("https://imtechboss.com/tools/traverse-closure-calculator/", "tools/traverse-closure-calculator/index.html", False),
+    ("https://imtechboss.com/autocad-lisp/area-label-lisp/", "autocad-lisp/area-label-lisp/index.html", False),
+    ("https://imtechboss.com/autocad-lisp/coordinate-label-lisp/", "autocad-lisp/coordinate-label-lisp/index.html", False),
+    ("https://imtechboss.com/autocad-lisp/total-length-lisp/", "autocad-lisp/total-length-lisp/index.html", False),
+    ("https://imtechboss.com/autocad-lisp/block-counter-lisp/", "autocad-lisp/block-counter-lisp/index.html", False),
 ]
 
 def generate_sitemap():
