@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline AI Prompts for AutoLISP &amp; PyQGIS | Tech Boss</title>
+  <meta name="description" content="Copy-ready local Ollama prompt templates and verification checklists for generating undo-safe AutoCAD LISP (.lsp) and PyQGIS scripts offline without cloud leaks.">
+  <meta name="author" content="Binod Bhatt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="google-adsense-account" content="ca-pub-1043419685176632">
+  <link rel="canonical" href="https://imtechboss.com/ai-for-surveyors/offline-ai-prompts-autolisp-pyqgis/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6feb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='white'%3ETB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech Boss">
+  <meta property="og:title" content="Offline AI Prompts for AutoLISP &amp; PyQGIS | Tech Boss">
+  <meta property="og:description" content="Copy-ready local Ollama prompt templates and verification checklists for generating undo-safe AutoCAD LISP (.lsp) and PyQGIS scripts offline without cloud leaks.">
+  <meta property="og:url" content="https://imtechboss.com/ai-for-surveyors/offline-ai-prompts-autolisp-pyqgis/">
+  <meta property="og:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://imtechboss.com/ai-for-surveyors/offline-ai-prompts-autolisp-pyqgis/">
+  <meta name="twitter:title" content="Offline AI Prompts for AutoLISP &amp; PyQGIS | Tech Boss">
+  <meta name="twitter:description" content="Copy-ready local Ollama prompt templates and verification checklists for generating undo-safe AutoCAD LISP (.lsp) and PyQGIS scripts offline without cloud leaks.">
+  <meta name="twitter:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQDRHTFW7Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HQDRHTFW7Q');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043419685176632" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imtechboss.com/"}, {"@type": "ListItem", "position": 2, "name": "AI for Surveyors", "item": "https://imtechboss.com/ai-for-surveyors/"}, {"@type": "ListItem", "position": 3, "name": "Offline AutoLISP & PyQGIS Prompts", "item": "https://imtechboss.com/ai-for-surveyors/offline-ai-prompts-autolisp-pyqgis/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Offline AI Prompt Patterns for AutoLISP & PyQGIS Scripts", "description": "Structured local LLM prompts and verification checklists for AutoLISP and PyQGIS.", "inLanguage": "en", "url": "https://imtechboss.com/ai-for-surveyors/offline-ai-prompts-autolisp-pyqgis/", "author": {"@type": "Person", "name": "Binod Bhatt", "url": "https://imtechboss.com/author/binod-bhatt/"}, "publisher": {"@type": "Organization", "name": "Tech Boss", "url": "https://imtechboss.com/"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do local LLMs sometimes hallucinate AutoCAD LISP or PyQGIS functions?", "acceptedAnswer": {"@type": "Answer", "text": "Smaller 7B models may mix older AutoLISP command strings with newer Visual LISP COM methods or invent nonexistent QGIS Processing algorithm IDs. Constraining prompts to specific DXF codes, (vl-load-com) patterns, and strict error handlers cuts broken output sharply."}}, {"@type": "Question", "name": "Should I run AI-generated LISP directly inside my master client DWG file?", "acceptedAnswer": {"@type": "Answer", "text": "Never. Always save a throwaway copy of the drawing first, inspect parentheses counts, verify *error* restores CMDECHO and vla-EndUndoMark, and test on 3–5 sample polylines before production use."}}, {"@type": "Question", "name": "Which local coding model size balances speed and AutoLISP accuracy best?", "acceptedAnswer": {"@type": "Answer", "text": "Qwen 2.5 Coder 14B Q4_K_M (~9.5 GB VRAM) or 32B Q4_K_M (~21 GB VRAM) produce noticeably cleaner balanced parentheses and PyQGIS syntax than 7B weights. Check fit in our LLM VRAM Calculator."}}]}</script>
+  <style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eef2f6;
+  --ink: #0d1117;
+  --muted: #57606a;
+  --line: #d0d7de;
+  --accent: #1f6feb;
+  --accent-dark: #1158c7;
+  --accent-soft: #ddf4ff;
+  --ok: #1a7f37;
+  --ok-soft: #dafbe1;
+  --warn: #9a6700;
+  --warn-soft: #fff8c5;
+  --err: #cf222e;
+  --err-soft: #ffebe9;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .mono { font-family: var(--mono); }
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.nav a {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+.hero {
+  background: linear-gradient(180deg, var(--surface) 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 36px 0 32px;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.breadcrumb a { color: var(--muted); font-weight: 500; }
+.breadcrumb a:hover { color: var(--accent); }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+.lead {
+  margin: 0;
+  max-width: 780px;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+.band { padding: 38px 0; }
+.band-alt {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 38px 0;
+}
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+.grid-2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+a.card { color: inherit; }
+a.card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(31, 111, 235, 0.08);
+}
+.card-tag {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+.card-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.card-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--surface); text-decoration: none; }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.tool-panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+  max-width: 100%;
+  box-shadow: 0 2px 10px rgba(13, 17, 23, 0.04);
+}
+.table-wrap {
+  max-width: 100%;
+  min-width: 0;
+}
+.form-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid rgba(31, 111, 235, 0.25);
+  border-color: var(--accent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.result-box {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px;
+}
+.result-box.hidden { display: none; }
+.stat-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+}
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stat-val {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+.code-wrap {
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1117;
+  max-width: 100%;
+  min-width: 0;
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+pre.code-block {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  max-width: 100%;
+  color: #e6edf3;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.formula-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface);
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+tr:last-child td { border-bottom: none; }
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.notice {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 12px;
+}
+.notice-ok { background: var(--ok-soft); border: 1px solid #aceebb; color: #116329; }
+.notice-warn { background: var(--warn-soft); border: 1px solid #fae17d; color: #633c01; }
+.notice-err { background: var(--err-soft); border: 1px solid #ffcecb; color: #82071e; }
+.pill-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pill-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pill-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.site-footer {
+  background: #0d1117;
+  color: #c9d1d9;
+  padding: 40px 0 28px;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  padding-bottom: 24px;
+  border-bottom: 1px solid #21262d;
+}
+.footer-col h4 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+.footer-col a {
+  display: block;
+  color: #8b949e;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+}
+.footer-col a:hover { color: #ffffff; }
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #8b949e;
+  font-size: 0.84rem;
+}
+@media (max-width: 640px) {
+  .container { padding: 0 14px; }
+  .header-inner { gap: 10px; }
+  .nav { gap: 12px; font-size: 0.86rem; }
+  .hero { padding: 26px 0 22px; }
+  .band, .band-alt { padding: 28px 0; }
+  .tool-panel, .card { padding: 16px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">TB</span>
+        <span>Tech Boss</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="/autocad-lisp/">AutoCAD LISP</a>
+        <a href="/survey-tools/">Survey Tools</a>
+        <a href="/gis-qgis/">GIS &amp; QGIS</a>
+        <a href="/ai-for-surveyors/" class="active">AI for Surveyors</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+        <span aria-hidden="true">/</span> <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        <span aria-hidden="true">/</span> <span>Offline AutoLISP &amp; PyQGIS Prompts</span>
+        </div>
+        <span class="eyebrow">AI FOR SURVEYORS / SCRIPTING</span>
+        <h1>Offline AI Prompt Patterns for AutoLISP &amp; PyQGIS Scripts</h1>
+        <p class="lead">Get reliable, undo-wrapped AutoLISP routines and PyQGIS batch loops from local Ollama models by enforcing strict API and safety constraints.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <h2>Copy-Ready Offline Prompt Templates (AutoLISP &amp; PyQGIS)</h2>
+        <p class="card-desc" style="margin-bottom:16px;">Paste these structured prompts into Ollama, LM Studio, or <a href="/tools/ai-prompt-studio/">Technical Prompt Studio</a> so local coding models generate deterministic, undo-safe scripts instead of brittle pseudocode.</p>
+        <div class="code-wrap" style="margin-bottom:18px;">
+          <div class="code-bar"><span>Prompt 1 — Safe AutoCAD LISP Generator Template</span></div>
+          <pre class="code-block">Write a complete, single-file AutoCAD Visual LISP (.lsp) routine named c:MYCMD.
+Constraints:
+1. Start with (vl-load-com) and localize EVERY helper variable inside (defun c:MYCMD ( / ...)).
+2. Wrap edits with (vla-StartUndoMark doc) / (vla-EndUndoMark doc) and define a local *error* handler that restores CMDECHO.
+3. Use (entmakex ...) for new TEXT/MTEXT/LINE creation instead of (command ...) calls so running OSNAP never distorts placement.
+4. Target ONLY entity DXF types: LWPOLYLINE and LINE.
+5. Output ONLY valid balanced LISP code with brief comments.</pre>
+        </div>
+        <div class="code-wrap">
+          <div class="code-bar"><span>Prompt 2 — QGIS Python Console (PyQGIS) Batch Loop Template</span></div>
+          <pre class="code-block">Write a QGIS 3.x Python Console script operating on iface.activeLayer().
+Constraints:
+1. Verify the active layer is a QgsVectorLayer before processing.
+2. Wrap attribute modifications inside with edit(layer): so edits remain atomic.
+3. Read geometry CRS units explicitly (confirm geographic vs projected meters before computing area or length).
+4. Print a clear summary count to the QGIS Python Console without modifying the layer CRS metadata silently.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-alt">
+      <div class="container">
+        <h2>5-Point Verification Checklist Before Running Any AI Script</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>AutoLISP Sanity Check</h3>
+            <ul style="margin:0;padding-left:20px;color:var(--muted);">
+              <li>Count total <code>(</code> and <code>)</code> parentheses — even 1 mismatch blocks <code>APPLOAD</code>.</li>
+              <li>Confirm <code>(trans pt 1 0)</code> is used if labeling World Easting/Northing inside a rotated UCS (see <a href="/autocad-lisp/coordinate-label-lisp/">XYZLBL</a>).</li>
+              <li>Never test on an unsaved master parcel DWG; copy first.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>PyQGIS Sanity Check</h3>
+            <ul style="margin:0;padding-left:20px;color:var(--muted);">
+              <li>Check whether coordinates use meters (<code>EPSG:32644/45</code>) or degrees (<code>EPSG:4326</code>).</li>
+              <li>Inspect one output polygon area against <a href="/gis-qgis/polygon-area-qgis/">$area vs area($geometry)</a>.</li>
+              <li>Backup input Shapefiles to a fresh GeoPackage before batch edits.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band-alt">
+      <div class="container">
+        <h2>Offline AutoLISP &amp; PyQGIS Prompting FAQ</h2>
+        <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why do local LLMs sometimes hallucinate AutoCAD LISP or PyQGIS functions?</h3>
+          <p>Smaller 7B models may mix older AutoLISP command strings with newer Visual LISP COM methods or invent nonexistent QGIS Processing algorithm IDs. Constraining prompts to specific DXF codes, (vl-load-com) patterns, and strict error handlers cuts broken output sharply.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I run AI-generated LISP directly inside my master client DWG file?</h3>
+          <p>Never. Always save a throwaway copy of the drawing first, inspect parentheses counts, verify *error* restores CMDECHO and vla-EndUndoMark, and test on 3–5 sample polylines before production use.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which local coding model size balances speed and AutoLISP accuracy best?</h3>
+          <p>Qwen 2.5 Coder 14B Q4_K_M (~9.5 GB VRAM) or 32B Q4_K_M (~21 GB VRAM) produce noticeably cleaner balanced parentheses and PyQGIS syntax than 7B weights. Check fit in our LLM VRAM Calculator.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="container">
+        <h2>Local AI &amp; Scripting Tools</h2>
+        <div class="pill-links">
+          <a class="pill-link" href="/tools/ai-prompt-studio/">Technical Prompt Studio</a>
+          <a class="pill-link" href="/tools/llm-vram-calculator/">LLM VRAM Calculator</a>
+          <a class="pill-link" href="/tools/ollama-command-generator/">Ollama Command Generator</a>
+          <a class="pill-link" href="/autocad-lisp/">AutoCAD LISP Scripts Hub</a>
+          <a class="pill-link" href="/ai-for-surveyors/ai-tools-for-land-surveyors/">AI Tools for Land Surveyors</a>
+          <a class="pill-link" href="/ai-for-surveyors/">AI for Surveyors Hub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Tech Boss</h4>
+          <p style="margin:0;color:#8b949e;">AutoCAD LISP scripts, browser-only coordinate &amp; survey calculators, QGIS workflows, and local AI workstation guides by <a href="/author/binod-bhatt/" style="display:inline;color:#c9d1d9;">Binod Bhatt</a>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Hubs</h4>
+          <a href="/autocad-lisp/">AutoCAD LISP Scripts</a>
+          <a href="/survey-tools/">Survey &amp; COGO Tools</a>
+          <a href="/gis-qgis/">GIS &amp; QGIS Workflows</a>
+          <a href="/ai-for-surveyors/">AI for Surveyors</a>
+        </div>
+        <div class="footer-col">
+          <h4>Popular Calculators</h4>
+          <a href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long</a>
+          <a href="/tools/coordinate-converter-dms-decimal-utm/">DMS / Decimal / UTM</a>
+          <a href="/tools/polygon-area-calculator-coordinates/">Polygon Area Calculator</a>
+          <a href="/tools/traverse-closure-calculator/">Traverse Closure</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site &amp; Legal</h4>
+          <a href="/tools/">All Tools Directory</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/disclaimer/">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Tech Boss (imtechboss.com). Client-side tools process data locally in your browser.</span>
+        <span>Engineering &amp; Survey Portal</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
