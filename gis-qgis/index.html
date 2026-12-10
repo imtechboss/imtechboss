@@ -561,11 +561,61 @@ tr:last-child td { border-bottom: none; }
             <p class="card-desc">Label control benchmarks directly in AutoCAD DWG sheets matching your exported QGIS point attribute table.</p>
             <span class="card-cta">View XYZLBL LISP &rarr;</span>
           </a>
+          <a class="card" href="/autocad-lisp/contour-elevation-label-lisp/">
+            <span class="card-tag">TOPO CONTOUR PREP</span>
+            <h3>CONTLBL Contour Label LISP</h3>
+            <p class="card-desc">Fence-label contour polylines cleanly in AutoCAD before exporting elevation sheets to QGIS.</p>
+            <span class="card-cta">View CONTLBL LISP &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
 
     <section class="band-alt">
+      <div class="container">
+        <h2>Step-by-Step QGIS Engineering Guides</h2>
+        <div class="grid">
+          <a class="card" href="/gis-qgis/polygon-area-qgis/">
+            <span class="card-tag">QGIS EXPRESSIONS</span>
+            <h3>Polygon Area: <code>$area</code> vs <code>area()</code></h3>
+            <p class="card-desc">Compare ellipsoidal vs planar calculation and paste Ropani/Bigha Field Calculator expressions.</p>
+            <span class="card-cta">Read Guide &rarr;</span>
+          </a>
+          <a class="card" href="/gis-qgis/open-shapefile-fix-crs/">
+            <span class="card-tag">CRS RECOVERY</span>
+            <h3>Open Shapefile &amp; Fix CRS</h3>
+            <p class="card-desc">Diagnose missing <code>.prj</code> files by coordinate extent and choose Assign Projection vs Reproject Layer.</p>
+            <span class="card-cta">Read Guide &rarr;</span>
+          </a>
+          <a class="card" href="/gis-qgis/import-dwg-dxf-qgis/">
+            <span class="card-tag">CAD TO GEOPACKAGE</span>
+            <h3>Import DWG &amp; DXF in QGIS</h3>
+            <p class="card-desc">Clean drawings with PURGE/OVERKILL, import to GeoPackage without shift, and polygonize closed boundaries.</p>
+            <span class="card-cta">Read Guide &rarr;</span>
+          </a>
+          <a class="card" href="/gis-qgis/export-kml-geojson-qgis/">
+            <span class="card-tag">WEB &amp; GOOGLE EARTH</span>
+            <h3>Export KML &amp; GeoJSON Cleanly</h3>
+            <p class="card-desc">Reproject layers to EPSG:4326, configure NameField labels, and tune RFC 7946 coordinate precision.</p>
+            <span class="card-cta">Read Guide &rarr;</span>
+          </a>
+          <a class="card" href="/gis-qgis/georeference-image-qgis/">
+            <span class="card-tag">SCANNED MAPS</span>
+            <h3>Georeference Images in QGIS</h3>
+            <p class="card-desc">Pick well-spread GCP corners, inspect Polynomial 1 vs TPS RMSE residuals, and save compressed GeoTIFFs.</p>
+            <span class="card-cta">Read Guide &rarr;</span>
+          </a>
+          <a class="card" href="/gis-qgis/choose-utm-zone-nepal/">
+            <span class="card-tag">ZONE 44N VS 45N</span>
+            <h3>How to Choose UTM Zone</h3>
+            <p class="card-desc">Use the longitude formula, handle Nepal&rsquo;s 84&deg;E boundary cleanly, and distinguish WGS84 UTM vs MUTM.</p>
+            <span class="card-cta">Read Guide &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
       <div class="container">
         <h2>Common Projection &amp; QGIS Import Checklist</h2>
         <div class="table-wrap">
@@ -584,7 +634,7 @@ tr:last-child td { border-bottom: none; }
       </div>
     </section>
 
-    <section class="band">
+    <section class="band-alt">
       <div class="container">
         <h2>Workstation Hardware for Raster &amp; Point Clouds</h2>
         <div class="grid-2">
@@ -603,7 +653,7 @@ tr:last-child td { border-bottom: none; }
         </div>
       </div>
     </section>
-    <section class="band-alt">
+    <section class="band">
       <div class="container">
         <h2>GIS &amp; QGIS Workflow FAQ</h2>
         <div class="faq-list">
@@ -626,13 +676,15 @@ tr:last-child td { border-bottom: none; }
         </div>
       </div>
     </section>
-    <section class="band">
+    <section class="band-alt">
       <div class="container">
         <h2>Jump to Tools &amp; Guides</h2>
         <div class="pill-links">
+          <a class="pill-link" href="/gis-qgis/polygon-area-qgis/">Polygon Area in QGIS</a>
+          <a class="pill-link" href="/gis-qgis/choose-utm-zone-nepal/">Choose UTM Zone (Nepal)</a>
+          <a class="pill-link" href="/gis-qgis/import-dwg-dxf-qgis/">Import DWG/DXF in QGIS</a>
           <a class="pill-link" href="/tools/utm-to-lat-long-converter/">UTM to Lat/Long Converter</a>
-          <a class="pill-link" href="/tools/coordinate-converter-dms-decimal-utm/">DMS / Decimal / UTM Converter</a>
-          <a class="pill-link" href="/tools/polygon-area-calculator-coordinates/">Polygon Area Calculator</a>
+          <a class="pill-link" href="/tools/shapefile-viewer-online/">Shapefile Viewer Online</a>
           <a class="pill-link" href="/autocad-lisp/">AutoCAD LISP Library</a>
           <a class="pill-link" href="/survey-tools/">Survey Tools Hub</a>
           <a class="pill-link" href="/ai-for-surveyors/">AI for Surveyors</a>

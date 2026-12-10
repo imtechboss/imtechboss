@@ -139,7 +139,11 @@ valid_routes.update([
     'autocad-lisp/area-label-lisp', 'autocad-lisp/coordinate-label-lisp',
     'autocad-lisp/total-length-lisp', 'autocad-lisp/block-counter-lisp',
     'autocad-lisp/text-find-replace-lisp', 'autocad-lisp/layer-isolate-freeze-lisp',
-    'autocad-lisp/bearing-distance-label-lisp',
+    'autocad-lisp/bearing-distance-label-lisp', 'autocad-lisp/contour-elevation-label-lisp',
+    'autocad-lisp/plot-frame-title-block-lisp',
+    'gis-qgis/polygon-area-qgis', 'gis-qgis/open-shapefile-fix-crs',
+    'gis-qgis/import-dwg-dxf-qgis', 'gis-qgis/export-kml-geojson-qgis',
+    'gis-qgis/georeference-image-qgis', 'gis-qgis/choose-utm-zone-nepal',
     'author/binod-bhatt',
 ])
 tools_dir = os.path.join(ROOT_DIR, 'tools')
