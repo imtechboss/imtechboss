@@ -138,6 +138,8 @@ valid_routes.update([
     'autocad-lisp', 'survey-tools', 'gis-qgis', 'ai-for-surveyors',
     'autocad-lisp/area-label-lisp', 'autocad-lisp/coordinate-label-lisp',
     'autocad-lisp/total-length-lisp', 'autocad-lisp/block-counter-lisp',
+    'autocad-lisp/text-find-replace-lisp', 'autocad-lisp/layer-isolate-freeze-lisp',
+    'autocad-lisp/bearing-distance-label-lisp',
     'author/binod-bhatt',
 ])
 tools_dir = os.path.join(ROOT_DIR, 'tools')
