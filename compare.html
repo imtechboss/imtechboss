@@ -373,9 +373,9 @@
           { id: "rtx_4060ti", name: "NVIDIA GeForce RTX 4060 Ti 16GB", arch: "Ada Lovelace AD106", vram: "16GB GDDR6", bus: "128-bit", tdp: "165W", price: "$449", p1440: 63, p4k: 30, rt: 28, vramGb: 16 }
         ],
         metrics: [
-          { key: "p1440", label: "1440p Ultra Rasterization (FPS)", unit: "FPS", max: 200 },
-          { key: "p4k", label: "4K UHD Max Settings (FPS)", unit: "FPS", max: 130 },
-          { key: "rt", label: "Cyberpunk 2077 Full Ray Tracing (FPS)", unit: "FPS", max: 110 },
+          { key: "p1440", label: "Viewport &amp; 3D CAD Raster Index", unit: "pts", max: 200 },
+          { key: "p4k", label: "4K / High-Res Orthomosaic Compute Index", unit: "pts", max: 130 },
+          { key: "rt", label: "GPU Ray &amp; Dense Reconstruction Index", unit: "pts", max: 110 },
           { key: "vramGb", label: "Dedicated VRAM Capacity", unit: "GB", max: 32 }
         ]
       },
@@ -391,8 +391,8 @@
           { id: "r5_7600x", name: "AMD Ryzen 5 7600X", arch: "Zen 4", cores: "6C / 12T", cache: "38MB Total", tdp: "105W", price: "$199", gaming: 75, prod: 52, eff: 80 }
         ],
         metrics: [
-          { key: "gaming", label: "Gaming Relative FPS Index", unit: "%", max: 100 },
-          { key: "prod", label: "Multi-Threaded Rendering Index", unit: "%", max: 100 },
+          { key: "gaming", label: "Single-Thread CAD Responsiveness Index", unit: "%", max: 100 },
+          { key: "prod", label: "Multi-Threaded GIS &amp; Compile Index", unit: "%", max: 100 },
           { key: "eff", label: "Energy Efficiency / Thermals Index", unit: "%", max: 100 }
         ]
       },
@@ -527,7 +527,7 @@
         const diffPct = Math.round((Math.abs(scoreTotalA - scoreTotalB) / Math.max(1, Math.min(scoreTotalA, scoreTotalB))) * 100);
 
         document.getElementById("verdictTitle").textContent = `${winner.name} Wins Overall`;
-        document.getElementById("verdictSubtitle").textContent = `Exceeds the ${loser.name} across composite gaming, computational density, and architectural metrics.`;
+        document.getElementById("verdictSubtitle").textContent = `Exceeds the ${loser.name} across VRAM headroom, compute throughput, and architectural efficiency metrics.`;
         document.getElementById("verdictLeadScore").textContent = `+${diffPct}%`;
       }
 
