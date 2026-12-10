@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GIS &amp; QGIS Coordinate, CAD Import &amp; Projection Workflows | Tech Boss</title>
+  <title>GIS &amp; QGIS Workflows: CRS, CAD Import &amp; Area | Tech Boss</title>
   <meta name="description" content="Practical QGIS workflows, CRS EPSG cheat sheets, CAD-to-GIS checks, coordinate converters, and local workstation tools for surveyors.">
   <meta name="author" content="Binod Bhatt">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -12,13 +12,13 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6feb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='white'%3ETB%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tech Boss">
-  <meta property="og:title" content="GIS &amp; QGIS Coordinate, CAD Import &amp; Projection Workflows | Tech Boss">
+  <meta property="og:title" content="GIS &amp; QGIS Workflows: CRS, CAD Import &amp; Area | Tech Boss">
   <meta property="og:description" content="Practical QGIS workflows, CRS EPSG cheat sheets, CAD-to-GIS checks, coordinate converters, and local workstation tools for surveyors.">
   <meta property="og:url" content="https://imtechboss.com/gis-qgis/">
   <meta property="og:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://imtechboss.com/gis-qgis/">
-  <meta name="twitter:title" content="GIS &amp; QGIS Coordinate, CAD Import &amp; Projection Workflows | Tech Boss">
+  <meta name="twitter:title" content="GIS &amp; QGIS Workflows: CRS, CAD Import &amp; Area | Tech Boss">
   <meta name="twitter:description" content="Practical QGIS workflows, CRS EPSG cheat sheets, CAD-to-GIS checks, coordinate converters, and local workstation tools for surveyors.">
   <meta name="twitter:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,18 +191,20 @@ h3 {
 .grid {
   display: grid;
   gap: 18px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 }
 .grid-2 {
   display: grid;
   gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 .card {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -337,6 +339,8 @@ a.card:hover {
   border-radius: 10px;
   overflow: hidden;
   background: #0d1117;
+  max-width: 100%;
+  min-width: 0;
 }
 .code-bar {
   display: flex;
@@ -355,6 +359,7 @@ pre.code-block {
   margin: 0;
   padding: 18px;
   overflow-x: auto;
+  max-width: 100%;
   color: #e6edf3;
   font-family: var(--mono);
   font-size: 0.88rem;
@@ -368,6 +373,8 @@ pre.code-block {
   font-family: var(--mono);
   font-size: 0.88rem;
   overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
 }
 .table-wrap {
   overflow-x: auto;
@@ -478,10 +485,12 @@ tr:last-child td { border-bottom: none; }
   font-size: 0.84rem;
 }
 @media (max-width: 640px) {
+  .container { padding: 0 14px; }
   .header-inner { gap: 10px; }
   .nav { gap: 12px; font-size: 0.86rem; }
   .hero { padding: 26px 0 22px; }
   .band, .band-alt { padding: 28px 0; }
+  .tool-panel, .card { padding: 16px; }
 }
   </style>
 </head>
