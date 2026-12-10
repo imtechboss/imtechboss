@@ -17,8 +17,10 @@
   <meta property="og:url" content="https://imtechboss.com/gis-qgis/">
   <meta property="og:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://imtechboss.com/gis-qgis/">
   <meta name="twitter:title" content="GIS &amp; QGIS Coordinate, CAD Import &amp; Projection Workflows | Tech Boss">
   <meta name="twitter:description" content="Practical QGIS workflows, CRS EPSG cheat sheets, CAD-to-GIS checks, coordinate converters, and local workstation tools for surveyors.">
+  <meta name="twitter:image" content="https://imtechboss.com/images/land-solution-kitta-kaat.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -31,7 +33,7 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1043419685176632" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://imtechboss.com/"}, {"@type": "ListItem", "position": 2, "name": "GIS & QGIS", "item": "https://imtechboss.com/gis-qgis/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "GIS and QGIS Hub", "url": "https://imtechboss.com/gis-qgis/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "GIS & QGIS Coordinate, CAD Import & Projection Workflows | Tech Boss", "description": "Practical QGIS workflows, CRS EPSG cheat sheets, CAD-to-GIS checks, coordinate converters, and local workstation tools for surveyors.", "inLanguage": "en", "url": "https://imtechboss.com/gis-qgis/", "publisher": {"@type": "Organization", "name": "Tech Boss", "url": "https://imtechboss.com/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How should I move polylines cleanly between AutoCAD and QGIS?", "acceptedAnswer": {"@type": "Answer", "text": "Run PURGE and OVERKILL in AutoCAD, verify the drawing sits in true projected coordinates (such as WGS84 UTM Zone 44N or 45N), save as DXF R2018 or earlier, and load via Project -> Import/Export -> Import Layers from DWG/DXF into a GeoPackage."}}, {"@type": "Question", "name": "Which CRS should I assign when importing survey CSV Easting/Northing points?", "acceptedAnswer": {"@type": "Answer", "text": "Never leave survey Easting/Northing CSVs in EPSG:4326 (degrees). Select the exact projected CRS used in the field or total station job — commonly EPSG:32644 (UTM 44N) or EPSG:32645 (UTM 45N) for Nepal WGS84 surveys."}}, {"@type": "Question", "name": "Why do measurements differ between EPSG:3857 and UTM in QGIS?", "acceptedAnswer": {"@type": "Answer", "text": "EPSG:3857 (Web Mercator) distorts lengths and areas everywhere away from the Equator by roughly sec(latitude). Always project layers to a local UTM or equal-area CRS before calculating parcel area or road length."}}, {"@type": "Question", "name": "How can I sanitize field inspection photos before archiving them in a shared GIS portal?", "acceptedAnswer": {"@type": "Answer", "text": "Use a local EXIF remover to strip device serial numbers or personal metadata if you only need coordinate tables, or verify geotags before batch publication."}}]}</script>
   <style>
 :root {

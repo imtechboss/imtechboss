@@ -1,7 +1,7 @@
 {
-  "name": "Tech Boss - AI & Gaming Journal",
+  "name": "Tech Boss — AutoCAD LISP, GIS & Survey Tools",
   "short_name": "Tech Boss",
-  "description": "High-performance technical benchmarks, local LLM sizing guides, PC hardware comparisons, and interactive gaming tools by Tech Boss.",
+  "description": "Free browser-based AutoCAD LISP routines, GIS and QGIS workflows, survey calculators (UTM to Lat/Long, area, traverse closure), and AI workflows for surveyors.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
