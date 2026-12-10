@@ -5,33 +5,19 @@ const path = require('path');
 const { URL } = require('url');
 
 const projectRoot = path.resolve(__dirname, '..');
-const dataContent = fs.readFileSync(path.join(projectRoot, 'js', 'data.js'), 'utf8');
+const sitemapContent = fs.readFileSync(path.join(projectRoot, 'sitemap.xml'), 'utf8');
 
-const match = dataContent.match(/var\s+initialArticles\s*=\s*(\[[\s\S]*?\]);/);
-if (!match) {
-  console.error('❌ initialArticles not found in js/data.js');
-  process.exit(1);
-}
-
-const articles = JSON.parse(match[1]);
 const host = 'imtechboss.com';
 const key = 'a8f3b9c712e44d569801a23c45d6e7f8';
 const keyLocation = `https://${host}/${key}.txt`;
 const sitemapUrl = `https://${host}/sitemap.xml`;
 const feedUrl = `https://${host}/feed.xml`;
 
+const sitemapLocs = [...sitemapContent.matchAll(/<loc>(https:\/\/imtechboss\.com\/[^<]*)<\/loc>/g)].map(m => m[1]);
 const allUrls = [
-  `https://${host}/`,
-  `https://${host}/about/`,
-  `https://${host}/contact/`,
-  `https://${host}/privacy/`,
-  `https://${host}/disclaimer/`,
-  `https://${host}/terms/`,
-  `https://${host}/tools/`,
-  `https://${host}/compare/`,
-  `https://${host}/deals/`,
-  `https://${host}/sitemap.xml`,
-  ...articles.map(a => `https://${host}/${a.id || a.slug}/`)
+  ...sitemapLocs,
+  sitemapUrl,
+  feedUrl,
 ];
 
 // Deduplicate
