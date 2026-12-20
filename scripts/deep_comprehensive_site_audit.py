@@ -142,7 +142,7 @@ valid_routes.update([
     'autocad-lisp/bearing-distance-label-lisp', 'autocad-lisp/contour-elevation-label-lisp',
     'autocad-lisp/plot-frame-title-block-lisp', 'autocad-lisp/csv-coordinate-import-lisp',
     'autocad-lisp/export-coordinates-csv-lisp', 'autocad-lisp/chainage-station-label-lisp',
-    'autocad-lisp/parcel-dimension-table-lisp',
+    'autocad-lisp/parcel-dimension-table-lisp', 'autocad-lisp/ropani-aana-area-label-lisp',
     'gis-qgis/polygon-area-qgis', 'gis-qgis/open-shapefile-fix-crs',
     'gis-qgis/import-dwg-dxf-qgis', 'gis-qgis/export-kml-geojson-qgis',
     'gis-qgis/georeference-image-qgis', 'gis-qgis/choose-utm-zone-nepal',
