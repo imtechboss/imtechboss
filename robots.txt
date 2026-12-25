@@ -25,6 +25,8 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /admin.html
 Disallow: /cdn-cgi/
+Disallow: /*?q=*
+Disallow: /*?s=*
 
 # 3. Default rules for Googlebot & all standard search engines
 User-agent: *
@@ -34,7 +36,10 @@ Disallow: /admin/
 Disallow: /admin.html
 Disallow: /cdn-cgi/
 Disallow: /404.html
+Disallow: /*?q=*
+Disallow: /*?s=*
 
 # 4. Sitemap Declaration
+Host: https://imtechboss.com
 Sitemap: https://imtechboss.com/sitemap.xml
 Sitemap: https://imtechboss.com/feed.xml
