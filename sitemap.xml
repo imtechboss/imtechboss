@@ -448,71 +448,11 @@
     <lastmod>2026-11-08</lastmod>
   </url>
   <url>
-    <loc>https://imtechboss.com/how-to-fix-dxgi-error-device-hung-directx-crash-windows-11/</loc>
-    <lastmod>2026-11-08</lastmod>
-    <image:image>
-      <image:loc>https://imtechboss.com/images/diagram-windows-bsod-kernel-triage.webp</image:loc>
-      <image:title>Windows 11 DirectX GPU driver hang versus kernel BugCheck isolation matrix</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/apple-m4-max-architecture-546gb-s-unified-memory-local-ai-benchmarks-vs-rtx-4090/</loc>
-    <lastmod>2026-11-01</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Apple M4 Max Architecture: 546 GB/s Unified Memory, 40-Core GPU &amp; Local AI LLM Benchmarks vs RTX 4090</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/windows-11-24h2-8-63gb-update-cleanup-bug-checkpoint-fix/</loc>
-    <lastmod>2026-10-31</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>How to Fix Windows 11 24H2 8.63 GB Windows Update Cleanup Bug: Checkpoint Cumulative Updates Explained</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-fix-windows-11-24h2-audio-freezes-game-crashes-ac3-bug-kb5127648/</loc>
-    <lastmod>2026-10-30</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>How to Fix Windows 11 24H2 Audio Freezes, Game Crashes &amp; AC-3 Decoding Bug (KB5127648 Guide)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-fix-windows-11-black-screen-with-cursor-2026-guide/</loc>
-    <lastmod>2026-10-27</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-fix-wifi-connected-no-internet-windows-11-dns-guide-2026/</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>How to Fix &quot;WiFi Connected, No Internet&quot; in Windows 11: Winsock, TCP/IP &amp; DNS Flush Guide (2026)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-fix-windows-11-search-bar-not-working-searchindexer-high-cpu-2026/</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>How to Fix Windows 11 Search Bar Not Working &amp; SearchIndexer.exe High CPU Usage (2026 Guide)</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://imtechboss.com/how-to-run-local-llms-apple-silicon-mac-ollama-lm-studio-mlx/</loc>
     <lastmod>2026-10-26</lastmod>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
       <image:title>How to Run Local LLMs on Apple Silicon Mac in 2026: Ollama vs. LM Studio vs. Apple MLX (Speed, Unified Memory &amp; Setup Guide)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/rtx-5070-12gb-vs-used-rtx-3090-24gb-local-ai-ollama/</loc>
-    <lastmod>2026-10-25</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>RTX 5070 (12GB) vs. Used RTX 3090 (24GB): Which GPU is Better for Local AI &amp; Ollama in 2026?</image:title>
     </image:image>
   </url>
   <url>
@@ -524,64 +464,12 @@
     </image:image>
   </url>
   <url>
-    <loc>https://imtechboss.com/how-to-fix-wd-sn770-sn580-ssd-bsod-crashes-windows-11-24h2-hmb-guide-2026/</loc>
-    <lastmod>2026-10-23</lastmod>
-  </url>
-  <url>
     <loc>https://imtechboss.com/critical-plex2shell-zero-day-cve-rce-chain-cisa-kev-patch-guide-2026/</loc>
     <lastmod>2026-10-23</lastmod>
   </url>
   <url>
-    <loc>https://imtechboss.com/how-to-harden-php-servers-prevent-rce-webshell-exploits-2026/</loc>
-    <lastmod>2026-10-22</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/linux-zram-swappiness-optimization-4gb-8gb-ram-guide-2026/</loc>
-    <lastmod>2026-10-22</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/cursor-vs-windsurf-vs-vscode-roo-code-ram-performance-benchmark-2026/</loc>
-    <lastmod>2026-10-22</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Cursor vs Windsurf vs VS Code + Roo Code: Real-World RAM Usage, Context Indexing &amp; Local LLM Benchmark (2026)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-disable-windows-11-telemetry-copilot-recall-background-ads-2026/</loc>
-    <lastmod>2026-10-14</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-bypass-tpm-2-install-windows-11-unsupported-pc-2026/</loc>
-    <lastmod>2026-10-12</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-fix-windows-11-24h2-installation-failed-error-bsod-clean-update-guide-2026/</loc>
-    <lastmod>2026-09-26</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>How to Fix Windows 11 24H2 Update Failed (0x80070002, 0x800F0988) &amp; BSOD Crash Loops: Complete 2026 Diagnostic Guide</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/microsoft-windows-11-24h2-recall-security-overhaul-opt-in-bitlocker-enclave-2026/</loc>
-    <lastmod>2026-09-25</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-fix-100-percent-memory-disk-leak-windows-11-24h2/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <image:image>
-      <image:loc>https://imtechboss.com/images/diagram-msmpeng-cpu-triage.webp</image:loc>
-      <image:title>Windows 11 24H2 Defender and memory triage reference diagram</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://imtechboss.com/how-to-protect-passwords-identity-ai-scams-2026/</loc>
     <lastmod>2026-09-22</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/windows-11-privacy-tools-2026/</loc>
-    <lastmod>2026-09-21</lastmod>
   </url>
   <url>
     <loc>https://imtechboss.com/best-password-managers-2026-free-paid/</loc>
@@ -598,38 +486,6 @@
   <url>
     <loc>https://imtechboss.com/how-to-run-ai-without-internet-offline-2026/</loc>
     <lastmod>2026-09-20</lastmod>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/best-local-ai-models-2026-ranking/</loc>
-    <lastmod>2026-09-20</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Best Local AI Models 2026: Top 10 Open-Source LLMs to Run on Your PC (Ranked by Performance)</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-speed-up-windows-11-2026-complete-guide/</loc>
-    <lastmod>2026-09-20</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>How to Speed Up Windows 11 in 2026: 15 Proven Tweaks for Faster Boot, Gaming &amp; Daily Use</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/best-free-open-source-alternatives-to-cursor-ai-github-copilot-2026/</loc>
-    <lastmod>2026-09-20</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>Top 7 Free Open-Source Alternatives to Cursor AI &amp; GitHub Copilot in 2026: Void, Continue.dev, Cline &amp; Roo Code</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://imtechboss.com/how-to-fix-high-ram-usage-windows-11-stuttering-guide-2026/</loc>
-    <lastmod>2026-09-20</lastmod>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</image:loc>
-      <image:title>How to Fix High RAM Usage &amp; System Stuttering in Windows 11 (2026 Definitive Optimization Guide)</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://imtechboss.com/autocad-lisp/fix-malformed-list-on-input-error/</loc>

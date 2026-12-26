@@ -85,3 +85,49 @@
 
 /*/index.html
   X-Robots-Tag: noindex, follow
+
+# Off-topic orphan articles (soft noindex, follow — Dec 26 SEO cleanup)
+/how-to-fix-dxgi-error-device-hung-directx-crash-windows-11/
+  X-Robots-Tag: noindex, follow
+/apple-m4-max-architecture-546gb-s-unified-memory-local-ai-benchmarks-vs-rtx-4090/
+  X-Robots-Tag: noindex, follow
+/windows-11-24h2-8-63gb-update-cleanup-bug-checkpoint-fix/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-windows-11-24h2-audio-freezes-game-crashes-ac3-bug-kb5127648/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-windows-11-black-screen-with-cursor-2026-guide/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-wifi-connected-no-internet-windows-11-dns-guide-2026/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-windows-11-search-bar-not-working-searchindexer-high-cpu-2026/
+  X-Robots-Tag: noindex, follow
+/rtx-5070-12gb-vs-used-rtx-3090-24gb-local-ai-ollama/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-wd-sn770-sn580-ssd-bsod-crashes-windows-11-24h2-hmb-guide-2026/
+  X-Robots-Tag: noindex, follow
+/how-to-harden-php-servers-prevent-rce-webshell-exploits-2026/
+  X-Robots-Tag: noindex, follow
+/linux-zram-swappiness-optimization-4gb-8gb-ram-guide-2026/
+  X-Robots-Tag: noindex, follow
+/cursor-vs-windsurf-vs-vscode-roo-code-ram-performance-benchmark-2026/
+  X-Robots-Tag: noindex, follow
+/how-to-disable-windows-11-telemetry-copilot-recall-background-ads-2026/
+  X-Robots-Tag: noindex, follow
+/how-to-bypass-tpm-2-install-windows-11-unsupported-pc-2026/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-windows-11-24h2-installation-failed-error-bsod-clean-update-guide-2026/
+  X-Robots-Tag: noindex, follow
+/microsoft-windows-11-24h2-recall-security-overhaul-opt-in-bitlocker-enclave-2026/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-100-percent-memory-disk-leak-windows-11-24h2/
+  X-Robots-Tag: noindex, follow
+/windows-11-privacy-tools-2026/
+  X-Robots-Tag: noindex, follow
+/best-local-ai-models-2026-ranking/
+  X-Robots-Tag: noindex, follow
+/how-to-speed-up-windows-11-2026-complete-guide/
+  X-Robots-Tag: noindex, follow
+/best-free-open-source-alternatives-to-cursor-ai-github-copilot-2026/
+  X-Robots-Tag: noindex, follow
+/how-to-fix-high-ram-usage-windows-11-stuttering-guide-2026/
+  X-Robots-Tag: noindex, follow
